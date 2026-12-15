@@ -36,11 +36,11 @@ Criterio: un RF se acepta si todos sus criterios de aceptación (CA) pasan.
 |---|--:|--:|:-:|---|
 | RF-01 Gestión de flota | 4 | 4 | Aceptado | — |
 | RF-02 Gestión de pedidos | 5 | 5 | Aceptado | — |
-| RF-03 Rutas optimizadas | 11 | 11 | Aceptado | Tráfico en tiempo real con Google Routes API y respaldo en el perfil de hora punta |
+| RF-03 Rutas optimizadas | 11 | 11 | Aceptado con limitación | Integración con Google Routes API probada con respuestas simuladas; sin activar en la demo (requiere facturación con prepago) |
 | RF-04 Rutas en el mapa | 4 | 4 | Aceptado | — |
 | RF-05 Dashboard | 3 | 3 | Aceptado | — |
 | RF-06 Reporte de sostenibilidad | 3 | 3 | Aceptado | — |
-| RF-07 Re-optimización | 4 | 4 | Aceptado | Recalcula con el tráfico de Google del momento; los incidentes los registran planificador y conductor (SIMAT requiere convenio) |
+| RF-07 Re-optimización | 4 | 4 | Aceptado con limitación | Incidentes registrados por planificador y conductor; tráfico de Google sin activar y SIMAT requiere convenio |
 | RF-08 Conductores | 3 | 3 | Aceptado | Adicional |
 | RF-09 Clientes | 3 | 3 | Aceptado | Adicional |
 | RF-10 Compensación | 2 | 2 | Aceptado | Adicional |

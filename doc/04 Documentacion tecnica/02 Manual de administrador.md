@@ -52,7 +52,11 @@ npm run dev                       # http://localhost:5173
 
 ### Activar el tráfico en tiempo real (Google Maps Routes API)
 
-1. En [Google Cloud Console](https://console.cloud.google.com/) crear un proyecto y asociarle una cuenta de
+En la versión entregada esta función está implementada pero **no activada**: Google exige completar un perfil de
+facturación con tarjeta y un prepago antes de habilitar Routes API. Sin clave, el sistema usa el perfil de hora punta.
+Para activarla:
+
+1. En [Google Cloud Console](https://console.cloud.google.com/) crear un proyecto y completar su perfil de
    facturación.
 2. En *APIs y servicios → Biblioteca*, habilitar **Routes API**.
 3. En *APIs y servicios → Credenciales*, crear una clave de API y, en *Restricciones de API*, dejarla limitada a

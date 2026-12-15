@@ -122,7 +122,7 @@ Carga manual de datos que permite RES-09: calles de tierra, neblina, colegios, r
 
 ## Limitaciones y siguientes pasos
 
-- Incidentes de SIMAT o Waze CCP: requieren convenio (hoy: tráfico de Google + reportes)
+- Tráfico en tiempo real: integración con Google lista, sin activar (requiere facturación con prepago); Waze y SIMAT requieren convenio
 - Red vial real (OSRM) en lugar de línea recta × factor vial
 - 1 000 pedidos: partición por distrito y trabajadores en paralelo
 - Prueba piloto con conductores en SJL

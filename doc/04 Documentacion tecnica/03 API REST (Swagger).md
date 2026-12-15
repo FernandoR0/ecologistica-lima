@@ -94,7 +94,7 @@ Respuesta `200` (resumida):
   "no_asignados": [],
   "ahorro_km": 44.3,
   "tiempo_calculo_ms": 5016,
-  "fuente_trafico": "GOOGLE"
+  "fuente_trafico": "PERFIL"
 }
 ```
 

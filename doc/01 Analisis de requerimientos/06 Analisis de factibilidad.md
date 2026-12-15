@@ -19,7 +19,7 @@
 | Metaheurística | Búsqueda Tabú de Google OR-Tools (código abierto, Apache 2.0) sobre VRPTW + Green VRP | Factible: 150 pedidos / 15 vehículos en 30,7 s (meta 45 s) |
 | Stack | FastAPI, React, PostgreSQL, Leaflet/OpenStreetMap: todos de código abierto, como pide RES-06 | Factible, sin licencias |
 | Datos geográficos | Límites distritales de OpenStreetMap; geocodificación con Nominatim limitada a Lima Este | Factible; para producción conviene un Nominatim propio por el límite de uso del servicio público |
-| Tráfico en tiempo real | Waze for Cities y SIMAT exigen convenio con una entidad pública; Google Maps Routes API se paga por consulta con un cupo mensual gratuito | Factible: el MVP usa Google Routes API (una consulta por ruta) con respaldo en el perfil de hora punta; con un límite diario de consultas en la consola de Google el costo queda acotado |
+| Tráfico en tiempo real | Waze for Cities y SIMAT exigen convenio con una entidad pública; Google Maps Routes API se paga por consulta con un cupo mensual gratuito | Parcial: la integración con Google Routes API está implementada (una consulta por ruta) pero sin activar, porque requiere un perfil de facturación con prepago. El MVP usa el perfil de hora punta y reportes manuales (RES-09) |
 | Conectividad en SJL | Modo sin conexión con *service worker* y envío diferido | Factible y probado (E2E) |
 | Equipo | Un desarrollador construyó el MVP; un equipo de 7-9 personas puede llevarlo a producción en 6 meses | Factible |
 | Riesgos técnicos | Escalar a 1 000 pedidos (partición por distrito), calidad de coordenadas en zonas sin nomenclatura | Mitigados en el diseño; requieren validación en campo |

@@ -85,7 +85,7 @@ Una tarea se considera terminada cuando:
 
 | Riesgo | Respuesta |
 |---|---|
-| Waze y SIMAT requieren convenio; Google Maps cobra por consulta | Google Routes API con límite diario de consultas y respaldo en el perfil de hora punta; reportes manuales de conductores y planificador (RES-09) |
+| Waze y SIMAT requieren convenio; Google pide un perfil de facturación con prepago | Integración con Google implementada y lista para activarse con la clave; mientras tanto, perfil de hora punta y reportes manuales (RES-09) |
 | Factores de las zonas (riesgo, neblina, sensibles) sin datos de campo | Se declaran como supuestos y se pueden cambiar desde *Administración → Zonas del mapa* |
 | Plan gratuito de hosting con suspensión por inactividad | La demostración se hace en local; para producción se presupuesta un plan pagado (factibilidad) |
 

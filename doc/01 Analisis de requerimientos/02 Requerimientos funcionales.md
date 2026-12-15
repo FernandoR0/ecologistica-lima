@@ -48,7 +48,7 @@ coordenadas.
 | CA-02.4 | Una ventana que termina antes de empezar, o un pedido que no cabe en ningún vehículo, se avisa en el formulario | E2E `gestion.spec.ts` |
 | CA-02.5 | Cancelar un pedido que está en una ruta re-optimiza la ruta sin él; un pedido entregado no se cancela | `test_gestion_pedidos.py::test_cancelar_desde_pedidos_saca_el_pedido_de_su_ruta` |
 
-## RF-03 Generación de rutas optimizadas ✔
+## RF-03 Generación de rutas optimizadas ✔ / ◐
 
 **Descripción.** Metaheurística que calcule rutas considerando distancia, tiempo, combustible, CO₂, penalidad por
 entregas tardías y descanso obligatorio de los conductores.
@@ -72,7 +72,7 @@ punto de partida de cada conductor.
 | CA-03.10 | Con clave de Google, cada tramo usa el tiempo con tráfico real y su color sale de la relación con y sin tráfico | `test_trafico.py::test_motor_usa_el_tiempo_real_de_cada_tramo`, `test_api_planifica_con_trafico_real` |
 | CA-03.11 | Sin clave o sin respuesta de Google, el plan se genera igual con el perfil de hora punta | `test_trafico.py::test_sin_respuesta_de_google_se_usa_el_perfil`, `test_api_sin_clave_informa_perfil` |
 
-**Tráfico en tiempo real (Google Maps Routes API).** Después de optimizar, cada ruta se consulta a Google con sus
+**Tráfico en tiempo real (Google Maps Routes API), implementado sin activar.** Después de optimizar, cada ruta se consulta a Google con sus
 paradas como puntos intermedios y la preferencia `TRAFFIC_AWARE`. Google devuelve por tramo la duración con el tráfico
 actual y sin tráfico; con ella se recalculan llegadas, ventanas y congestión de cada tramo, incluidos los corredores más
 cargados (Av. Próceres de la Independencia, Av. Fernando Belaúnde Terry, Panamericana Norte) cuando la ruta pasa por
@@ -80,8 +80,13 @@ ellos. Colores: verde si el tramo tarda menos de 1,25 veces lo normal, amarillo 
 la fecha del plan es futura, Google entrega el tráfico previsto para la hora de salida. Las rutas se consultan en
 paralelo. La pantalla Rutas indica la fuente usada ("tráfico en tiempo real" o "perfil de hora punta").
 
-Waze for Cities y SIMAT no se usan porque exigen un convenio con una entidad pública; Google Maps es la otra fuente que
-nombra el caso. Además se mantienen los reportes manuales de planificador y conductores (RES-09).
+**Limitación declarada.** La integración está programada y probada con respuestas simuladas de Google, pero no se activó
+en la demostración: Google exige completar un perfil de facturación con tarjeta y un prepago antes de habilitar
+Routes API, y ese trámite no se completó. Sin clave, el sistema usa el perfil de hora punta y los reportes
+manuales de planificador y conductores (RES-09). Para activarlo basta con poner la clave en `GOOGLE_MAPS_API_KEY`
+(ver el manual de administrador).
+
+Waze for Cities y SIMAT no se usan porque exigen un convenio con una entidad pública.
 
 ## RF-04 Visualización de rutas en mapa ✔
 
@@ -128,7 +133,7 @@ del 20 % anual. Los precios son parámetros del administrador.
 | CA-06.2 | El costo del ciclo de vida separa combustible, mantenimiento, depreciación y seguros por vehículo | `test_consigna.py::test_reporte_pdf_y_costo_ciclo_vida` |
 | CA-06.3 | El reporte incluye créditos de carbono y el avance a la meta de cero neto | `test_consigna.py::test_sostenibilidad_creditos_y_meta` |
 
-## RF-07 Re-optimización dinámica ✔
+## RF-07 Re-optimización dinámica ✔ / ◐
 
 **Descripción.** Recalcular rutas ante pedidos nuevos, cancelaciones, accidentes o averías.
 
@@ -143,9 +148,9 @@ ruta se recalcula sola (RES-09, RES-10). La re-optimización usa un límite de 1
 | CA-07.3 | El conductor solo puede reportar sobre su propia ruta | `test_api.py::test_conductor_reporta_problema_y_su_ruta_se_reoptimiza` |
 | CA-07.4 | La re-optimización de 100 pedidos con 14 vehículos tarda < 30 s | `scripts/prueba_carga.py` (10,2 s) |
 
-**Tráfico en tiempo real.** La re-optimización usa el mismo servicio de RF-03: la ruta nueva se calcula con el tráfico
-de Google de ese momento, así que el efecto de un accidente o un cierre se refleja en los tiempos aunque nadie lo haya
-reportado. La lista de incidentes como tal (qué pasó y dónde) la registran el planificador y los conductores; SIMAT y
+**Limitación declarada.** La re-optimización usa el mismo servicio de RF-03: con la clave activa, la ruta nueva se
+calcula con el tráfico de Google de ese momento. Como en RF-03, en la demostración no está activo y se usa el perfil
+de hora punta. La lista de incidentes como tal (qué pasó y dónde) la registran el planificador y los conductores; SIMAT y
 Waze CCP la ofrecen solo con convenio.
 
 ## RF-08 Gestión de conductores ✔
