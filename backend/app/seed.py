@@ -68,7 +68,10 @@ CLIENTES = [
 ]
 
 
-def run() -> None:
+def run(reiniciar: bool = False) -> None:
+    """Crea las tablas y carga los datos de demostración. Con `reiniciar` borra todo antes (ensayos de la demo)."""
+    if reiniciar:
+        Base.metadata.drop_all(engine)
     Base.metadata.create_all(engine)
     db = SessionLocal()
     try:
@@ -162,4 +165,6 @@ def run() -> None:
 
 
 if __name__ == "__main__":
-    run()
+    import sys
+
+    run(reiniciar="--reiniciar" in sys.argv)

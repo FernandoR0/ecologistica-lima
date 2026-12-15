@@ -12,11 +12,12 @@
 
 ```bash
 docker compose up -d db                                        # PostgreSQL 16 (o deja DATABASE_URL vacío para SQLite)
-cd backend && python -m app.seed && uvicorn app.main:app      # terminal 1
+cd backend && python -m app.seed --reiniciar && uvicorn app.main:app   # terminal 1
 cd frontend && npm run dev                                     # terminal 2
 ```
 
-`python -m app.seed` deja los datos de demostración limpios: ejecútalo antes de cada ensayo. El trazado por calles
+`python -m app.seed --reiniciar` borra todo y vuelve a cargar los datos de demostración: ejecútalo antes de cada
+ensayo (sin `--reiniciar` solo carga los datos si la base está vacía). El trazado por calles
 usa el servidor público de OSRM; sin internet el mapa dibuja líneas rectas y la demo sigue funcionando.
 
 Abrir `http://localhost:5173` en el navegador y, aparte, una ventana en modo celular (F12 → 390 × 844) para el

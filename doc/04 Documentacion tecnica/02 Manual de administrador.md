@@ -30,6 +30,7 @@ python -m venv .venv
 .venv\Scripts\activate            # Linux / Mac: source .venv/bin/activate
 pip install -r requirements.txt
 python -m app.seed                # crea tablas y datos de demostración (SQLite si no hay DATABASE_URL)
+python -m app.seed --reiniciar    # borra todos los datos y recarga la demostración (solo para ensayos)
 uvicorn app.main:app --reload     # http://localhost:8000/docs
 
 cd ../frontend

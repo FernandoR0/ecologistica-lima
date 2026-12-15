@@ -80,7 +80,7 @@ cd backend
 python -m venv .venv
 .venv\Scripts\activate           # Linux / Mac: source .venv/bin/activate
 pip install -r requirements-dev.txt   # incluye pytest y ruff; solo la API: requirements.txt
-python -m app.seed               # tablas y datos de demostración de Lima
+python -m app.seed               # tablas y datos de demostración de Lima (--reiniciar borra y recarga)
 uvicorn app.main:app --reload    # http://localhost:8000/docs (Swagger)
 ```
 
