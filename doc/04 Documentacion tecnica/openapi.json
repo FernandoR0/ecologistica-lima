@@ -1,0 +1,5752 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "EcoLogística Lima API",
+    "description": "Optimización de rutas sostenibles de última milla (VRPTW + Green VRP con Búsqueda Tabú) para DistriRápido en San Juan de Lurigancho, El Agustino, Santa Anita y Ate. Autenticación: POST /api/auth/login y luego el botón Authorize con el token.",
+    "version": "2.0.0"
+  },
+  "paths": {
+    "/api/auth/login": {
+      "post": {
+        "tags": [
+          "Autenticación"
+        ],
+        "summary": "Login",
+        "operationId": "login_api_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "tags": [
+          "Autenticación"
+        ],
+        "summary": "Me",
+        "operationId": "me_api_auth_me_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsuarioOut"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/auth/usuarios": {
+      "get": {
+        "tags": [
+          "Autenticación"
+        ],
+        "summary": "Listar Usuarios",
+        "operationId": "listar_usuarios_api_auth_usuarios_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/UsuarioOut"
+                  },
+                  "type": "array",
+                  "title": "Response Listar Usuarios Api Auth Usuarios Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Autenticación"
+        ],
+        "summary": "Crear Usuario",
+        "operationId": "crear_usuario_api_auth_usuarios_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UsuarioIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsuarioOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/configuracion": {
+      "get": {
+        "tags": [
+          "Administración"
+        ],
+        "summary": "Ver Configuracion",
+        "operationId": "ver_configuracion_api_configuracion_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConfiguracionOut"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Administración"
+        ],
+        "summary": "Guardar Configuracion",
+        "operationId": "guardar_configuracion_api_configuracion_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfiguracionIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConfiguracionOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/auditoria": {
+      "get": {
+        "tags": [
+          "Administración"
+        ],
+        "summary": "Ver Auditoria",
+        "operationId": "ver_auditoria_api_auditoria_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "correo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Correo"
+            }
+          },
+          {
+            "name": "pagina",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Pagina"
+            }
+          },
+          {
+            "name": "limite",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 12,
+              "title": "Limite"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AuditoriaOut"
+                  },
+                  "title": "Response Ver Auditoria Api Auditoria Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auditoria/exportar.csv": {
+      "get": {
+        "tags": [
+          "Administración"
+        ],
+        "summary": "Exportar Auditoria",
+        "description": "Exportación de logs de auditoría (máximo 5 000 registros más recientes).",
+        "operationId": "exportar_auditoria_api_auditoria_exportar_csv_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "correo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Correo"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/zonas": {
+      "get": {
+        "tags": [
+          "Administración"
+        ],
+        "summary": "Listar Zonas",
+        "operationId": "listar_zonas_api_zonas_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "tipo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Tipo"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ZonaOut"
+                  },
+                  "title": "Response Listar Zonas Api Zonas Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Administración"
+        ],
+        "summary": "Crear Zona",
+        "operationId": "crear_zona_api_zonas_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ZonaIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ZonaOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/zonas/{zona_id}": {
+      "delete": {
+        "tags": [
+          "Administración"
+        ],
+        "summary": "Eliminar Zona",
+        "description": "Eliminación física: solo el ADMIN (RN-013).",
+        "operationId": "eliminar_zona_api_zonas__zona_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "zona_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Zona Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/usuarios/{usuario_id}": {
+      "put": {
+        "tags": [
+          "Administración"
+        ],
+        "summary": "Actualizar Usuario",
+        "operationId": "actualizar_usuario_api_auth_usuarios__usuario_id__put",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "usuario_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Usuario Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UsuarioUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsuarioOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/vehiculos": {
+      "get": {
+        "tags": [
+          "Flota"
+        ],
+        "summary": "Listar",
+        "operationId": "listar_api_vehiculos_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "activo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Activo"
+            }
+          },
+          {
+            "name": "pagina",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Pagina"
+            }
+          },
+          {
+            "name": "limite",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 12,
+              "title": "Limite"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VehiculoOut"
+                  },
+                  "title": "Response Listar Api Vehiculos Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Flota"
+        ],
+        "summary": "Crear",
+        "operationId": "crear_api_vehiculos_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VehiculoIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VehiculoOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/vehiculos/{item_id}": {
+      "get": {
+        "tags": [
+          "Flota"
+        ],
+        "summary": "Obtener",
+        "operationId": "obtener_api_vehiculos__item_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Item Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VehiculoOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Flota"
+        ],
+        "summary": "Actualizar",
+        "operationId": "actualizar_api_vehiculos__item_id__put",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Item Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VehiculoUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VehiculoOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Flota"
+        ],
+        "summary": "Desactivar",
+        "operationId": "desactivar_api_vehiculos__item_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Item Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/conductores": {
+      "get": {
+        "tags": [
+          "Conductores"
+        ],
+        "summary": "Listar",
+        "operationId": "listar_api_conductores_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "activo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Activo"
+            }
+          },
+          {
+            "name": "pagina",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Pagina"
+            }
+          },
+          {
+            "name": "limite",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 12,
+              "title": "Limite"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ConductorOut"
+                  },
+                  "title": "Response Listar Api Conductores Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Conductores"
+        ],
+        "summary": "Crear",
+        "operationId": "crear_api_conductores_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConductorIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConductorOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/conductores/{item_id}": {
+      "get": {
+        "tags": [
+          "Conductores"
+        ],
+        "summary": "Obtener",
+        "operationId": "obtener_api_conductores__item_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Item Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConductorOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Conductores"
+        ],
+        "summary": "Actualizar",
+        "operationId": "actualizar_api_conductores__item_id__put",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Item Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConductorUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConductorOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Conductores"
+        ],
+        "summary": "Desactivar",
+        "operationId": "desactivar_api_conductores__item_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Item Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/pedidos": {
+      "get": {
+        "tags": [
+          "Pedidos"
+        ],
+        "summary": "Listar Pedidos",
+        "operationId": "listar_pedidos_api_pedidos_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "estado",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Estado"
+            }
+          },
+          {
+            "name": "pagina",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Pagina"
+            }
+          },
+          {
+            "name": "limite",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 12,
+              "title": "Limite"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PedidoResumen"
+                  },
+                  "title": "Response Listar Pedidos Api Pedidos Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Pedidos"
+        ],
+        "summary": "Crear Pedido",
+        "operationId": "crear_pedido_api_pedidos_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PedidoIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PedidoOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/pedidos/{pedido_id}": {
+      "get": {
+        "tags": [
+          "Pedidos"
+        ],
+        "summary": "Obtener Pedido",
+        "operationId": "obtener_pedido_api_pedidos__pedido_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "pedido_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Pedido Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PedidoOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Pedidos"
+        ],
+        "summary": "Actualizar Pedido",
+        "operationId": "actualizar_pedido_api_pedidos__pedido_id__put",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "pedido_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Pedido Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PedidoUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PedidoOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Pedidos"
+        ],
+        "summary": "Cancelar Pedido",
+        "description": "Cancela el pedido. Si ya está en una ruta vigente, la ruta se re-optimiza sin él (RF-007, incidente\nCANCELACION), igual que al registrar la cancelación desde la pantalla Rutas.",
+        "operationId": "cancelar_pedido_api_pedidos__pedido_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "pedido_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Pedido Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/clientes": {
+      "get": {
+        "tags": [
+          "Clientes"
+        ],
+        "summary": "Listar",
+        "operationId": "listar_api_clientes_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "activo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Activo"
+            }
+          },
+          {
+            "name": "pagina",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Pagina"
+            }
+          },
+          {
+            "name": "limite",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 12,
+              "title": "Limite"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ClienteOut"
+                  },
+                  "title": "Response Listar Api Clientes Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Clientes"
+        ],
+        "summary": "Crear",
+        "operationId": "crear_api_clientes_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClienteIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClienteOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/clientes/{item_id}": {
+      "get": {
+        "tags": [
+          "Clientes"
+        ],
+        "summary": "Obtener",
+        "operationId": "obtener_api_clientes__item_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Item Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClienteOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Clientes"
+        ],
+        "summary": "Actualizar",
+        "operationId": "actualizar_api_clientes__item_id__put",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Item Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClienteUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClienteOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Clientes"
+        ],
+        "summary": "Desactivar",
+        "operationId": "desactivar_api_clientes__item_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Item Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rutas/optimizar": {
+      "post": {
+        "tags": [
+          "Rutas"
+        ],
+        "summary": "Optimizar",
+        "operationId": "optimizar_api_rutas_optimizar_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OptimizarIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultadoPlanOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/rutas": {
+      "get": {
+        "tags": [
+          "Rutas"
+        ],
+        "summary": "Listar",
+        "operationId": "listar_api_rutas_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "fecha",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Fecha"
+            }
+          },
+          {
+            "name": "estado",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Uno o varios separados por coma: PLANIFICADA,EN_CURSO",
+              "title": "Estado"
+            },
+            "description": "Uno o varios separados por coma: PLANIFICADA,EN_CURSO"
+          },
+          {
+            "name": "vigentes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Solo las rutas de hoy (hora de Lima) y las que siguen en curso",
+              "default": false,
+              "title": "Vigentes"
+            },
+            "description": "Solo las rutas de hoy (hora de Lima) y las que siguen en curso"
+          },
+          {
+            "name": "pagina",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Pagina"
+            }
+          },
+          {
+            "name": "limite",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 12,
+              "title": "Limite"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RutaOut"
+                  },
+                  "title": "Response Listar Api Rutas Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rutas/mias": {
+      "get": {
+        "tags": [
+          "Rutas"
+        ],
+        "summary": "Mis Rutas",
+        "description": "Rutas del conductor autenticado (vista móvil del conductor).",
+        "operationId": "mis_rutas_api_rutas_mias_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RutaOut"
+                  },
+                  "type": "array",
+                  "title": "Response Mis Rutas Api Rutas Mias Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/rutas/mias/{ruta_id}/reporte": {
+      "post": {
+        "tags": [
+          "Rutas"
+        ],
+        "summary": "Reportar",
+        "description": "RES-09 / RES-10 · El conductor reporta tráfico, un accidente, una zona insegura o una avería y su ruta se\nre-optimiza. Solo puede reportar sobre su propia ruta (RES-08: acceso mínimo necesario).",
+        "operationId": "reportar_api_rutas_mias__ruta_id__reporte_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ruta_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Ruta Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReporteConductorIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultadoPlanOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rutas/{ruta_id}": {
+      "get": {
+        "tags": [
+          "Rutas"
+        ],
+        "summary": "Obtener",
+        "operationId": "obtener_api_rutas__ruta_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ruta_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Ruta Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RutaOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rutas/{ruta_id}/estado": {
+      "patch": {
+        "tags": [
+          "Rutas"
+        ],
+        "summary": "Cambiar Estado",
+        "operationId": "cambiar_estado_api_rutas__ruta_id__estado_patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ruta_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Ruta Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EstadoRutaIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RutaOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rutas/{ruta_id}/reoptimizar": {
+      "post": {
+        "tags": [
+          "Rutas"
+        ],
+        "summary": "Reoptimizar",
+        "operationId": "reoptimizar_api_rutas__ruta_id__reoptimizar_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ruta_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Ruta Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IncidenteIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultadoPlanOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rutas/{ruta_id}/incidentes": {
+      "get": {
+        "tags": [
+          "Rutas"
+        ],
+        "summary": "Incidentes",
+        "description": "Incidentes registrados sobre la ruta (trazabilidad de la re-optimización).",
+        "operationId": "incidentes_api_rutas__ruta_id__incidentes_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ruta_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Ruta Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/IncidenteOut"
+                  },
+                  "title": "Response Incidentes Api Rutas  Ruta Id  Incidentes Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rutas/{ruta_id}/paradas/{parada_id}/evidencia": {
+      "put": {
+        "tags": [
+          "Rutas"
+        ],
+        "summary": "Subir Evidencia",
+        "description": "US-014 · Foto que confirma una entrega ya marcada (sugerencia de un repartidor en la prueba SUS).",
+        "operationId": "subir_evidencia_api_rutas__ruta_id__paradas__parada_id__evidencia_put",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ruta_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Ruta Id"
+            }
+          },
+          {
+            "name": "parada_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Parada Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EvidenciaIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParadaOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Rutas"
+        ],
+        "summary": "Ver Evidencia",
+        "description": "Foto de la entrega para el planificador, el auditor o el propio conductor.",
+        "operationId": "ver_evidencia_api_rutas__ruta_id__paradas__parada_id__evidencia_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ruta_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Ruta Id"
+            }
+          },
+          {
+            "name": "parada_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Parada Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "image/jpeg": {}
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rutas/{ruta_id}/paradas/{parada_id}/entregada": {
+      "patch": {
+        "tags": [
+          "Rutas"
+        ],
+        "summary": "Marcar Entregada",
+        "description": "US-014 · El conductor (solo en su ruta) o el planificador marca una entrega como realizada.",
+        "operationId": "marcar_entregada_api_rutas__ruta_id__paradas__parada_id__entregada_patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ruta_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Ruta Id"
+            }
+          },
+          {
+            "name": "parada_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Parada Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParadaOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/indicadores": {
+      "get": {
+        "tags": [
+          "Indicadores y sostenibilidad"
+        ],
+        "summary": "Dashboard",
+        "operationId": "dashboard_api_indicadores_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "desde",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Desde"
+            }
+          },
+          {
+            "name": "hasta",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Hasta"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/indicadores/sostenibilidad": {
+      "get": {
+        "tags": [
+          "Indicadores y sostenibilidad"
+        ],
+        "summary": "Sostenibilidad",
+        "operationId": "sostenibilidad_api_indicadores_sostenibilidad_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "desde",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Desde"
+            }
+          },
+          {
+            "name": "hasta",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Hasta"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/indicadores/reporte.pdf": {
+      "get": {
+        "tags": [
+          "Indicadores y sostenibilidad"
+        ],
+        "summary": "Reporte",
+        "description": "RF-006 · Reporte PDF descargable del periodo.",
+        "operationId": "reporte_api_indicadores_reporte_pdf_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "desde",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Desde"
+            }
+          },
+          {
+            "name": "hasta",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Hasta"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/indicadores/costo-ciclo-vida": {
+      "get": {
+        "tags": [
+          "Indicadores y sostenibilidad"
+        ],
+        "summary": "Costo Ciclo Vida",
+        "operationId": "costo_ciclo_vida_api_indicadores_costo_ciclo_vida_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "desde",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Desde"
+            }
+          },
+          {
+            "name": "hasta",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Hasta"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/compensacion/plan": {
+      "get": {
+        "tags": [
+          "Indicadores y sostenibilidad"
+        ],
+        "summary": "Plan",
+        "operationId": "plan_api_compensacion_plan_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "desde",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Desde"
+            }
+          },
+          {
+            "name": "hasta",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Hasta"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/compensacion": {
+      "get": {
+        "tags": [
+          "Indicadores y sostenibilidad"
+        ],
+        "summary": "Listar",
+        "operationId": "listar_api_compensacion_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CompensacionOut"
+                  },
+                  "type": "array",
+                  "title": "Response Listar Api Compensacion Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Indicadores y sostenibilidad"
+        ],
+        "summary": "Registrar",
+        "operationId": "registrar_api_compensacion_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompensacionIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompensacionOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/sus/preguntas": {
+      "get": {
+        "tags": [
+          "Encuesta de usabilidad (SUS)"
+        ],
+        "summary": "Preguntas",
+        "operationId": "preguntas_api_sus_preguntas_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/sus": {
+      "post": {
+        "tags": [
+          "Encuesta de usabilidad (SUS)"
+        ],
+        "summary": "Responder",
+        "operationId": "responder_api_sus_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RespuestaSusIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaSusOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/sus/resultados": {
+      "get": {
+        "tags": [
+          "Encuesta de usabilidad (SUS)"
+        ],
+        "summary": "Resultados",
+        "operationId": "resultados_api_sus_resultados_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/health": {
+      "get": {
+        "tags": [
+          "Sistema"
+        ],
+        "summary": "Health",
+        "operationId": "health_api_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AuditoriaOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "fecha": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Fecha"
+          },
+          "usuario_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Usuario Id"
+          },
+          "correo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Correo"
+          },
+          "accion": {
+            "type": "string",
+            "title": "Accion"
+          },
+          "recurso": {
+            "type": "string",
+            "title": "Recurso"
+          },
+          "estado_http": {
+            "type": "integer",
+            "title": "Estado Http"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "fecha",
+          "usuario_id",
+          "correo",
+          "accion",
+          "recurso",
+          "estado_http"
+        ],
+        "title": "AuditoriaOut"
+      },
+      "ClienteIn": {
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 3,
+            "title": "Nombre"
+          },
+          "telefono": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^9\\d{8}$|^0\\d{6,8}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Telefono"
+          },
+          "direccion": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 3,
+            "title": "Direccion"
+          },
+          "distrito": {
+            "type": "string",
+            "enum": [
+              "San Juan de Lurigancho",
+              "El Agustino",
+              "Santa Anita",
+              "Ate"
+            ],
+            "title": "Distrito"
+          },
+          "punto_referencia": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Punto Referencia",
+            "examples": [
+              "Frente a la bodega El Ahorro"
+            ]
+          },
+          "restricciones_acceso": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Restricciones Acceso",
+            "examples": [
+              "No ingresar por la Av. Próceres; descargar por el jirón lateral"
+            ]
+          },
+          "hora_desde": {
+            "type": "string",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+            "title": "Hora Desde",
+            "default": "06:00",
+            "examples": [
+              "08:00"
+            ]
+          },
+          "hora_hasta": {
+            "type": "string",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+            "title": "Hora Hasta",
+            "default": "21:00",
+            "examples": [
+              "08:00"
+            ]
+          },
+          "dias_atencion": {
+            "type": "string",
+            "pattern": "^(LU|MA|MI|JU|VI|SA|DO)(,(LU|MA|MI|JU|VI|SA|DO))*$",
+            "title": "Dias Atencion",
+            "default": "LU,MA,MI,JU,VI,SA"
+          },
+          "lat": {
+            "type": "number",
+            "maximum": -11.85,
+            "minimum": -12.12,
+            "title": "Lat"
+          },
+          "lng": {
+            "type": "number",
+            "maximum": -76.78,
+            "minimum": -77.1,
+            "title": "Lng"
+          },
+          "activo": {
+            "type": "boolean",
+            "title": "Activo",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "nombre",
+          "direccion",
+          "distrito",
+          "lat",
+          "lng"
+        ],
+        "title": "ClienteIn"
+      },
+      "ClienteOut": {
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 3,
+            "title": "Nombre"
+          },
+          "telefono": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^9\\d{8}$|^0\\d{6,8}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Telefono"
+          },
+          "direccion": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 3,
+            "title": "Direccion"
+          },
+          "distrito": {
+            "type": "string",
+            "enum": [
+              "San Juan de Lurigancho",
+              "El Agustino",
+              "Santa Anita",
+              "Ate"
+            ],
+            "title": "Distrito"
+          },
+          "punto_referencia": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Punto Referencia",
+            "examples": [
+              "Frente a la bodega El Ahorro"
+            ]
+          },
+          "restricciones_acceso": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Restricciones Acceso",
+            "examples": [
+              "No ingresar por la Av. Próceres; descargar por el jirón lateral"
+            ]
+          },
+          "hora_desde": {
+            "type": "string",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+            "title": "Hora Desde",
+            "default": "06:00",
+            "examples": [
+              "08:00"
+            ]
+          },
+          "hora_hasta": {
+            "type": "string",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+            "title": "Hora Hasta",
+            "default": "21:00",
+            "examples": [
+              "08:00"
+            ]
+          },
+          "dias_atencion": {
+            "type": "string",
+            "pattern": "^(LU|MA|MI|JU|VI|SA|DO)(,(LU|MA|MI|JU|VI|SA|DO))*$",
+            "title": "Dias Atencion",
+            "default": "LU,MA,MI,JU,VI,SA"
+          },
+          "lat": {
+            "type": "number",
+            "maximum": -11.85,
+            "minimum": -12.12,
+            "title": "Lat"
+          },
+          "lng": {
+            "type": "number",
+            "maximum": -76.78,
+            "minimum": -77.1,
+            "title": "Lng"
+          },
+          "activo": {
+            "type": "boolean",
+            "title": "Activo",
+            "default": true
+          },
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nombre",
+          "direccion",
+          "distrito",
+          "lat",
+          "lng",
+          "id"
+        ],
+        "title": "ClienteOut"
+      },
+      "ClienteUpdate": {
+        "properties": {
+          "nombre": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 3
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nombre"
+          },
+          "telefono": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^9\\d{8}$|^0\\d{6,8}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Telefono"
+          },
+          "direccion": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 3
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Direccion"
+          },
+          "distrito": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "San Juan de Lurigancho",
+                  "El Agustino",
+                  "Santa Anita",
+                  "Ate"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distrito"
+          },
+          "punto_referencia": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Punto Referencia"
+          },
+          "restricciones_acceso": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Restricciones Acceso"
+          },
+          "hora_desde": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+                "examples": [
+                  "08:00"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hora Desde"
+          },
+          "hora_hasta": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+                "examples": [
+                  "08:00"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hora Hasta"
+          },
+          "dias_atencion": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(LU|MA|MI|JU|VI|SA|DO)(,(LU|MA|MI|JU|VI|SA|DO))*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dias Atencion"
+          },
+          "lat": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": -11.85,
+                "minimum": -12.12
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lat"
+          },
+          "lng": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": -76.78,
+                "minimum": -77.1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lng"
+          },
+          "activo": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Activo"
+          }
+        },
+        "type": "object",
+        "title": "ClienteUpdate"
+      },
+      "CompensacionIn": {
+        "properties": {
+          "fecha": {
+            "type": "string",
+            "format": "date",
+            "title": "Fecha"
+          },
+          "accion": {
+            "type": "string",
+            "enum": [
+              "REFORESTACION",
+              "BONO_CARBONO"
+            ],
+            "title": "Accion"
+          },
+          "proveedor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 150
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proveedor"
+          },
+          "co2_kg": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Co2 Kg"
+          },
+          "costo_soles": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Costo Soles",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "fecha",
+          "accion",
+          "co2_kg"
+        ],
+        "title": "CompensacionIn"
+      },
+      "CompensacionOut": {
+        "properties": {
+          "fecha": {
+            "type": "string",
+            "format": "date",
+            "title": "Fecha"
+          },
+          "accion": {
+            "type": "string",
+            "enum": [
+              "REFORESTACION",
+              "BONO_CARBONO"
+            ],
+            "title": "Accion"
+          },
+          "proveedor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 150
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Proveedor"
+          },
+          "co2_kg": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Co2 Kg"
+          },
+          "costo_soles": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Costo Soles",
+            "default": 0
+          },
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "fecha",
+          "accion",
+          "co2_kg",
+          "id"
+        ],
+        "title": "CompensacionOut"
+      },
+      "ConductorIn": {
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 3,
+            "title": "Nombre"
+          },
+          "dni": {
+            "type": "string",
+            "pattern": "^\\d{8}$",
+            "title": "Dni"
+          },
+          "licencia": {
+            "type": "string",
+            "maxLength": 20,
+            "minLength": 5,
+            "title": "Licencia"
+          },
+          "categoria_licencia": {
+            "type": "string",
+            "enum": [
+              "A-I",
+              "A-IIa",
+              "A-IIb",
+              "A-IIIa",
+              "A-IIIb",
+              "A-IIIc",
+              "B-IIb",
+              "B-IIc"
+            ],
+            "title": "Categoria Licencia",
+            "default": "A-IIb"
+          },
+          "anios_experiencia": {
+            "type": "integer",
+            "maximum": 60.0,
+            "minimum": 0.0,
+            "title": "Anios Experiencia",
+            "default": 0
+          },
+          "telefono": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^9\\d{8}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Telefono"
+          },
+          "disponible_desde": {
+            "type": "string",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+            "title": "Disponible Desde",
+            "default": "07:00",
+            "examples": [
+              "08:00"
+            ]
+          },
+          "disponible_hasta": {
+            "type": "string",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+            "title": "Disponible Hasta",
+            "default": "17:00",
+            "examples": [
+              "08:00"
+            ]
+          },
+          "jornada_max_min": {
+            "type": "integer",
+            "maximum": 600.0,
+            "minimum": 60.0,
+            "title": "Jornada Max Min",
+            "default": 480
+          },
+          "vehiculo_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vehiculo Id"
+          },
+          "usuario_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Usuario Id"
+          },
+          "partida_lat": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": -11.85,
+                "minimum": -12.12
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Partida Lat"
+          },
+          "partida_lng": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": -76.78,
+                "minimum": -77.1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Partida Lng"
+          },
+          "activo": {
+            "type": "boolean",
+            "title": "Activo",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "nombre",
+          "dni",
+          "licencia"
+        ],
+        "title": "ConductorIn"
+      },
+      "ConductorOut": {
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 3,
+            "title": "Nombre"
+          },
+          "dni": {
+            "type": "string",
+            "pattern": "^\\d{8}$",
+            "title": "Dni"
+          },
+          "licencia": {
+            "type": "string",
+            "maxLength": 20,
+            "minLength": 5,
+            "title": "Licencia"
+          },
+          "categoria_licencia": {
+            "type": "string",
+            "enum": [
+              "A-I",
+              "A-IIa",
+              "A-IIb",
+              "A-IIIa",
+              "A-IIIb",
+              "A-IIIc",
+              "B-IIb",
+              "B-IIc"
+            ],
+            "title": "Categoria Licencia",
+            "default": "A-IIb"
+          },
+          "anios_experiencia": {
+            "type": "integer",
+            "maximum": 60.0,
+            "minimum": 0.0,
+            "title": "Anios Experiencia",
+            "default": 0
+          },
+          "telefono": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^9\\d{8}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Telefono"
+          },
+          "disponible_desde": {
+            "type": "string",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+            "title": "Disponible Desde",
+            "default": "07:00",
+            "examples": [
+              "08:00"
+            ]
+          },
+          "disponible_hasta": {
+            "type": "string",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+            "title": "Disponible Hasta",
+            "default": "17:00",
+            "examples": [
+              "08:00"
+            ]
+          },
+          "jornada_max_min": {
+            "type": "integer",
+            "maximum": 600.0,
+            "minimum": 60.0,
+            "title": "Jornada Max Min",
+            "default": 480
+          },
+          "vehiculo_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vehiculo Id"
+          },
+          "usuario_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Usuario Id"
+          },
+          "partida_lat": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": -11.85,
+                "minimum": -12.12
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Partida Lat"
+          },
+          "partida_lng": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": -76.78,
+                "minimum": -77.1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Partida Lng"
+          },
+          "activo": {
+            "type": "boolean",
+            "title": "Activo",
+            "default": true
+          },
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nombre",
+          "dni",
+          "licencia",
+          "id"
+        ],
+        "title": "ConductorOut"
+      },
+      "ConductorUpdate": {
+        "properties": {
+          "nombre": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nombre"
+          },
+          "licencia": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Licencia"
+          },
+          "categoria_licencia": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "A-I",
+                  "A-IIa",
+                  "A-IIb",
+                  "A-IIIa",
+                  "A-IIIb",
+                  "A-IIIc",
+                  "B-IIb",
+                  "B-IIc"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Categoria Licencia"
+          },
+          "anios_experiencia": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 60.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Anios Experiencia"
+          },
+          "telefono": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^9\\d{8}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Telefono"
+          },
+          "disponible_desde": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+                "examples": [
+                  "08:00"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Disponible Desde"
+          },
+          "disponible_hasta": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+                "examples": [
+                  "08:00"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Disponible Hasta"
+          },
+          "jornada_max_min": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 600.0,
+                "minimum": 60.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Jornada Max Min"
+          },
+          "vehiculo_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vehiculo Id"
+          },
+          "usuario_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Usuario Id"
+          },
+          "partida_lat": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": -11.85,
+                "minimum": -12.12
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Partida Lat"
+          },
+          "partida_lng": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": -76.78,
+                "minimum": -77.1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Partida Lng"
+          },
+          "activo": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Activo"
+          }
+        },
+        "type": "object",
+        "title": "ConductorUpdate"
+      },
+      "ConfiguracionIn": {
+        "properties": {
+          "velocidad_kmh": {
+            "type": "number",
+            "maximum": 80.0,
+            "exclusiveMinimum": 5.0,
+            "title": "Velocidad Kmh"
+          },
+          "velocidad_punta_kmh": {
+            "type": "number",
+            "maximum": 80.0,
+            "exclusiveMinimum": 3.0,
+            "title": "Velocidad Punta Kmh"
+          },
+          "factor_vial": {
+            "type": "number",
+            "maximum": 3.0,
+            "minimum": 1.0,
+            "title": "Factor Vial"
+          },
+          "peso_co2": {
+            "type": "number",
+            "maximum": 10.0,
+            "minimum": 0.0,
+            "title": "Peso Co2"
+          },
+          "servicio_min": {
+            "type": "integer",
+            "maximum": 60.0,
+            "minimum": 1.0,
+            "title": "Servicio Min"
+          },
+          "limite_segundos": {
+            "type": "integer",
+            "maximum": 120.0,
+            "minimum": 1.0,
+            "title": "Limite Segundos"
+          },
+          "precio_diesel_galon": {
+            "type": "number",
+            "maximum": 100.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Precio Diesel Galon"
+          },
+          "costo_mantenimiento_km": {
+            "type": "number",
+            "maximum": 20.0,
+            "minimum": 0.0,
+            "title": "Costo Mantenimiento Km"
+          },
+          "digitos_placa_restringidos": {
+            "type": "string",
+            "maxLength": 60,
+            "pattern": "^$|^[1-7]:\\d(,\\d)*(;[1-7]:\\d(,\\d)*)*$",
+            "title": "Digitos Placa Restringidos",
+            "default": "",
+            "examples": [
+              "1:1,2;3:5,6"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "velocidad_kmh",
+          "velocidad_punta_kmh",
+          "factor_vial",
+          "peso_co2",
+          "servicio_min",
+          "limite_segundos",
+          "precio_diesel_galon",
+          "costo_mantenimiento_km"
+        ],
+        "title": "ConfiguracionIn"
+      },
+      "ConfiguracionOut": {
+        "properties": {
+          "velocidad_kmh": {
+            "type": "number",
+            "maximum": 80.0,
+            "exclusiveMinimum": 5.0,
+            "title": "Velocidad Kmh"
+          },
+          "velocidad_punta_kmh": {
+            "type": "number",
+            "maximum": 80.0,
+            "exclusiveMinimum": 3.0,
+            "title": "Velocidad Punta Kmh"
+          },
+          "factor_vial": {
+            "type": "number",
+            "maximum": 3.0,
+            "minimum": 1.0,
+            "title": "Factor Vial"
+          },
+          "peso_co2": {
+            "type": "number",
+            "maximum": 10.0,
+            "minimum": 0.0,
+            "title": "Peso Co2"
+          },
+          "servicio_min": {
+            "type": "integer",
+            "maximum": 60.0,
+            "minimum": 1.0,
+            "title": "Servicio Min"
+          },
+          "limite_segundos": {
+            "type": "integer",
+            "maximum": 120.0,
+            "minimum": 1.0,
+            "title": "Limite Segundos"
+          },
+          "precio_diesel_galon": {
+            "type": "number",
+            "maximum": 100.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Precio Diesel Galon"
+          },
+          "costo_mantenimiento_km": {
+            "type": "number",
+            "maximum": 20.0,
+            "minimum": 0.0,
+            "title": "Costo Mantenimiento Km"
+          },
+          "digitos_placa_restringidos": {
+            "type": "string",
+            "maxLength": 60,
+            "pattern": "^$|^[1-7]:\\d(,\\d)*(;[1-7]:\\d(,\\d)*)*$",
+            "title": "Digitos Placa Restringidos",
+            "default": "",
+            "examples": [
+              "1:1,2;3:5,6"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "velocidad_kmh",
+          "velocidad_punta_kmh",
+          "factor_vial",
+          "peso_co2",
+          "servicio_min",
+          "limite_segundos",
+          "precio_diesel_galon",
+          "costo_mantenimiento_km"
+        ],
+        "title": "ConfiguracionOut"
+      },
+      "EstadoRutaIn": {
+        "properties": {
+          "estado": {
+            "type": "string",
+            "enum": [
+              "PLANIFICADA",
+              "EN_CURSO",
+              "COMPLETADA"
+            ],
+            "title": "Estado"
+          }
+        },
+        "type": "object",
+        "required": [
+          "estado"
+        ],
+        "title": "EstadoRutaIn"
+      },
+      "EvidenciaIn": {
+        "properties": {
+          "imagen": {
+            "type": "string",
+            "maxLength": 600000,
+            "minLength": 30,
+            "pattern": "^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$",
+            "title": "Imagen",
+            "description": "data:image/jpeg;base64,... (máximo ~400 KB)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "imagen"
+        ],
+        "title": "EvidenciaIn",
+        "description": "Foto de la entrega como data URL (el celular la reduce antes de enviarla)."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "IncidenteIn": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "TRAFICO",
+              "ACCIDENTE",
+              "BLOQUEO_VIA",
+              "CLIMA",
+              "INSEGURIDAD",
+              "AVERIA_VEHICULO",
+              "PEDIDO_NUEVO",
+              "CANCELACION"
+            ],
+            "title": "Tipo"
+          },
+          "hora_actual": {
+            "type": "string",
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+            "title": "Hora Actual",
+            "examples": [
+              "08:00"
+            ]
+          },
+          "pedido_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pedido Id",
+            "description": "Pedido nuevo o cancelado (PEDIDO_NUEVO / CANCELACION)"
+          },
+          "demora_min": {
+            "type": "integer",
+            "maximum": 480.0,
+            "minimum": 0.0,
+            "title": "Demora Min",
+            "default": 0
+          },
+          "paradas_completadas": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Paradas Completadas",
+            "description": "IDs de pedido ya entregados"
+          },
+          "descripcion": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 250
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Descripcion"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tipo",
+          "hora_actual"
+        ],
+        "title": "IncidenteIn"
+      },
+      "IncidenteOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "ruta_id": {
+            "type": "integer",
+            "title": "Ruta Id"
+          },
+          "ruta_nueva_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ruta Nueva Id"
+          },
+          "tipo": {
+            "type": "string",
+            "title": "Tipo"
+          },
+          "hora": {
+            "type": "string",
+            "title": "Hora"
+          },
+          "demora_min": {
+            "type": "integer",
+            "title": "Demora Min"
+          },
+          "pedido_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pedido Id"
+          },
+          "descripcion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Descripcion"
+          },
+          "creado_en": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Creado En"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "ruta_id",
+          "ruta_nueva_id",
+          "tipo",
+          "hora",
+          "demora_min",
+          "pedido_id",
+          "descripcion",
+          "creado_en"
+        ],
+        "title": "IncidenteOut"
+      },
+      "LoginIn": {
+        "properties": {
+          "correo": {
+            "type": "string",
+            "format": "email",
+            "title": "Correo"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 72,
+            "minLength": 1,
+            "title": "Password"
+          }
+        },
+        "type": "object",
+        "required": [
+          "correo",
+          "password"
+        ],
+        "title": "LoginIn"
+      },
+      "OptimizarIn": {
+        "properties": {
+          "fecha": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fecha"
+          },
+          "pedido_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pedido Ids",
+            "description": "Vacío = todos los PENDIENTE"
+          },
+          "limite_segundos": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 120.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Limite Segundos"
+          }
+        },
+        "type": "object",
+        "title": "OptimizarIn"
+      },
+      "ParadaOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "orden": {
+            "type": "integer",
+            "title": "Orden"
+          },
+          "hora_llegada": {
+            "type": "string",
+            "title": "Hora Llegada"
+          },
+          "distancia_tramo_km": {
+            "type": "number",
+            "title": "Distancia Tramo Km"
+          },
+          "tiempo_tramo_min": {
+            "type": "integer",
+            "title": "Tiempo Tramo Min"
+          },
+          "congestion": {
+            "type": "string",
+            "title": "Congestion"
+          },
+          "fuera_ventana": {
+            "type": "boolean",
+            "title": "Fuera Ventana"
+          },
+          "estado": {
+            "type": "string",
+            "title": "Estado"
+          },
+          "pedido": {
+            "$ref": "#/components/schemas/PedidoParada"
+          },
+          "entregada_en": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entregada En"
+          },
+          "con_foto": {
+            "type": "boolean",
+            "title": "Con Foto",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "orden",
+          "hora_llegada",
+          "distancia_tramo_km",
+          "tiempo_tramo_min",
+          "congestion",
+          "fuera_ventana",
+          "estado",
+          "pedido"
+        ],
+        "title": "ParadaOut"
+      },
+      "PedidoIn": {
+        "properties": {
+          "codigo": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 20,
+                "minLength": 3
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Codigo",
+            "description": "Vacío = se genera automáticamente (PED-0001, PED-0002…)"
+          },
+          "cliente_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Cliente Id"
+          },
+          "direccion": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 3
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Direccion",
+            "description": "Vacío = la del cliente"
+          },
+          "punto_referencia": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Punto Referencia"
+          },
+          "lat": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": -11.85,
+                "minimum": -12.12
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lat",
+            "description": "Vacío = la ubicación del cliente"
+          },
+          "lng": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": -76.78,
+                "minimum": -77.1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lng"
+          },
+          "peso_kg": {
+            "type": "number",
+            "maximum": 5000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Peso Kg"
+          },
+          "volumen_m3": {
+            "type": "number",
+            "maximum": 30.0,
+            "minimum": 0.0,
+            "title": "Volumen M3",
+            "default": 0
+          },
+          "ventana_inicio": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+                "examples": [
+                  "08:00"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ventana Inicio",
+            "description": "Vacío = horario preferido del cliente"
+          },
+          "ventana_fin": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+                "examples": [
+                  "08:00"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ventana Fin"
+          },
+          "prioridad": {
+            "type": "string",
+            "enum": [
+              "EXPRESS",
+              "ESTANDAR",
+              "ECONOMICO"
+            ],
+            "title": "Prioridad",
+            "default": "ESTANDAR"
+          },
+          "tipo_producto": {
+            "type": "string",
+            "enum": [
+              "PERECEDERO",
+              "NO_PERECEDERO"
+            ],
+            "title": "Tipo Producto",
+            "default": "NO_PERECEDERO"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cliente_id",
+          "peso_kg"
+        ],
+        "title": "PedidoIn"
+      },
+      "PedidoOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "codigo": {
+            "type": "string",
+            "title": "Codigo"
+          },
+          "cliente_id": {
+            "type": "integer",
+            "title": "Cliente Id"
+          },
+          "cliente_nombre": {
+            "type": "string",
+            "title": "Cliente Nombre"
+          },
+          "direccion": {
+            "type": "string",
+            "title": "Direccion"
+          },
+          "punto_referencia": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Punto Referencia"
+          },
+          "lat": {
+            "type": "number",
+            "title": "Lat"
+          },
+          "lng": {
+            "type": "number",
+            "title": "Lng"
+          },
+          "peso_kg": {
+            "type": "number",
+            "title": "Peso Kg"
+          },
+          "volumen_m3": {
+            "type": "number",
+            "title": "Volumen M3"
+          },
+          "ventana_inicio": {
+            "type": "string",
+            "title": "Ventana Inicio"
+          },
+          "ventana_fin": {
+            "type": "string",
+            "title": "Ventana Fin"
+          },
+          "prioridad": {
+            "type": "string",
+            "title": "Prioridad"
+          },
+          "tipo_producto": {
+            "type": "string",
+            "title": "Tipo Producto"
+          },
+          "estado": {
+            "type": "string",
+            "title": "Estado"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "codigo",
+          "cliente_id",
+          "cliente_nombre",
+          "direccion",
+          "punto_referencia",
+          "lat",
+          "lng",
+          "peso_kg",
+          "volumen_m3",
+          "ventana_inicio",
+          "ventana_fin",
+          "prioridad",
+          "tipo_producto",
+          "estado"
+        ],
+        "title": "PedidoOut"
+      },
+      "PedidoParada": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "codigo": {
+            "type": "string",
+            "title": "Codigo"
+          },
+          "cliente_nombre": {
+            "type": "string",
+            "title": "Cliente Nombre"
+          },
+          "direccion": {
+            "type": "string",
+            "title": "Direccion"
+          },
+          "punto_referencia": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Punto Referencia"
+          },
+          "lat": {
+            "type": "number",
+            "title": "Lat"
+          },
+          "lng": {
+            "type": "number",
+            "title": "Lng"
+          },
+          "peso_kg": {
+            "type": "number",
+            "title": "Peso Kg"
+          },
+          "ventana_inicio": {
+            "type": "string",
+            "title": "Ventana Inicio"
+          },
+          "ventana_fin": {
+            "type": "string",
+            "title": "Ventana Fin"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "codigo",
+          "cliente_nombre",
+          "direccion",
+          "punto_referencia",
+          "lat",
+          "lng",
+          "peso_kg",
+          "ventana_inicio",
+          "ventana_fin"
+        ],
+        "title": "PedidoParada",
+        "description": "Datos del pedido que necesita el mapa, la lista de paradas y el modo conductor."
+      },
+      "PedidoResumen": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "codigo": {
+            "type": "string",
+            "title": "Codigo"
+          },
+          "cliente_nombre": {
+            "type": "string",
+            "title": "Cliente Nombre"
+          },
+          "peso_kg": {
+            "type": "number",
+            "title": "Peso Kg"
+          },
+          "volumen_m3": {
+            "type": "number",
+            "title": "Volumen M3"
+          },
+          "ventana_inicio": {
+            "type": "string",
+            "title": "Ventana Inicio"
+          },
+          "ventana_fin": {
+            "type": "string",
+            "title": "Ventana Fin"
+          },
+          "prioridad": {
+            "type": "string",
+            "title": "Prioridad"
+          },
+          "tipo_producto": {
+            "type": "string",
+            "title": "Tipo Producto"
+          },
+          "estado": {
+            "type": "string",
+            "title": "Estado"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "codigo",
+          "cliente_nombre",
+          "peso_kg",
+          "volumen_m3",
+          "ventana_inicio",
+          "ventana_fin",
+          "prioridad",
+          "tipo_producto",
+          "estado"
+        ],
+        "title": "PedidoResumen",
+        "description": "Solo las columnas que se ven en el listado de pedidos."
+      },
+      "PedidoUpdate": {
+        "properties": {
+          "direccion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Direccion"
+          },
+          "punto_referencia": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Punto Referencia"
+          },
+          "lat": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": -11.85,
+                "minimum": -12.12
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lat"
+          },
+          "lng": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": -76.78,
+                "minimum": -77.1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lng"
+          },
+          "peso_kg": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 5000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Peso Kg"
+          },
+          "volumen_m3": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 30.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Volumen M3"
+          },
+          "ventana_inicio": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+                "examples": [
+                  "08:00"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ventana Inicio"
+          },
+          "ventana_fin": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+                "examples": [
+                  "08:00"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ventana Fin"
+          },
+          "prioridad": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "EXPRESS",
+                  "ESTANDAR",
+                  "ECONOMICO"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prioridad"
+          },
+          "tipo_producto": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "PERECEDERO",
+                  "NO_PERECEDERO"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tipo Producto"
+          },
+          "estado": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "PENDIENTE",
+                  "ENTREGADO",
+                  "CANCELADO"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estado"
+          }
+        },
+        "type": "object",
+        "title": "PedidoUpdate"
+      },
+      "ReporteConductorIn": {
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "TRAFICO",
+              "ACCIDENTE",
+              "BLOQUEO_VIA",
+              "CLIMA",
+              "INSEGURIDAD",
+              "AVERIA_VEHICULO"
+            ],
+            "title": "Tipo"
+          },
+          "demora_min": {
+            "type": "integer",
+            "maximum": 180.0,
+            "minimum": 0.0,
+            "title": "Demora Min",
+            "default": 0
+          },
+          "descripcion": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 250
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Descripcion"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tipo"
+        ],
+        "title": "ReporteConductorIn",
+        "description": "RES-09 y RES-10 · Reporte del conductor desde la calle; la hora la pone el servidor (hora de Lima)."
+      },
+      "RespuestaSusIn": {
+        "properties": {
+          "codigo_participante": {
+            "type": "string",
+            "pattern": "^P\\d{1,3}$",
+            "title": "Codigo Participante",
+            "examples": [
+              "P1"
+            ]
+          },
+          "perfil": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 3,
+            "title": "Perfil",
+            "examples": [
+              "Estudiante de ingeniería, usa apps de reparto"
+            ]
+          },
+          "respuestas": {
+            "items": {
+              "type": "integer",
+              "maximum": 5.0,
+              "minimum": 1.0
+            },
+            "type": "array",
+            "maxItems": 10,
+            "minItems": 10,
+            "title": "Respuestas"
+          },
+          "tareas_completadas": {
+            "type": "integer",
+            "maximum": 5.0,
+            "minimum": 0.0,
+            "title": "Tareas Completadas",
+            "default": 0
+          },
+          "comentario": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comentario"
+          }
+        },
+        "type": "object",
+        "required": [
+          "codigo_participante",
+          "perfil",
+          "respuestas"
+        ],
+        "title": "RespuestaSusIn"
+      },
+      "RespuestaSusOut": {
+        "properties": {
+          "codigo_participante": {
+            "type": "string",
+            "pattern": "^P\\d{1,3}$",
+            "title": "Codigo Participante",
+            "examples": [
+              "P1"
+            ]
+          },
+          "perfil": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 3,
+            "title": "Perfil",
+            "examples": [
+              "Estudiante de ingeniería, usa apps de reparto"
+            ]
+          },
+          "respuestas": {
+            "items": {
+              "type": "integer",
+              "maximum": 5.0,
+              "minimum": 1.0
+            },
+            "type": "array",
+            "maxItems": 10,
+            "minItems": 10,
+            "title": "Respuestas"
+          },
+          "tareas_completadas": {
+            "type": "integer",
+            "maximum": 5.0,
+            "minimum": 0.0,
+            "title": "Tareas Completadas",
+            "default": 0
+          },
+          "comentario": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comentario"
+          },
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "creado_en": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Creado En"
+          },
+          "puntaje": {
+            "type": "number",
+            "title": "Puntaje",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "codigo_participante",
+          "perfil",
+          "respuestas",
+          "id",
+          "creado_en"
+        ],
+        "title": "RespuestaSusOut"
+      },
+      "ResultadoPlanOut": {
+        "properties": {
+          "estado": {
+            "type": "string",
+            "title": "Estado"
+          },
+          "rutas": {
+            "items": {
+              "$ref": "#/components/schemas/RutaOut"
+            },
+            "type": "array",
+            "title": "Rutas"
+          },
+          "no_asignados": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "No Asignados"
+          },
+          "distancia_total_km": {
+            "type": "number",
+            "title": "Distancia Total Km"
+          },
+          "co2_total_kg": {
+            "type": "number",
+            "title": "Co2 Total Kg"
+          },
+          "ahorro_km": {
+            "type": "number",
+            "title": "Ahorro Km"
+          },
+          "ahorro_co2_kg": {
+            "type": "number",
+            "title": "Ahorro Co2 Kg"
+          },
+          "tiempo_calculo_ms": {
+            "type": "integer",
+            "title": "Tiempo Calculo Ms"
+          },
+          "rutas_reemplazadas": {
+            "type": "integer",
+            "title": "Rutas Reemplazadas",
+            "description": "Rutas que aún no salían y se volvieron a planificar",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "estado",
+          "rutas",
+          "no_asignados",
+          "distancia_total_km",
+          "co2_total_kg",
+          "ahorro_km",
+          "ahorro_co2_kg",
+          "tiempo_calculo_ms"
+        ],
+        "title": "ResultadoPlanOut"
+      },
+      "RutaOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "fecha": {
+            "type": "string",
+            "format": "date",
+            "title": "Fecha"
+          },
+          "vehiculo": {
+            "$ref": "#/components/schemas/VehiculoOut"
+          },
+          "conductor": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ConductorOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "hora_inicio": {
+            "type": "string",
+            "title": "Hora Inicio"
+          },
+          "hora_fin": {
+            "type": "string",
+            "title": "Hora Fin"
+          },
+          "distancia_km": {
+            "type": "number",
+            "title": "Distancia Km"
+          },
+          "duracion_min": {
+            "type": "integer",
+            "title": "Duracion Min"
+          },
+          "descanso_min": {
+            "type": "integer",
+            "title": "Descanso Min"
+          },
+          "co2_kg": {
+            "type": "number",
+            "title": "Co2 Kg"
+          },
+          "distancia_base_km": {
+            "type": "number",
+            "title": "Distancia Base Km"
+          },
+          "co2_base_kg": {
+            "type": "number",
+            "title": "Co2 Base Kg"
+          },
+          "estado": {
+            "type": "string",
+            "title": "Estado"
+          },
+          "ruta_origen_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ruta Origen Id"
+          },
+          "partida_lat": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Partida Lat"
+          },
+          "partida_lng": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Partida Lng"
+          },
+          "paradas": {
+            "items": {
+              "$ref": "#/components/schemas/ParadaOut"
+            },
+            "type": "array",
+            "title": "Paradas"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "fecha",
+          "vehiculo",
+          "conductor",
+          "hora_inicio",
+          "hora_fin",
+          "distancia_km",
+          "duracion_min",
+          "descanso_min",
+          "co2_kg",
+          "distancia_base_km",
+          "co2_base_kg",
+          "estado",
+          "ruta_origen_id",
+          "paradas"
+        ],
+        "title": "RutaOut"
+      },
+      "TokenOut": {
+        "properties": {
+          "access_token": {
+            "type": "string",
+            "title": "Access Token"
+          },
+          "token_type": {
+            "type": "string",
+            "title": "Token Type",
+            "default": "bearer"
+          },
+          "usuario": {
+            "$ref": "#/components/schemas/UsuarioOut"
+          }
+        },
+        "type": "object",
+        "required": [
+          "access_token",
+          "usuario"
+        ],
+        "title": "TokenOut"
+      },
+      "UsuarioIn": {
+        "properties": {
+          "correo": {
+            "type": "string",
+            "format": "email",
+            "title": "Correo"
+          },
+          "nombre": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 3,
+            "title": "Nombre"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 72,
+            "minLength": 8,
+            "title": "Password"
+          },
+          "rol": {
+            "type": "string",
+            "enum": [
+              "ADMIN",
+              "PLANIFICADOR",
+              "CONDUCTOR",
+              "AUDITOR"
+            ],
+            "title": "Rol",
+            "default": "PLANIFICADOR"
+          }
+        },
+        "type": "object",
+        "required": [
+          "correo",
+          "nombre",
+          "password"
+        ],
+        "title": "UsuarioIn"
+      },
+      "UsuarioOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "correo": {
+            "type": "string",
+            "title": "Correo"
+          },
+          "nombre": {
+            "type": "string",
+            "title": "Nombre"
+          },
+          "rol": {
+            "type": "string",
+            "title": "Rol"
+          },
+          "activo": {
+            "type": "boolean",
+            "title": "Activo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "correo",
+          "nombre",
+          "rol",
+          "activo"
+        ],
+        "title": "UsuarioOut"
+      },
+      "UsuarioUpdate": {
+        "properties": {
+          "nombre": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 3
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nombre"
+          },
+          "rol": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "ADMIN",
+                  "PLANIFICADOR",
+                  "CONDUCTOR",
+                  "AUDITOR"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rol"
+          },
+          "activo": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Activo"
+          }
+        },
+        "type": "object",
+        "title": "UsuarioUpdate"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "VehiculoIn": {
+        "properties": {
+          "placa": {
+            "type": "string",
+            "pattern": "^[A-Z0-9]{3}-?[A-Z0-9]{3}$",
+            "title": "Placa",
+            "examples": [
+              "ABC-123"
+            ]
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "CAMIONETA",
+              "FURGON",
+              "MOTO"
+            ],
+            "title": "Tipo",
+            "default": "CAMIONETA"
+          },
+          "capacidad_kg": {
+            "type": "number",
+            "maximum": 20000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Capacidad Kg"
+          },
+          "volumen_m3": {
+            "type": "number",
+            "maximum": 60.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Volumen M3",
+            "default": 6.0
+          },
+          "combustible": {
+            "type": "string",
+            "enum": [
+              "DIESEL",
+              "GASOLINA",
+              "GLP",
+              "GNV",
+              "ELECTRICO"
+            ],
+            "title": "Combustible",
+            "default": "DIESEL"
+          },
+          "rendimiento": {
+            "type": "number",
+            "maximum": 200.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Rendimiento",
+            "description": "km/L, km/m³ (GNV) o km/kWh (eléctrico)"
+          },
+          "anio_fabricacion": {
+            "type": "integer",
+            "maximum": 2100.0,
+            "minimum": 1980.0,
+            "title": "Anio Fabricacion",
+            "default": 2018
+          },
+          "valor_adquisicion_soles": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Valor Adquisicion Soles",
+            "default": 0
+          },
+          "seguro_anual_soles": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Seguro Anual Soles",
+            "default": 0
+          },
+          "activo": {
+            "type": "boolean",
+            "title": "Activo",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "placa",
+          "capacidad_kg",
+          "rendimiento"
+        ],
+        "title": "VehiculoIn"
+      },
+      "VehiculoOut": {
+        "properties": {
+          "placa": {
+            "type": "string",
+            "title": "Placa"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "CAMIONETA",
+              "FURGON",
+              "MOTO"
+            ],
+            "title": "Tipo",
+            "default": "CAMIONETA"
+          },
+          "capacidad_kg": {
+            "type": "number",
+            "maximum": 20000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Capacidad Kg"
+          },
+          "volumen_m3": {
+            "type": "number",
+            "maximum": 60.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Volumen M3",
+            "default": 6.0
+          },
+          "combustible": {
+            "type": "string",
+            "enum": [
+              "DIESEL",
+              "GASOLINA",
+              "GLP",
+              "GNV",
+              "ELECTRICO"
+            ],
+            "title": "Combustible",
+            "default": "DIESEL"
+          },
+          "rendimiento": {
+            "type": "number",
+            "maximum": 200.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Rendimiento",
+            "description": "km/L, km/m³ (GNV) o km/kWh (eléctrico)"
+          },
+          "anio_fabricacion": {
+            "type": "integer",
+            "maximum": 2100.0,
+            "minimum": 1980.0,
+            "title": "Anio Fabricacion",
+            "default": 2018
+          },
+          "valor_adquisicion_soles": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Valor Adquisicion Soles",
+            "default": 0
+          },
+          "seguro_anual_soles": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Seguro Anual Soles",
+            "default": 0
+          },
+          "activo": {
+            "type": "boolean",
+            "title": "Activo",
+            "default": true
+          },
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "factor_emision_kg_km": {
+            "type": "number",
+            "title": "Factor Emision Kg Km"
+          },
+          "antiguedad_anios": {
+            "type": "integer",
+            "title": "Antiguedad Anios",
+            "default": 0
+          },
+          "restringido_centro": {
+            "type": "boolean",
+            "title": "Restringido Centro",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "placa",
+          "capacidad_kg",
+          "rendimiento",
+          "id",
+          "factor_emision_kg_km"
+        ],
+        "title": "VehiculoOut"
+      },
+      "VehiculoUpdate": {
+        "properties": {
+          "tipo": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "CAMIONETA",
+                  "FURGON",
+                  "MOTO"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tipo"
+          },
+          "capacidad_kg": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 20000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Capacidad Kg"
+          },
+          "volumen_m3": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 60.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Volumen M3"
+          },
+          "combustible": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "DIESEL",
+                  "GASOLINA",
+                  "GLP",
+                  "GNV",
+                  "ELECTRICO"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Combustible"
+          },
+          "rendimiento": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 200.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rendimiento"
+          },
+          "anio_fabricacion": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2100.0,
+                "minimum": 1980.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Anio Fabricacion"
+          },
+          "valor_adquisicion_soles": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valor Adquisicion Soles"
+          },
+          "seguro_anual_soles": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seguro Anual Soles"
+          },
+          "activo": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Activo"
+          }
+        },
+        "type": "object",
+        "title": "VehiculoUpdate"
+      },
+      "ZonaIn": {
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 3,
+            "title": "Nombre"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "RESTRINGIDA",
+              "RIESGO",
+              "SENSIBLE",
+              "DISTRITO",
+              "NO_PAVIMENTADA",
+              "NEBLINA"
+            ],
+            "title": "Tipo"
+          },
+          "poligono": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "maximum": -11.85,
+                  "minimum": -12.12
+                },
+                {
+                  "type": "number",
+                  "maximum": -76.78,
+                  "minimum": -77.1
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "maxItems": 200,
+            "minItems": 3,
+            "title": "Poligono"
+          },
+          "activa": {
+            "type": "boolean",
+            "title": "Activa",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "nombre",
+          "tipo",
+          "poligono"
+        ],
+        "title": "ZonaIn"
+      },
+      "ZonaOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "nombre": {
+            "type": "string",
+            "title": "Nombre"
+          },
+          "tipo": {
+            "type": "string",
+            "title": "Tipo"
+          },
+          "poligono": {
+            "items": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Poligono"
+          },
+          "activa": {
+            "type": "boolean",
+            "title": "Activa"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "nombre",
+          "tipo",
+          "poligono",
+          "activa"
+        ],
+        "title": "ZonaOut"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.db
+
+# Node
+node_modules/
+frontend/dist/
+frontend/coverage/
+
+# Entorno
+.env
+.env.*
+!.env.example
+
+# Temporales, respaldos y registros
+*~
+*.bak
+*.swp
+*.tmp
+*.log
+.vercel/
+
+# IDE / SO
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+
+# Pruebas E2E
+playwright-report/
+test-results/
+blob-report/
+build/
+e2e_test.db

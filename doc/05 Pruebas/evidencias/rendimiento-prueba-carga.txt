@@ -1,0 +1,17 @@
+
+planificacion 1: 30.4 s · 9 rutas · 245.2 km · 25.75 kg CO2 · sin asignar 0
+planificacion 2: 30.7 s · 9 rutas · 230.5 km · 18.58 kg CO2 · sin asignar 0
+planificacion 3: 30.4 s · 8 rutas · 234.9 km · 20.90 kg CO2 · sin asignar 0
+planificacion 4: 30.4 s · 11 rutas · 279.1 km · 35.50 kg CO2 · sin asignar 0
+planificacion 5: 30.4 s · 8 rutas · 206.8 km · 17.05 kg CO2 · sin asignar 0
+reoptimizacion 1: 10.2 s · 6 rutas · 178.9 km · 13.14 kg CO2 · sin asignar 0
+reoptimizacion 2: 10.2 s · 7 rutas · 162.8 km · 21.65 kg CO2 · sin asignar 0
+reoptimizacion 3: 10.2 s · 5 rutas · 158.2 km · 10.60 kg CO2 · sin asignar 0
+reoptimizacion 4: 10.2 s · 7 rutas · 182.9 km · 16.16 kg CO2 · sin asignar 0
+reoptimizacion 5: 10.2 s · 6 rutas · 159.8 km · 13.29 kg CO2 · sin asignar 0
+[{"escenario": "planificacion", "pedidos": 150, "vehiculos": 15, "limite_s": 30, "repeticiones": 5, "promedio_s": 
+30.5, "p95_s": 30.7, "max_s": 30.7, "max_sin_asignar": 0}, {"escenario": "reoptimizacion", "pedidos": 100, 
+"vehiculos": 14, "limite_s": 10, "repeticiones": 5, "promedio_s": 10.2, "p95_s": 10.2, "max_s": 10.2, 
+"max_sin_asignar": 0}]
+
+

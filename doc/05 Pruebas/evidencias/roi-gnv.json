@@ -1,0 +1,84 @@
+{
+  "km_mes_flota": 11753.7,
+  "km_mes_por_vehiculo": 783.6,
+  "escenarios": [
+    {
+      "rendimiento_gnv_km_m3": 7.5,
+      "precio_gnv_m3": 12.5,
+      "costo_km_diesel": 0.5137,
+      "costo_km_gnv": 1.6667,
+      "ahorro_anual_flota": -162616.57,
+      "inversion": 75000,
+      "beneficio_neto_3_anios": -562849.72,
+      "roi_3_anios_pct": -750.5,
+      "recuperacion_anios": null,
+      "precio_equilibrio_m3": 2.52,
+      "co2_evitado_t_anio": 5.7
+    },
+    {
+      "rendimiento_gnv_km_m3": 7.5,
+      "precio_gnv_m3": 4.0,
+      "costo_km_diesel": 0.5137,
+      "costo_km_gnv": 0.5333,
+      "ahorro_anual_flota": -2765.83,
+      "inversion": 75000,
+      "beneficio_neto_3_anios": -83297.48,
+      "roi_3_anios_pct": -111.1,
+      "recuperacion_anios": null,
+      "precio_equilibrio_m3": 2.52,
+      "co2_evitado_t_anio": 5.7
+    },
+    {
+      "rendimiento_gnv_km_m3": 7.5,
+      "precio_gnv_m3": 2.0,
+      "costo_km_diesel": 0.5137,
+      "costo_km_gnv": 0.2667,
+      "ahorro_anual_flota": 34846.11,
+      "inversion": 75000,
+      "beneficio_neto_3_anios": 29538.34,
+      "roi_3_anios_pct": 39.4,
+      "recuperacion_anios": 2.15,
+      "precio_equilibrio_m3": 2.52,
+      "co2_evitado_t_anio": 5.7
+    },
+    {
+      "rendimiento_gnv_km_m3": 12.0,
+      "precio_gnv_m3": 12.5,
+      "costo_km_diesel": 0.5137,
+      "costo_km_gnv": 1.0417,
+      "ahorro_anual_flota": -74463.59,
+      "inversion": 75000,
+      "beneficio_neto_3_anios": -298390.77,
+      "roi_3_anios_pct": -397.9,
+      "recuperacion_anios": null,
+      "precio_equilibrio_m3": 4.04,
+      "co2_evitado_t_anio": 19.32
+    },
+    {
+      "rendimiento_gnv_km_m3": 12.0,
+      "precio_gnv_m3": 4.0,
+      "costo_km_diesel": 0.5137,
+      "costo_km_gnv": 0.3333,
+      "ahorro_anual_flota": 25443.13,
+      "inversion": 75000,
+      "beneficio_neto_3_anios": 1329.38,
+      "roi_3_anios_pct": 1.8,
+      "recuperacion_anios": 2.95,
+      "precio_equilibrio_m3": 4.04,
+      "co2_evitado_t_anio": 19.32
+    },
+    {
+      "rendimiento_gnv_km_m3": 12.0,
+      "precio_gnv_m3": 2.0,
+      "costo_km_diesel": 0.5137,
+      "costo_km_gnv": 0.1667,
+      "ahorro_anual_flota": 48950.59,
+      "inversion": 75000,
+      "beneficio_neto_3_anios": 71851.77,
+      "roi_3_anios_pct": 95.8,
+      "recuperacion_anios": 1.53,
+      "precio_equilibrio_m3": 4.04,
+      "co2_evitado_t_anio": 19.32
+    }
+  ]
+}
