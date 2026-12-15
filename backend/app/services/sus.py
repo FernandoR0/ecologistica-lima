@@ -1,4 +1,4 @@
-"""ENB-007 · Cálculo del System Usability Scale (Brooke, 1996) y su clasificación.
+"""RNF-05 (encuesta SUS) · Cálculo del System Usability Scale (Brooke, 1996) y su clasificación.
 
 - Ítems impares (positivos): aporte = respuesta − 1.
 - Ítems pares (negativos): aporte = 5 − respuesta.

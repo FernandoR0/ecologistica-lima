@@ -44,6 +44,7 @@ Errores comunes: `401` token ausente o vencido, `403` rol sin permiso, `423` cue
 | POST, PUT, DELETE | `/api/pedidos[/{id}]` | ADMIN, PLANIFICADOR | Crear, editar, cancelar (re-optimiza si está en ruta) | RF-02 |
 | POST | `/api/rutas/optimizar` | ADMIN, PLANIFICADOR | Genera el plan con Búsqueda Tabú | RF-03 |
 | GET | `/api/rutas`, `/api/rutas/{id}` | Autenticado | Rutas (filtros `fecha`, `estado`, `vigentes`) y detalle | RF-04 |
+| GET | `/api/rutas/{id}/trazado` | Autenticado (conductor solo la suya) | Trazado por calles (OSRM) con alternas más seguras: `NORMAL`, `ALTERNA_SEGURA`, `CRUZA_RIESGO` o `LINEA_RECTA` por tramo | RF-04, RES-10 |
 | PATCH | `/api/rutas/{id}/estado` | ADMIN, PLANIFICADOR | PLANIFICADA → EN_CURSO → COMPLETADA | — |
 | POST | `/api/rutas/{id}/reoptimizar` | ADMIN, PLANIFICADOR | Registra un incidente y re-optimiza | RF-07 |
 | GET | `/api/rutas/{id}/incidentes` | Autenticado | Historial de incidentes | RF-07 |
@@ -148,5 +149,6 @@ Los vértices fuera del rango de Lima Este se rechazan con `422`.
 | Versión | Fecha | Autor | Descripción |
 |---|---|---|---|
 | 1.0.0 | 15/12/2026 | Fernando Rodrigo Chaupis Espinoza | Documentación de la API 2.0.0 para Lima |
+| 1.1.0 | 15/12/2026 | Fernando Rodrigo Chaupis Espinoza | Tiempo y hora punta en la función objetivo, salida justo a tiempo, sueldos en el costo del ciclo de vida, trazado por calles con rutas alternas seguras, numeración alineada a la consigna y prototipo interactivo |
 
 [← Índice de documentación](../README.md)

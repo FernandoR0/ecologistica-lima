@@ -149,7 +149,7 @@ describe('tabla de gestión (CrudPage)', () => {
   });
 });
 
-describe('Clientes y pedidos (RF-009, RF-002)', () => {
+describe('Clientes y pedidos (RF-09, RF-02)', () => {
   it('lista clientes con punto de referencia y restricciones', async () => {
     renderConSesion(<Clientes />, 'PLANIFICADOR', { '/clientes': { body: [CLIENTE], headers: { 'X-Total-Count': '1' } } });
     expect(await screen.findByText('Restaurante Wanka')).toBeInTheDocument();

@@ -17,7 +17,7 @@ async function prepararPedidos(request: APIRequestContext, h: Record<string, str
   }
 }
 
-test.describe('Rutas optimizadas, mapa y re-optimización (RF-003, RF-004, RF-007)', () => {
+test.describe('Rutas optimizadas, mapa y re-optimización (RF-03, RF-04, RF-07)', () => {
   test('genera el plan con Búsqueda Tabú y lo muestra en el mapa con tramos y congestión', async ({ page, request }, info) => {
     const h = await tokenApi(request, 'admin');
     await prepararPedidos(request, h, unico('RUT', info));
@@ -66,7 +66,7 @@ test.describe('Rutas optimizadas, mapa y re-optimización (RF-003, RF-004, RF-00
   });
 });
 
-test.describe('Modo conductor (US-014)', () => {
+test.describe('Modo conductor (RNF-05)', () => {
   test('el conductor ve su siguiente entrega y la marca como entregada', async ({ page, request }, info) => {
     const h = await tokenApi(request, 'admin');
     await prepararPedidos(request, h, unico('CON', info), 2);
@@ -98,10 +98,10 @@ test.describe('Modo conductor (US-014)', () => {
   });
 });
 
-test.describe('Modo conductor sin conexión (RNF-006)', () => {
+test.describe('Modo conductor sin conexión (RNF-06)', () => {
   test.use({ serviceWorkers: 'allow' });
 
-  test('sin señal la app abre desde el celular y guarda las entregas para enviarlas después (RNF-006)', async ({ page, context, request, browserName }, info) => {
+  test('sin señal la app abre desde el celular y guarda las entregas para enviarlas después (RNF-06)', async ({ page, context, request, browserName }, info) => {
     const h = await tokenApi(request, 'admin');
     await prepararPedidos(request, h, unico('OFF', info), 2);
     expect((await (await request.post(`${API}/rutas/optimizar`, { headers: h, data: {} })).json()).estado).toBe('FACTIBLE');

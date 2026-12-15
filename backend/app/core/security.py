@@ -1,4 +1,4 @@
-"""Hash de contraseñas (bcrypt, costo 12), tokens JWT y bloqueo por intentos fallidos (RN-001)."""
+"""Hash de contraseñas (bcrypt, costo 12), tokens JWT y bloqueo por intentos fallidos (RNF-02)."""
 
 from datetime import UTC, datetime, timedelta
 
@@ -38,7 +38,7 @@ def decode_token(token: str) -> dict:
 
 
 def bloqueado(usuario, ahora: datetime | None = None) -> bool:
-    """RN-001: la cuenta está bloqueada mientras `bloqueado_hasta` sea futuro."""
+    """RNF-02: la cuenta está bloqueada mientras `bloqueado_hasta` sea futuro."""
     ahora = ahora or datetime.now(UTC).replace(tzinfo=None)
     return usuario.bloqueado_hasta is not None and usuario.bloqueado_hasta > ahora
 

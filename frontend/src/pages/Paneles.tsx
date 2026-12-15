@@ -1,4 +1,4 @@
-/** RF-005 dashboard · RF-006 sostenibilidad · RF-010 compensación de carbono. */
+/** RF-05 dashboard · RF-06 sostenibilidad · RF-10 compensación de carbono. */
 import { useEffect, useState, type FormEvent } from 'react';
 import { api, descargar, post } from '../api';
 import { Navigate } from 'react-router-dom';
@@ -18,7 +18,7 @@ interface Sostenibilidad {
 interface PlanCompensacion { co2_pendiente_kg: number; meta: string; opciones: Record<string, string | number>[] }
 interface CostoVehiculo {
   placa: string; km: number; combustible_soles: number; mantenimiento_soles: number; depreciacion_soles: number;
-  seguros_soles: number; total_soles: number; costo_por_km: number;
+  seguros_soles: number; sueldos_soles: number; total_soles: number; costo_por_km: number;
 }
 interface CostoCicloVida { dias: number; vehiculos: CostoVehiculo[]; total_soles: number }
 
@@ -41,7 +41,7 @@ export function Inicio() {
     if (!usuario || esConductor) return;
     api<Dashboard>('/indicadores').then(setD).catch((e) => setError(e.message));
   }, [usuario, esConductor]);
-  // RF-011: el conductor entra directamente al modo conductor
+  // RNF-02: el conductor entra directamente al modo conductor
   if (esConductor) return <Navigate to="/mi-ruta" replace />;
   if (error) return <p className="error">{error}</p>;
   if (!d) return <p className="muted">Cargando indicadores…</p>;
@@ -134,15 +134,15 @@ export function SostenibilidadPage() {
       {lcc && (
         <div className="tarjeta">
           <h2>Costo del ciclo de vida de la flota ({lcc.dias} días)</h2>
-          <p className="muted">Combustible + mantenimiento (S/ 1,20 por km) + depreciación (20 % anual) + seguros prorrateados.</p>
+          <p className="muted">Combustible + mantenimiento (S/ 1,20 por km) + depreciación (20 % anual) + seguros + sueldo del conductor (S/ 1 500 al mes), prorrateados.</p>
           <div className="tabla-scroll">
             <table>
-              <thead><tr><th>Placa</th><th>km</th><th>Combustible</th><th>Mantenimiento</th><th>Depreciación</th><th>Seguros</th><th>Total (S/)</th><th>S/ por km</th></tr></thead>
+              <thead><tr><th>Placa</th><th>km</th><th>Combustible</th><th>Mantenimiento</th><th>Depreciación</th><th>Seguros</th><th>Sueldo</th><th>Total (S/)</th><th>S/ por km</th></tr></thead>
               <tbody>
                 {lcc.vehiculos.map((v) => (
                   <tr key={v.placa}>
                     <td>{v.placa}</td><td>{v.km}</td><td>{v.combustible_soles}</td><td>{v.mantenimiento_soles}</td>
-                    <td>{v.depreciacion_soles}</td><td>{v.seguros_soles}</td><td>{v.total_soles}</td><td>{v.costo_por_km}</td>
+                    <td>{v.depreciacion_soles}</td><td>{v.seguros_soles}</td><td>{v.sueldos_soles}</td><td>{v.total_soles}</td><td>{v.costo_por_km}</td>
                   </tr>
                 ))}
               </tbody>

@@ -65,7 +65,7 @@ class UsuarioUpdate(BaseModel):
     activo: bool | None = None
 
 
-# ---------- Vehículos (RF-001) ----------
+# ---------- Vehículos (RF-01) ----------
 class VehiculoIn(BaseModel):
     placa: str = Field(pattern=r"^[A-Z0-9]{3}-?[A-Z0-9]{3}$", examples=["ABC-123"])
     tipo: TipoVehiculo = "CAMIONETA"
@@ -110,7 +110,7 @@ class VehiculoOut(ORM, VehiculoIn):
         return obj
 
 
-# ---------- Conductores (RF-008) ----------
+# ---------- Conductores (RF-08) ----------
 class ConductorIn(BaseModel):
     nombre: str = Field(min_length=3, max_length=120)
     dni: str = Field(pattern=r"^\d{8}$")
@@ -158,7 +158,7 @@ class ConductorOut(ORM, ConductorIn):
     id: int
 
 
-# ---------- Clientes (RF-009) ----------
+# ---------- Clientes (RF-09) ----------
 class ClienteIn(BaseModel):
     nombre: str = Field(min_length=3, max_length=150)
     telefono: str | None = Field(default=None, pattern=r"^9\d{8}$|^0\d{6,8}$")
@@ -207,7 +207,7 @@ class ClienteOut(ORM, ClienteIn):
     id: int
 
 
-# ---------- Pedidos (RF-002) ----------
+# ---------- Pedidos (RF-02) ----------
 class PedidoIn(BaseModel):
     codigo: str | None = Field(
         default=None, min_length=3, max_length=20,
@@ -298,7 +298,21 @@ class PedidoParada(ORM):
     ventana_fin: str
 
 
-# ---------- Rutas (RF-003, RF-004, RF-007) ----------
+# ---------- Rutas (RF-03, RF-04, RF-07) ----------
+class TramoTrazadoOut(BaseModel):
+    """Tramo por calles entre dos puntos consecutivos de la ruta (RF-04, RES-10)."""
+
+    linea: list[list[float]]
+    km: float | None = None
+    estado: Literal["NORMAL", "ALTERNA_SEGURA", "CRUZA_RIESGO", "LINEA_RECTA"]
+    zonas: list[str] = []
+
+
+class TrazadoOut(BaseModel):
+    fuente: Literal["OSRM", "LINEA_RECTA"]
+    tramos: list[TramoTrazadoOut]
+
+
 class OptimizarIn(BaseModel):
     fecha: date | None = None
     pedido_ids: list[int] | None = Field(default=None, description="Vacío = todos los PENDIENTE")
@@ -410,7 +424,7 @@ class EstadoRutaIn(BaseModel):
     estado: Literal["PLANIFICADA", "EN_CURSO", "COMPLETADA"]
 
 
-# ---------- Compensación (RF-010) ----------
+# ---------- Compensación (RF-10) ----------
 class CompensacionIn(BaseModel):
     fecha: date
     accion: Literal["REFORESTACION", "BONO_CARBONO"]
@@ -423,7 +437,7 @@ class CompensacionOut(ORM, CompensacionIn):
     id: int
 
 
-# ---------- Administración (RF-012) ----------
+# ---------- Administración (RNF-02 (administración)) ----------
 class ConfiguracionIn(BaseModel):
     velocidad_kmh: float = Field(gt=5, le=80)
     velocidad_punta_kmh: float = Field(gt=3, le=80)
@@ -468,7 +482,7 @@ class ZonaOut(ORM):
     activa: bool
 
 
-# ---------- Encuesta SUS (ENB-007) ----------
+# ---------- Encuesta SUS (RNF-05 (encuesta SUS)) ----------
 class RespuestaSusIn(BaseModel):
     codigo_participante: str = Field(pattern=r"^P\d{1,3}$", examples=["P1"])
     perfil: str = Field(min_length=3, max_length=60, examples=["Estudiante de ingeniería, usa apps de reparto"])

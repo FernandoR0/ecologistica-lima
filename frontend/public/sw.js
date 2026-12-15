@@ -1,5 +1,5 @@
 /*
- * RNF-006 · Service worker de EcoLogística: guarda la aplicación en el celular para que el modo conductor
+ * RNF-06 · Service worker de EcoLogística: guarda la aplicación en el celular para que el modo conductor
  * abra aunque no haya señal. Los datos de la API no se guardan aquí (los maneja src/offline.ts).
  */
 const VERSION = 'ecologistica-v1';

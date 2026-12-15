@@ -61,10 +61,10 @@ con el límite del motor en 30 s:
 | Indicador | Ruta secuencial | Ruta optimizada | Diferencia |
 |---|--:|--:|--:|
 | Pedidos | 20 | 20 asignados | 0 sin asignar |
-| Vehículos usados | — | 3 | — |
-| Distancia | 82,34 km | 58,80 km | **-28,6 %** |
-| CO₂ | 15,61 kg | 11,12 kg | **-28,7 %** |
-| Tiempo de cálculo | — | 30,0 s | ≤ 45 s |
+| Vehículos usados | — | 4 | — |
+| Distancia | 74,00 km | 57,22 km | **-22,7 %** |
+| CO₂ | 16,85 kg | 12,05 kg | **-28,5 %** |
+| Tiempo de cálculo | — | 21,0 s | ≤ 45 s |
 
 Los pedidos de "Bodega Los Cerros", ubicada en la zona sin pavimentar de las laderas de SJL, los atiende el vehículo
 eléctrico EXA-305 (600 kg). Las camionetas de 1 500 y 1 200 kg no entran a esa zona.
@@ -76,7 +76,8 @@ Las capturas de cada pantalla están en [Prototipos de interfaz](../02%20Diseno%
 | Limitación | Motivo | Mitigación en el MVP | Siguiente paso |
 |---|---|---|---|
 | Tráfico en tiempo real sin activar | Google exige un perfil de facturación con prepago; Waze CCP y SIMAT requieren convenio | Perfil de hora punta + reportes de conductores y planificador | Poner la clave de Google en `GOOGLE_MAPS_API_KEY` (código ya listo) |
-| Distancias en línea recta × factor vial | Sin servidor de rutas (OSRM) | Factor 1,3 ajustable | OSRM propio con la red vial de Lima |
+| La optimización usa distancias en línea recta × factor vial | Una matriz de 150 × 150 por calles exige un servidor de rutas propio | Factor 1,3 ajustable. El mapa sí dibuja cada ruta por las calles con OSRM y sugiere alternas más seguras (RES-10) | OSRM propio con la red vial de Lima para la matriz de distancias |
+| El trazado por calles usa el servidor público de OSRM | Servicio de demostración con límite de uso | Si no responde, el mapa dibuja líneas rectas y lo avisa por tramo | OSRM propio (`OSRM_URL`) |
 | Zonas cargadas a mano | No hay fuente abierta de calles sin pavimentar ni de delitos por cuadra | El ADMIN las dibuja; datos de la PNP y de los conductores | Importar capas de la Municipalidad o del INEI si se publican |
 | 1 000 pedidos no se resuelven en una sola instancia en 45 s | Tamaño del problema | Probado hasta 150 pedidos / 15 vehículos | Partición por distrito (ver [Arquitectura](../02%20Diseno%20de%20la%20solucion/01%20Arquitectura.md)) |
 
@@ -87,5 +88,6 @@ Las capturas de cada pantalla están en [Prototipos de interfaz](../02%20Diseno%
 | Versión | Fecha | Autor | Descripción |
 |---|---|---|---|
 | 1.0.0 | 15/12/2026 | Fernando Rodrigo Chaupis Espinoza | Alcance, reutilización y demostración del MVP para Lima |
+| 1.1.0 | 15/12/2026 | Fernando Rodrigo Chaupis Espinoza | Tiempo y hora punta en la función objetivo, salida justo a tiempo, sueldos en el costo del ciclo de vida, trazado por calles con rutas alternas seguras, numeración alineada a la consigna y prototipo interactivo |
 
 [← Índice de documentación](../README.md)

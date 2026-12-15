@@ -1,4 +1,4 @@
-"""Emisiones y consumo de combustible (RN-009, Green VRP).
+"""Emisiones y consumo de combustible (RF-01, Green VRP).
 
 Factores de emisión por unidad de energía (kg CO₂), valores de referencia IPCC 2006 / MINAM:
 - Diésel 2,68 kg/L · Gasolina 2,31 kg/L · GLP 1,51 kg/L · GNV 1,93 kg/m³

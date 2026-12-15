@@ -6,7 +6,7 @@
 |---|---|
 | Proyecto | EcoLogística Lima |
 | Autor | Fernando Rodrigo Chaupis Espinoza |
-| Versión | 1.0.0 |
+| Versión | 1.1.0 |
 | Fecha | 15/12/2026 |
 
 ---
@@ -76,6 +76,8 @@ flowchart LR
         s1[planificacion<br/>planificar · reoptimizar]
         s2[indicadores<br/>dashboard · TCO · compensación]
         s3[reporte_pdf]
+        s4[trazado<br/>calles y alternas seguras]
+        s5[trafico<br/>Google Routes API]
     end
     subgraph opt["app/optimization (sin BD ni HTTP)"]
         o1[vrptw<br/>modelo y Búsqueda Tabú]
@@ -84,6 +86,8 @@ flowchart LR
     end
     m[(app/models<br/>SQLAlchemy)]
     r4 --> s1 --> o1 --> o2 & o3
+    s1 --> s5
+    r4 --> s4 -->|HTTP| osrm[(OSRM<br/>OpenStreetMap)]
     r5 --> s2 --> s3
     s1 & s2 --> m
 ```
@@ -129,5 +133,6 @@ y se puede mover a un trabajador aparte sin cambiar su código.
 | Versión | Fecha | Autor | Descripción |
 |---|---|---|---|
 | 1.0.0 | 15/12/2026 | Fernando Rodrigo Chaupis Espinoza | Arquitectura C4, decisiones y plan de escalabilidad |
+| 1.1.0 | 15/12/2026 | Fernando Rodrigo Chaupis Espinoza | Tiempo y hora punta en la función objetivo, salida justo a tiempo, sueldos en el costo del ciclo de vida, trazado por calles con rutas alternas seguras, numeración alineada a la consigna y prototipo interactivo |
 
 [← Índice de documentación](../README.md)

@@ -1,4 +1,4 @@
-"""Pruebas de integración: gestión (RF-001, RF-002, RF-008, RF-009) y flujo pedido → ruta → incidente → indicadores."""
+"""Pruebas de integración: gestión (RF-01, RF-02, RF-08, RF-09) y flujo pedido → ruta → incidente → indicadores."""
 
 from datetime import date
 

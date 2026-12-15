@@ -5,7 +5,7 @@
 | Campo | Valor |
 |---|---|
 | Proyecto | EcoLogística Lima |
-| Versión | 1.0.0 |
+| Versión | 1.1.0 |
 | Fecha | 15/12/2026 |
 | Autor | Fernando Rodrigo Chaupis Espinoza |
 
@@ -44,7 +44,7 @@ backend/                     API y motor (Python 3.12)
     prueba_carga.py          rendimiento: 150 pedidos / 15 vehículos y re-optimización
     roi_gnv.py               ROI de migrar la flota a GNV
     servidor_e2e.py          API con base aislada para Playwright
-  tests/                     pytest (91 pruebas)
+  tests/                     pytest (99 pruebas)
 frontend/                    SPA (React 19 + TypeScript + Vite)
   src/
     api.ts                   cliente HTTP, tipos y manejo de errores
@@ -63,14 +63,19 @@ docker-compose.yml           PostgreSQL + API + frontend
 | Elemento | Descripción |
 |---|---|
 | `Instancia` | Entrada pura: depósito, pedidos (`PedidoNodo`), vehículos (`VehiculoRecurso`), velocidades, peso del CO₂ y zonas (riesgo, sensibles, neblina) con la bandera `invierno` |
-| `resolver(inst, limite_segundos)` | Arma el modelo de OR-Tools y devuelve un `Plan` |
-| Costo del arco | `distancia × (1 + peso_co2 × emisión_vehículo / emisión_máxima) × riesgo × sensible × neblina`, uno por vehículo |
+| `resolver(inst, limite_segundos)` | Arma el modelo de OR-Tools (`_Modelo`), lo resuelve y devuelve un `Plan`. Usa 70 % del límite en la búsqueda principal y el resto en hasta 2 reparaciones de jornada |
+| Costo del arco (función objetivo) | `1000 × km × (1 + peso_co2 × emisión_vehículo / emisión_máxima) × riesgo × sensible × neblina + peso_tiempo × minutos (viaje con hora punta + servicio)`, uno por vehículo. Combustible y CO₂ son proporcionales a los km del vehículo; `peso_tiempo = 70` ≈ sueldo del conductor por minuto frente al costo por km |
+| `velocidad_media_kmh` | Velocidad media armónica de la jornada de cada vehículo con el perfil de hora punta (15 km/h de 7:00 a 9:00 y de 17:00 a 20:00, 25 km/h el resto). Es la velocidad que usa la búsqueda para el tiempo de viaje |
+| Penalidades | Por minuto de retraso sobre la ventana (`SetCumulVarSoftUpperBound`) y por pedido no atendido según prioridad |
 | Dimensiones | `Peso` y `Volumen` (capacidad), `Tiempo` (ventanas, jornada y hora de inicio de cada conductor) |
 | Restricciones duras | Capacidad, jornada, Centro Histórico (vehículos permitidos), vías sin pavimentar (`CAPACIDAD_MAX_SIN_PAVIMENTAR_KG = 1000`) |
 | Ventanas horarias | Blandas: se puede llegar tarde hasta un máximo con una penalidad por minuto (`penalidad_tardanza_min`); la parada queda marcada `fuera_ventana` |
 | Prioridad | Penalidad por dejar un pedido sin asignar: mayor para EXPRESS y perecederos |
 | Metaheurística | Solución inicial `PATH_CHEAPEST_ARC` y mejora con `TABU_SEARCH` hasta el límite de tiempo |
-| `_simular` | Recalcula las horas con la velocidad de hora punta, la neblina (+25 % de 6:00 a 8:00) y el descanso de 60 min cada 240 min |
+| `_simular` | Recalcula las horas minuto a minuto con la velocidad de hora punta, la neblina (+25 % de 6:00 a 8:00) y el descanso de 60 min cada 240 min |
+| Salida justo a tiempo | Si la primera parada obliga a esperar, la salida se retrasa (de 5 en 5 min) mientras la simulación no agregue llegadas fuera de ventana ni pase la jornada |
+| Reparación de jornada | Si una ruta simulada supera la jornada del conductor, se recorta el tope de ese vehículo por el exceso y se vuelve a resolver (máx. 2 veces) |
+| `services/trazado.py` | Trazado por calles con OSRM y rutas alternas más seguras: si un tramo cruza una zona de riesgo pide alternativas y toma la que menos pasa por ella sin alargar más de 50 %; sin OSRM dibuja líneas rectas |
 
 Constantes relevantes:
 
@@ -92,6 +97,9 @@ DEMORA_NEBLINA = 1.25
    ese tiempo y su color de congestión; los demás, el perfil de hora punta.
 6. `vrptw.resolver` devuelve el plan; `_resolver` lo guarda como `Ruta` y `Parada` con su CO₂ y su línea base
    (ruta secuencial).
+
+7. Al abrir el mapa, el frontend pide `GET /api/rutas/{id}/trazado` (`services/trazado.py`) para dibujar cada tramo por
+   las calles y mostrar las alternas más seguras.
 
 `reoptimizar` sigue el mismo camino con las paradas pendientes de una ruta, desde la ubicación de la última entrega.
 
@@ -122,5 +130,6 @@ DEMORA_NEBLINA = 1.25
 | Versión | Fecha | Autor | Descripción |
 |---|---|---|---|
 | 1.0.0 | 15/12/2026 | Fernando Rodrigo Chaupis Espinoza | Mapa del código y del motor de optimización |
+| 1.1.0 | 15/12/2026 | Fernando Rodrigo Chaupis Espinoza | Tiempo y hora punta en la función objetivo, salida justo a tiempo, sueldos en el costo del ciclo de vida, trazado por calles con rutas alternas seguras, numeración alineada a la consigna y prototipo interactivo |
 
 [← Índice de documentación](../README.md)

@@ -87,12 +87,12 @@ Carga manual de datos que permite RES-09: calles de tierra, neblina, colegios, r
 
 | Indicador | Resultado | Meta |
 |---|--:|--:|
-| 150 pedidos / 15 vehículos | **30,7 s** máx. | ≤ 45 s |
-| Re-optimización (100 pedidos) | **10,2 s** | < 30 s |
-| Km con los datos de Lima | **-28,6 %** | — |
-| CO₂ con los datos de Lima | **-28,7 %** | — |
+| 150 pedidos / 15 vehículos | **29,4 s** máx. | ≤ 45 s |
+| Re-optimización (100 pedidos) | **9,2 s** | < 30 s |
+| Km con los datos de Lima | **-22,7 %** | — |
+| CO₂ con los datos de Lima | **-28,5 %** | — |
 | RF-01 a RF-07 implementados | **100 %** | ≥ 70 % |
-| Pruebas | 81 + 107 + 28 E2E, todas aprobadas | — |
+| Pruebas | 99 + 108 + 28 E2E, todas aprobadas | — |
 
 ---
 

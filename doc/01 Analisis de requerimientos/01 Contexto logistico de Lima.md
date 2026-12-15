@@ -8,7 +8,7 @@
 | Curso | Taller de Proyectos 2 - Ingeniería de Sistemas e Informática, Universidad Continental |
 | Evaluación | Sustitutoria 2026-10 |
 | Autor | Fernando Rodrigo Chaupis Espinoza |
-| Versión | 1.0.0 |
+| Versión | 1.1.0 |
 | Fecha | 15/12/2026 |
 
 ---
@@ -61,6 +61,14 @@ PNP, la municipalidad o los reportes de los conductores (RES-09).
 | Municipalidad de Lima | Restricciones en el Centro Histórico | Zona restringida para diésel de más de 15 años |
 | MTC | Licencias por categoría | La categoría de licencia del conductor debe corresponder al vehículo asignado |
 
+**Nota sobre las normas citadas.** Se respetan los números de norma que da el caso. Al revisarlos se observó que la
+Ley N.º 30224 corresponde a la creación del Sistema Nacional para la Calidad (INACAL); la jornada y los descansos de
+conducción se regulan en la Ley N.º 27181 (Ley General de Transporte y Tránsito Terrestre) y sus reglamentos del MTC
+(D.S. N.º 016-2009-MTC, Reglamento Nacional de Tránsito, y D.S. N.º 017-2009-MTC, Reglamento Nacional de
+Administración de Transporte). La restricción por placa también debe confirmarse con la ordenanza vigente. Los valores
+que usa el sistema (8 h de jornada, 1 h de descanso cada 4 h, días por placa) son parámetros que el administrador
+puede ajustar si la norma vigente cambia.
+
 ## 5. Horas punta
 
 | Franja | Velocidad usada por el motor |
@@ -85,5 +93,6 @@ una entidad pública (ver la factibilidad técnica).
 | Versión | Fecha | Autor | Descripción |
 |---|---|---|---|
 | 1.0.0 | 15/12/2026 | Fernando Rodrigo Chaupis Espinoza | Contexto de Lima Este para la evaluación sustitutoria |
+| 1.1.0 | 15/12/2026 | Fernando Rodrigo Chaupis Espinoza | Tiempo y hora punta en la función objetivo, salida justo a tiempo, sueldos en el costo del ciclo de vida, trazado por calles con rutas alternas seguras, numeración alineada a la consigna y prototipo interactivo |
 
 [← Índice de documentación](../README.md)

@@ -6,7 +6,7 @@
 |---|---|
 | Proyecto | EcoLogística Lima |
 | Autor | Fernando Rodrigo Chaupis Espinoza |
-| Versión | 1.0.0 |
+| Versión | 1.1.0 |
 | Fecha | 15/12/2026 |
 
 ---
@@ -18,8 +18,8 @@ tráfico cambia de golpe en hora punta (7:00-9:00 y 17:00-20:00).
 
 | CA | Criterio | Resultado medido |
 |---|---|---|
-| CA-RNF01.1 | 150 pedidos / 15 vehículos en ≤ 45 s (5 corridas) | Máximo 30,7 s, P95 30,7 s, 0 pedidos sin asignar |
-| CA-RNF01.2 | Re-optimización de 100 pedidos / 14 vehículos en < 30 s | Máximo 10,2 s, 0 sin asignar |
+| CA-RNF01.1 | 150 pedidos / 15 vehículos en ≤ 45 s (5 corridas) | Máximo 29,4 s, P95 29,4 s, 0 pedidos sin asignar |
+| CA-RNF01.2 | Re-optimización de 100 pedidos / 14 vehículos en < 30 s | Máximo 9,2 s, 0 sin asignar |
 | CA-RNF01.3 | Las APIs de listados responden en < 500 ms | E2E `rendimiento.spec.ts` aprobado |
 
 Cómo se logra: el motor corta la búsqueda en un límite configurable (30 s en la planificación, 10 s en la
@@ -119,5 +119,6 @@ El análisis del contexto logístico de Lima (vías, horas punta y normativa de 
 | Versión | Fecha | Autor | Descripción |
 |---|---|---|---|
 | 1.0.0 | 15/12/2026 | Fernando Rodrigo Chaupis Espinoza | Requisitos no funcionales con criterios y resultados medidos |
+| 1.1.0 | 15/12/2026 | Fernando Rodrigo Chaupis Espinoza | Tiempo y hora punta en la función objetivo, salida justo a tiempo, sueldos en el costo del ciclo de vida, trazado por calles con rutas alternas seguras, numeración alineada a la consigna y prototipo interactivo |
 
 [← Índice de documentación](../README.md)

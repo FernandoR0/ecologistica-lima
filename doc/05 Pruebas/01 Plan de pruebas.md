@@ -28,7 +28,7 @@ Este, con evidencia reproducible.
 |---|---|---|--:|
 | Unitarias del motor | Restricciones del VRPTW y reglas de Lima sin base de datos | pytest (`tests/test_motor.py`) | 26 |
 | Integración de la API | Endpoints con base SQLite en memoria, roles, validaciones, flujos de re-optimización | pytest + TestClient | 55 |
-| Componentes de la interfaz | Pantallas, formularios, mapa, modo conductor, sin conexión | Vitest + Testing Library | 107 |
+| Componentes de la interfaz | Pantallas, formularios, mapa, modo conductor, sin conexión | Vitest + Testing Library | 108 |
 | Extremo a extremo | Flujos completos en el navegador con la API real y los datos de Lima | Playwright (Chromium, Firefox, WebKit) | 28 por navegador |
 | Accesibilidad | WCAG 2.1 AA en las pantallas | axe-core dentro de Playwright | 3 |
 | Rendimiento | 150 pedidos / 15 vehículos y re-optimización | `scripts/prueba_carga.py` | 2 escenarios × 5 repeticiones |
@@ -83,5 +83,6 @@ Este, con evidencia reproducible.
 | Versión | Fecha | Autor | Descripción |
 |---|---|---|---|
 | 1.0.0 | 15/12/2026 | Fernando Rodrigo Chaupis Espinoza | Plan de pruebas de la versión de Lima |
+| 1.1.0 | 15/12/2026 | Fernando Rodrigo Chaupis Espinoza | Tiempo y hora punta en la función objetivo, salida justo a tiempo, sueldos en el costo del ciclo de vida, trazado por calles con rutas alternas seguras, numeración alineada a la consigna y prototipo interactivo |
 
 [← Índice de documentación](../README.md)

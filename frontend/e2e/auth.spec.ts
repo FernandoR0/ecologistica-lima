@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { API, iniciarSesion, irA, tokenApi, unico } from './support/fixtures';
 
-test.describe('Autenticación (RF-011)', () => {
+test.describe('Autenticación (RNF-02)', () => {
   test('muestra la pantalla de acceso @public', async ({ page }) => {
     const respuesta = await page.goto('/login');
     expect(respuesta?.status()).toBe(200);
@@ -46,7 +46,7 @@ test.describe('Autenticación (RF-011)', () => {
     await expect(page).toHaveURL(/\/login$/);
   });
 
-  test('bloquea la cuenta 15 minutos tras 3 intentos fallidos (RN-001)', async ({ page, request }, info) => {
+  test('bloquea la cuenta 15 minutos tras 3 intentos fallidos (RNF-02)', async ({ page, request }, info) => {
     const correo = `${unico('bloqueo', info).toLowerCase()}@ecologistica.pe`;
     const admin = await tokenApi(request, 'admin');
     const alta = await request.post(`${API}/auth/usuarios`, {

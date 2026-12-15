@@ -1,4 +1,4 @@
-"""ENB-007 · Encuesta de usabilidad SUS dentro de la aplicación."""
+"""RNF-05 (encuesta SUS) · Encuesta de usabilidad SUS dentro de la aplicación."""
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select

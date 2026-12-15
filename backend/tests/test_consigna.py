@@ -1,4 +1,4 @@
-"""Pruebas de las reglas del caso: RF-005 a RF-010, RF-012, RN-005, RN-006, RN-007 y la encuesta SUS."""
+"""Pruebas de las reglas del caso: RF-05 a RF-10, RNF-02 (administración), RES-04, RF-01, RF-09 y la encuesta SUS."""
 
 import pytest
 
@@ -17,7 +17,7 @@ def _nuevo_pedido(client, h, codigo="NUEVO-1"):
     return r.json()["id"]
 
 
-# ---------------- RF-008 / RN-007 ----------------
+# ---------------- RF-08 / RF-09 ----------------
 def test_conductor_con_punto_de_partida(client, admin):
     v1, _ = _crear_flota(client, admin)
     cid = next(c["id"] for c in client.get("/api/conductores", headers=admin).json() if c["vehiculo_id"] == v1["id"])
@@ -38,7 +38,7 @@ def test_horario_del_cliente_restringe_la_ventana(client, admin):
     assert "11:00" <= llegada <= "12:00"
 
 
-# ---------------- RN-005 / RN-006 ----------------
+# ---------------- RES-04 / RF-01 ----------------
 def test_regla_de_placa_excluye_vehiculos_del_dia(client, admin):
     _crear_flota(client, admin)  # ABC-101 y ELE-001; HOY es lunes
     conf = client.get("/api/configuracion", headers=admin).json()
@@ -79,7 +79,7 @@ def test_zonas_solo_admin_crea_y_elimina(client, admin):
     assert client.delete("/api/zonas/999", headers=admin).status_code == 404
 
 
-# ---------------- RF-007 ----------------
+# ---------------- RF-07 ----------------
 def test_reoptimizar_con_pedido_nuevo(client, admin):
     _crear_flota(client, admin)
     _crear_pedidos(client, admin, 3)
@@ -129,7 +129,7 @@ def test_cancelar_unica_parada_completa_la_ruta(client, admin):
     assert client.get(f"/api/rutas/{ruta['id']}", headers=admin).json()["estado"] == "COMPLETADA"
 
 
-# ---------------- RF-005 / RF-006 / RF-010 ----------------
+# ---------------- RF-05 / RF-06 / RF-10 ----------------
 def test_dashboard_vacio_y_con_rutas(client, admin):
     vacio = client.get("/api/indicadores", headers=admin).json()
     assert vacio["mensaje"] == "Aún no hay rutas planificadas" and vacio["distancia_km"] == 0
@@ -151,6 +151,11 @@ def test_reporte_pdf_y_costo_ciclo_vida(client, admin):
     abc = next(v for v in lcc["vehiculos"] if v["placa"] == "ABC-101")
     assert abc["seguros_soles"] == 10.0  # 3 650 / 365 por un día
     assert abc["depreciacion_soles"] == pytest.approx(100000 * 0.2 / 365, abs=0.01)
+    # RES-01: el sueldo del conductor (S/ 1 500 al mes) entra al costo del ciclo de vida de los vehículos que operaron
+    operaron = [v for v in lcc["vehiculos"] if v["km"] > 0]
+    assert operaron and all(v["sueldos_soles"] == 50.0 for v in operaron)  # 1 500 / 30 por un día
+    assert all(v["sueldos_soles"] == 0 for v in lcc["vehiculos"] if v["km"] == 0)
+    assert lcc["supuestos"]["sueldo_conductor_mensual"] == 1500
     r = client.get("/api/indicadores/reporte.pdf", headers=admin)
     assert r.status_code == 200 and r.content.startswith(b"%PDF")
     assert "attachment" in r.headers["content-disposition"]
@@ -170,7 +175,7 @@ def test_sostenibilidad_creditos_y_meta(client, admin):
     assert plan["meta"].endswith("3 años")
 
 
-# ---------------- RF-012 ----------------
+# ---------------- RNF-02 (administración) ----------------
 def test_configuracion_del_motor_solo_admin(client, admin):
     conf = client.get("/api/configuracion", headers=admin).json()
     assert conf["velocidad_punta_kmh"] == 15 and conf["precio_diesel_galon"] == 17.5
@@ -200,7 +205,7 @@ def test_gestion_de_usuarios(client, admin):
     assert client.put("/api/auth/usuarios/999", headers=admin, json={"activo": True}).status_code == 404
 
 
-# ---------------- Encuesta SUS (ENB-007) ----------------
+# ---------------- Encuesta SUS (RNF-05 (encuesta SUS)) ----------------
 def test_calculo_sus_ejemplo_del_estandar():
     assert sus.puntaje_sus([5, 1, 5, 1, 5, 1, 5, 1, 5, 1]) == 100
     assert sus.puntaje_sus([3] * 10) == 50

@@ -1,17 +1,18 @@
-
-planificacion 1: 30.4 s · 9 rutas · 245.2 km · 25.75 kg CO2 · sin asignar 0
-planificacion 2: 30.7 s · 9 rutas · 230.5 km · 18.58 kg CO2 · sin asignar 0
-planificacion 3: 30.4 s · 8 rutas · 234.9 km · 20.90 kg CO2 · sin asignar 0
-planificacion 4: 30.4 s · 11 rutas · 279.1 km · 35.50 kg CO2 · sin asignar 0
-planificacion 5: 30.4 s · 8 rutas · 206.8 km · 17.05 kg CO2 · sin asignar 0
-reoptimizacion 1: 10.2 s · 6 rutas · 178.9 km · 13.14 kg CO2 · sin asignar 0
-reoptimizacion 2: 10.2 s · 7 rutas · 162.8 km · 21.65 kg CO2 · sin asignar 0
-reoptimizacion 3: 10.2 s · 5 rutas · 158.2 km · 10.60 kg CO2 · sin asignar 0
-reoptimizacion 4: 10.2 s · 7 rutas · 182.9 km · 16.16 kg CO2 · sin asignar 0
-reoptimizacion 5: 10.2 s · 6 rutas · 159.8 km · 13.29 kg CO2 · sin asignar 0
-[{"escenario": "planificacion", "pedidos": 150, "vehiculos": 15, "limite_s": 30, "repeticiones": 5, "promedio_s": 
-30.5, "p95_s": 30.7, "max_s": 30.7, "max_sin_asignar": 0}, {"escenario": "reoptimizacion", "pedidos": 100, 
-"vehiculos": 14, "limite_s": 10, "repeticiones": 5, "promedio_s": 10.2, "p95_s": 10.2, "max_s": 10.2, 
-"max_sin_asignar": 0}]
-
-
+load C:\Users\Fernando\Documents\ecologistica-lima\backend\.venv\Lib\site-packages\ortools\.libs\zlib1.dll...
+load C:\Users\Fernando\Documents\ecologistica-lima\backend\.venv\Lib\site-packages\ortools\.libs\abseil_dll.dll...
+load C:\Users\Fernando\Documents\ecologistica-lima\backend\.venv\Lib\site-packages\ortools\.libs\utf8_validity.dll...
+load C:\Users\Fernando\Documents\ecologistica-lima\backend\.venv\Lib\site-packages\ortools\.libs\re2.dll...
+load C:\Users\Fernando\Documents\ecologistica-lima\backend\.venv\Lib\site-packages\ortools\.libs\libprotobuf.dll...
+load C:\Users\Fernando\Documents\ecologistica-lima\backend\.venv\Lib\site-packages\ortools\.libs\highs.dll...
+load C:\Users\Fernando\Documents\ecologistica-lima\backend\.venv\Lib\site-packages\ortools\.libs\ortools.dll...
+planificacion 1: 29.4 s · 10 rutas · 254.7 km · 27.29 kg CO2 · sin asignar 0
+planificacion 2: 25.4 s · 10 rutas · 231.9 km · 19.09 kg CO2 · sin asignar 0
+planificacion 3: 25.4 s · 8 rutas · 242.1 km · 23.67 kg CO2 · sin asignar 0
+planificacion 4: 21.6 s · 12 rutas · 287.9 km · 35.90 kg CO2 · sin asignar 0
+planificacion 5: 25.4 s · 8 rutas · 207.3 km · 19.04 kg CO2 · sin asignar 0
+reoptimizacion 1: 7.2 s · 6 rutas · 184.8 km · 13.42 kg CO2 · sin asignar 0
+reoptimizacion 2: 7.2 s · 7 rutas · 179.8 km · 24.09 kg CO2 · sin asignar 0
+reoptimizacion 3: 9.2 s · 6 rutas · 175.8 km · 11.47 kg CO2 · sin asignar 0
+reoptimizacion 4: 8.2 s · 7 rutas · 192.8 km · 16.78 kg CO2 · sin asignar 0
+reoptimizacion 5: 8.2 s · 6 rutas · 187.3 km · 14.71 kg CO2 · sin asignar 0
+[{"escenario": "planificacion", "pedidos": 150, "vehiculos": 15, "limite_s": 30, "repeticiones": 5, "promedio_s": 25.5, "p95_s": 29.4, "max_s": 29.4, "max_sin_asignar": 0}, {"escenario": "reoptimizacion", "pedidos": 100, "vehiculos": 14, "limite_s": 10, "repeticiones": 5, "promedio_s": 8.0, "p95_s": 9.2, "max_s": 9.2, "max_sin_asignar": 0}]

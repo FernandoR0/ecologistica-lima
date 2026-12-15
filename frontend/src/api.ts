@@ -131,7 +131,7 @@ export type Congestion = 'VERDE' | 'AMARILLO' | 'ROJO';
 export interface Parada {
   id: number; orden: number; hora_llegada: string; distancia_tramo_km: number; tiempo_tramo_min: number;
   congestion: Congestion; fuera_ventana: boolean; estado: string; pedido: PedidoParada;
-  /** Hora en que se confirmó la entrega y si tiene foto (US-014). */
+  /** Hora en que se confirmó la entrega y si tiene foto (RNF-05). */
   entregada_en?: string | null; con_foto?: boolean;
 }
 export interface Ruta {
@@ -140,6 +140,11 @@ export interface Ruta {
   distancia_base_km: number; co2_base_kg: number; estado: string; ruta_origen_id: number | null; paradas: Parada[];
   partida_lat?: number | null; partida_lng?: number | null;
 }
+/** RF-04 / RES-10 · Trazado por calles (OSRM) con rutas alternas más seguras. */
+export interface TramoTrazado {
+  linea: [number, number][]; km: number | null; estado: 'NORMAL' | 'ALTERNA_SEGURA' | 'CRUZA_RIESGO' | 'LINEA_RECTA'; zonas: string[];
+}
+export interface Trazado { fuente: 'OSRM' | 'LINEA_RECTA'; tramos: TramoTrazado[] }
 export interface Zona { id: number; nombre: string; tipo: 'RESTRINGIDA' | 'RIESGO' | 'SENSIBLE' | 'DISTRITO' | 'NO_PAVIMENTADA' | 'NEBLINA'; poligono: [number, number][] }
 export interface ResultadoPlan {
   estado: string; rutas: Ruta[]; no_asignados: number[]; distancia_total_km: number; co2_total_kg: number;

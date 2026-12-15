@@ -6,7 +6,7 @@
 |---|---|
 | Proyecto | EcoLogística Lima |
 | Autor | Fernando Rodrigo Chaupis Espinoza |
-| Versión | 1.0.0 |
+| Versión | 1.1.0 |
 | Fecha | 15/12/2026 |
 | Tipo de cambio de referencia | S/ 3,70 por USD (el caso equipara S/ 500 000 a ≈ USD 135 000) |
 
@@ -16,7 +16,7 @@
 
 | Aspecto | Evaluación | Resultado |
 |---|---|---|
-| Metaheurística | Búsqueda Tabú de Google OR-Tools (código abierto, Apache 2.0) sobre VRPTW + Green VRP | Factible: 150 pedidos / 15 vehículos en 30,7 s (meta 45 s) |
+| Metaheurística | Búsqueda Tabú de Google OR-Tools (código abierto, Apache 2.0) sobre VRPTW + Green VRP | Factible: 150 pedidos / 15 vehículos en 29,4 s (meta 45 s) |
 | Stack | FastAPI, React, PostgreSQL, Leaflet/OpenStreetMap: todos de código abierto, como pide RES-06 | Factible, sin licencias |
 | Datos geográficos | Límites distritales de OpenStreetMap; geocodificación con Nominatim limitada a Lima Este | Factible; para producción conviene un Nominatim propio por el límite de uso del servicio público |
 | Tráfico en tiempo real | Waze for Cities y SIMAT exigen convenio con una entidad pública; Google Maps Routes API se paga por consulta con un cupo mensual gratuito | Parcial: la integración con Google Routes API está implementada (una consulta por ruta) pero sin activar, porque requiere un perfil de facturación con prepago. El MVP usa el perfil de hora punta y reportes manuales (RES-09) |
@@ -72,14 +72,14 @@ rendimiento de la camioneta diésel del seed (9 km/L), la flota recorre:
 **S/ 1,7137/km** → **S/ 241 709 al año** en combustible y mantenimiento.
 
 **Reducción de kilómetros.** En la planificación de los 20 pedidos del seed de Lima, la ruta optimizada recorrió
-58,80 km frente a 82,34 km de la ruta secuencial (**-28,6 %** en km y -28,7 % en CO₂). Como esa línea base es pesimista,
+57,22 km frente a 74,00 km de la ruta secuencial (**-22,7 %** en km y -28,5 % en CO₂). Como esa línea base es pesimista,
 se evalúan tres escenarios:
 
 | Escenario | Reducción de km | Ahorro anual (S/) | CO₂ evitado (t/año) |
 |---|:-:|--:|--:|
 | Conservador | 10 % | 24 171 | 4,2 |
 | Medio | 20 % | 48 342 | 8,4 |
-| Medido en el seed | 28,6 % | 69 129 | 12,0 |
+| Medido en el seed | 22,7 % | 54 868 | 9,5 |
 
 **Conclusión económica.** Para recuperar en 3 años la inversión (S/ 500 000) y pagar la operación (S/ 120 000 al año),
 el sistema debe ahorrar ≈ S/ 286 667 al año. Con la flota actual de 15 camionetas, el ahorro de combustible y
@@ -133,5 +133,6 @@ mismo cálculo del ciclo de vida.
 | Versión | Fecha | Autor | Descripción |
 |---|---|---|---|
 | 1.0.0 | 15/12/2026 | Fernando Rodrigo Chaupis Espinoza | Factibilidad técnica y económica, presupuesto del MVP y ROI del GNV a 3 años |
+| 1.1.0 | 15/12/2026 | Fernando Rodrigo Chaupis Espinoza | Tiempo y hora punta en la función objetivo, salida justo a tiempo, sueldos en el costo del ciclo de vida, trazado por calles con rutas alternas seguras, numeración alineada a la consigna y prototipo interactivo |
 
 [← Índice de documentación](../README.md)

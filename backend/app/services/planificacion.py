@@ -1,4 +1,4 @@
-"""Casos de uso: planificar rutas (RF-003) y re-optimizar ante incidentes, pedidos nuevos o cancelaciones (RF-007).
+"""Casos de uso: planificar rutas (RF-03) y re-optimizar ante incidentes, pedidos nuevos o cancelaciones (RF-07).
 
 Traduce los datos de la BD a una `Instancia` del motor, la resuelve y persiste el resultado.
 """
@@ -42,7 +42,7 @@ class Resultado:
 
 
 def obtener_configuracion(db: Session) -> Configuracion:
-    """Parámetros del motor (RF-012). Si aún no existen, se crean con los valores del `.env`."""
+    """Parámetros del motor (RNF-02 (administración)). Si aún no existen, se crean con los valores del `.env`."""
     conf = db.get(Configuracion, 1)
     if conf is None:
         conf = Configuracion(
@@ -57,7 +57,7 @@ def obtener_configuracion(db: Session) -> Configuracion:
 
 
 def digitos_restringidos(conf: Configuracion, fecha: date) -> set[str]:
-    """RN-005: dígitos de placa que no circulan en el día de la semana de `fecha`."""
+    """RES-04: dígitos de placa que no circulan en el día de la semana de `fecha`."""
     for regla in filter(None, (conf.digitos_placa_restringidos or "").split(";")):
         dia, digitos = regla.split(":")
         if int(dia) == fecha.isoweekday():
@@ -66,7 +66,7 @@ def digitos_restringidos(conf: Configuracion, fecha: date) -> set[str]:
 
 
 def ventana_efectiva(pedido: Pedido, fecha: date) -> tuple[int, int]:
-    """RN-007: intersección entre la ventana del pedido y el horario del cliente para ese día."""
+    """RF-09: intersección entre la ventana del pedido y el horario del cliente para ese día."""
     ini, fin = hora_a_min(pedido.ventana_inicio), hora_a_min(pedido.ventana_fin)
     cli = pedido.cliente
     if cli and DIAS[fecha.isoweekday() - 1] in cli.dias_atencion.split(","):
@@ -81,7 +81,7 @@ def _zonas(db: Session, tipo: str) -> list[list[list[float]]]:
 
 
 def _flota_disponible(db: Session, fecha: date, excluir: set[int] | None = None) -> list[tuple[Vehiculo, Conductor]]:
-    """Vehículos activos con conductor activo asignado y placa habilitada para el día (RN-005)."""
+    """Vehículos activos con conductor activo asignado y placa habilitada para el día (RES-04)."""
     bloqueados = digitos_restringidos(obtener_configuracion(db), fecha)
     filas = db.execute(
         select(Vehiculo, Conductor)

@@ -49,7 +49,7 @@ describe('sesión y rutas protegidas', () => {
     await waitFor(() => expect(sessionStorage.getItem('eco_token')).toBeNull());
   });
 
-  it('sin señal mantiene la sesión con los datos del token vigente (RNF-006)', async () => {
+  it('sin señal mantiene la sesión con los datos del token vigente (RNF-06)', async () => {
     const vigente = tokenFalso({ sub: '3', correo: 'cond@ecologistica.pe', rol: 'CONDUCTOR', exp: Date.now() / 1000 + 3600 });
     sessionStorage.setItem('eco_token', vigente);
     simularApi({ '/auth/me': () => { throw new TypeError('Failed to fetch'); } });

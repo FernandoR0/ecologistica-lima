@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import type { Congestion, Ruta, Zona } from '../api';
+import { api, type Congestion, type Ruta, type Trazado, type Zona } from '../api';
 
 const COLORES = ['#0f766e', '#b45309', '#7c3aed', '#be123c', '#1d4ed8', '#4d7c0f'];
 export const COLOR_CONGESTION: Record<Congestion, string> = { VERDE: '#15803d', AMARILLO: '#ca8a04', ROJO: '#dc2626' };
@@ -13,19 +13,43 @@ export const ESTILO_ZONA: Record<Zona['tipo'], L.PathOptions> = {
   NO_PAVIMENTADA: { color: '#854d0e', weight: 2, dashArray: '2 4', fillColor: '#ca8a04', fillOpacity: 0.15 },
   NEBLINA: { color: '#64748b', weight: 1.5, fillColor: '#94a3b8', fillOpacity: 0.18 },
 };
+export const COLOR_ALTERNA = '#0369a1';
 export const DEPOSITO: [number, number] = [-11.993, -77.0095];
 
 const Muestra = ({ color }: { color: string }) => (
   <span aria-hidden="true" className="muestra" style={{ background: color }} />
 );
 
-/** RF-004 · Depósito, rutas con tramos coloreados por congestión, paradas numeradas, distritos y zonas. */
+/** Pide el trazado por calles de cada ruta; si falla (sin señal, OSRM caído) se dibuja en línea recta. */
+function useTrazados(rutas: Ruta[]): Record<number, Trazado> {
+  const [trazados, setTrazados] = useState<Record<number, Trazado>>({});
+  useEffect(() => {
+    let vigente = true;
+    rutas.forEach((r) => {
+      api<Trazado>(`/rutas/${r.id}/trazado`)
+        .then((t) => {
+          if (vigente && Array.isArray(t?.tramos) && t.tramos.length === r.paradas.length + 1) {
+            setTrazados((prev) => ({ ...prev, [r.id]: t }));
+          }
+        })
+        .catch(() => undefined);
+    });
+    return () => {
+      vigente = false;
+    };
+  }, [rutas]);
+  return trazados;
+}
+
+/** RF-04 · Depósito, rutas por calles con tramos coloreados por congestión, paradas numeradas, distritos, zonas
+ *  y rutas alternas más seguras cuando un tramo pasaba por una zona de riesgo (RES-10). */
 export function MapaRutas({ rutas, zonas = [] }: { rutas: Ruta[]; zonas?: Zona[] }) {
   const contenedor = useRef<HTMLDivElement>(null);
   const mapa = useRef<L.Map | null>(null);
   const capa = useRef<L.LayerGroup | null>(null);
   const capaZonas = useRef<L.LayerGroup | null>(null);
   const [sinMapaBase, setSinMapaBase] = useState(false);
+  const trazados = useTrazados(rutas);
 
   useEffect(() => {
     if (!contenedor.current || mapa.current) return;
@@ -67,14 +91,29 @@ export function MapaRutas({ rutas, zonas = [] }: { rutas: Ruta[]; zonas?: Zona[]
       // La ruta sale de su punto de partida (casa del conductor o última entrega) y vuelve al depósito
       const partida: [number, number] = r.partida_lat != null && r.partida_lng != null ? [r.partida_lat, r.partida_lng] : DEPOSITO;
       const puntos: [number, number][] = [partida, ...r.paradas.map((p) => [p.pedido.lat, p.pedido.lng] as [number, number]), DEPOSITO];
+      const t = trazados[r.id];
+      // Geometría de cada tramo: por calles si OSRM respondió, si no en línea recta
+      const lineas = puntos.slice(1).map((b, k) => (t ? t.tramos[k].linea : [puntos[k], b]));
       // Borde con el color de la ruta y tramo interior con el color de su congestión
-      L.polyline(puntos, { color, weight: 9, opacity: 0.35 }).bindTooltip(`${r.vehiculo.placa}`).addTo(grupo);
-      r.paradas.forEach((p, k) => {
-        L.polyline([puntos[k], puntos[k + 1]], { color: COLOR_CONGESTION[p.congestion], weight: 4, opacity: 0.95 })
-          .bindTooltip(
-            `Tramo a la parada ${p.orden}: ${p.distancia_tramo_km.toFixed(2)} km · ${p.tiempo_tramo_min} min · congestión ${p.congestion.toLowerCase()}`,
-          )
+      L.polyline(lineas.flat(), { color, weight: 9, opacity: 0.35 }).bindTooltip(`${r.vehiculo.placa}`).addTo(grupo);
+      lineas.forEach((linea, k) => {
+        const tramo = t?.tramos[k];
+        const parada = r.paradas[k];
+        if (tramo?.estado === 'ALTERNA_SEGURA') {
+          L.polyline(linea, { color: COLOR_ALTERNA, weight: 10, opacity: 0.9, dashArray: '2 10' })
+            .bindTooltip(`Ruta alterna más segura: evita ${tramo.zonas.join(', ')}`)
+            .addTo(grupo);
+        }
+        const congestion = parada ? COLOR_CONGESTION[parada.congestion] : '#334155';
+        const aviso = tramo?.estado === 'CRUZA_RIESGO' ? ` · ⚠ pasa por zona de riesgo: ${tramo.zonas.join(', ')}` : '';
+        const texto = parada
+          ? `Tramo a la parada ${parada.orden}: ${(tramo?.km ?? parada.distancia_tramo_km).toFixed(2)} km · ${parada.tiempo_tramo_min} min · congestión ${parada.congestion.toLowerCase()}`
+          : 'Regreso al depósito';
+        L.polyline(linea, { color: congestion, weight: 4, opacity: 0.95, dashArray: parada ? undefined : '8 6' })
+          .bindTooltip(texto + aviso)
           .addTo(grupo);
+      });
+      r.paradas.forEach((p) => {
         limites.extend([p.pedido.lat, p.pedido.lng]);
         L.marker([p.pedido.lat, p.pedido.lng], {
           icon: L.divIcon({ className: 'pin', html: `<span style="background:${color}">${p.orden}</span>` }),
@@ -89,7 +128,15 @@ export function MapaRutas({ rutas, zonas = [] }: { rutas: Ruta[]; zonas?: Zona[]
       });
     });
     if (rutas.length) mapa.current.fitBounds(limites, { padding: [30, 30] });
-  }, [rutas]);
+  }, [rutas, trazados]);
+
+  const alertas = rutas.flatMap((r) =>
+    (trazados[r.id]?.tramos ?? []).flatMap((tramo, k) =>
+      tramo.estado === 'ALTERNA_SEGURA' || tramo.estado === 'CRUZA_RIESGO'
+        ? [{ clave: `${r.id}-${k}`, placa: r.vehiculo.placa, destino: r.paradas[k] ? `la parada ${r.paradas[k].orden}` : 'el depósito', tramo }]
+        : [],
+    ),
+  );
 
   return (
     <div>
@@ -100,8 +147,20 @@ export function MapaRutas({ rutas, zonas = [] }: { rutas: Ruta[]; zonas?: Zona[]
         <Muestra color={COLOR_CONGESTION.AMARILLO} /> moderada <Muestra color={COLOR_CONGESTION.ROJO} /> alta (hora punta)
         · Zonas: <Muestra color="#c2410c" /> acceso restringido <Muestra color="#b91c1c" /> riesgo{' '}
         <Muestra color="#7c3aed" /> sensible <Muestra color="#854d0e" /> vía sin pavimentar{' '}
-        <Muestra color="#64748b" /> neblina <Muestra color="#475569" /> límite distrital
+        <Muestra color="#64748b" /> neblina <Muestra color="#475569" /> límite distrital · <Muestra color={COLOR_ALTERNA} /> ruta
+        alterna más segura
       </p>
+      {alertas.length > 0 && (
+        <ul className="alertas-seguridad" aria-label="Rutas alternas más seguras">
+          {alertas.map(({ clave, placa, destino, tramo }) => (
+            <li key={clave}>
+              {tramo.estado === 'ALTERNA_SEGURA'
+                ? `🛡 ${placa}: hacia ${destino} se sugiere una ruta alterna más segura que evita ${tramo.zonas.join(', ')}.`
+                : `⚠ ${placa}: hacia ${destino} no hay alterna; el tramo pasa por ${tramo.zonas.join(', ')}. Ve con cuidado.`}
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

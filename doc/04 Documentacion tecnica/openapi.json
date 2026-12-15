@@ -454,7 +454,7 @@
           "Administración"
         ],
         "summary": "Eliminar Zona",
-        "description": "Eliminación física: solo el ADMIN (RN-013).",
+        "description": "Eliminación física: solo el ADMIN (RNF-02).",
         "operationId": "eliminar_zona_api_zonas__zona_id__delete",
         "security": [
           {
@@ -1307,7 +1307,7 @@
           "Pedidos"
         ],
         "summary": "Cancelar Pedido",
-        "description": "Cancela el pedido. Si ya está en una ruta vigente, la ruta se re-optimiza sin él (RF-007, incidente\nCANCELACION), igual que al registrar la cancelación desde la pantalla Rutas.",
+        "description": "Cancela el pedido. Si ya está en una ruta vigente, la ruta se re-optimiza sin él (RF-07, incidente\nCANCELACION), igual que al registrar la cancelación desde la pantalla Rutas.",
         "operationId": "cancelar_pedido_api_pedidos__pedido_id__delete",
         "security": [
           {
@@ -1901,6 +1901,54 @@
         }
       }
     },
+    "/api/rutas/{ruta_id}/trazado": {
+      "get": {
+        "tags": [
+          "Rutas"
+        ],
+        "summary": "Trazado Ruta",
+        "description": "RF-04 / RES-10 · Trazado de la ruta por las calles (OSRM) con rutas alternas más seguras.\n\nCada tramo va de la partida (casa del conductor, última entrega o depósito) a cada parada y de vuelta al\ndepósito. Los tramos que atraviesan una zona de riesgo se reemplazan por una alterna más segura si existe.\nEl conductor solo puede pedir el trazado de su propia ruta (RES-08).",
+        "operationId": "trazado_ruta_api_rutas__ruta_id__trazado_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ruta_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Ruta Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrazadoOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/rutas/{ruta_id}/estado": {
       "patch": {
         "tags": [
@@ -2073,7 +2121,7 @@
           "Rutas"
         ],
         "summary": "Subir Evidencia",
-        "description": "US-014 · Foto que confirma una entrega ya marcada (sugerencia de un repartidor en la prueba SUS).",
+        "description": "RNF-05 · Foto que confirma una entrega ya marcada (sugerencia de un repartidor en la prueba SUS).",
         "operationId": "subir_evidencia_api_rutas__ruta_id__paradas__parada_id__evidencia_put",
         "security": [
           {
@@ -2191,7 +2239,7 @@
           "Rutas"
         ],
         "summary": "Marcar Entregada",
-        "description": "US-014 · El conductor (solo en su ruta) o el planificador marca una entrega como realizada.",
+        "description": "RNF-05 · El conductor (solo en su ruta) o el planificador marca una entrega como realizada.",
         "operationId": "marcar_entregada_api_rutas__ruta_id__paradas__parada_id__entregada_patch",
         "security": [
           {
@@ -2388,7 +2436,7 @@
           "Indicadores y sostenibilidad"
         ],
         "summary": "Reporte",
-        "description": "RF-006 · Reporte PDF descargable del periodo.",
+        "description": "RF-06 · Reporte PDF descargable del periodo.",
         "operationId": "reporte_api_indicadores_reporte_pdf_get",
         "security": [
           {
@@ -5182,6 +5230,81 @@
           "usuario"
         ],
         "title": "TokenOut"
+      },
+      "TramoTrazadoOut": {
+        "properties": {
+          "linea": {
+            "items": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "type": "array",
+            "title": "Linea"
+          },
+          "km": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Km"
+          },
+          "estado": {
+            "type": "string",
+            "enum": [
+              "NORMAL",
+              "ALTERNA_SEGURA",
+              "CRUZA_RIESGO",
+              "LINEA_RECTA"
+            ],
+            "title": "Estado"
+          },
+          "zonas": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Zonas",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "linea",
+          "estado"
+        ],
+        "title": "TramoTrazadoOut",
+        "description": "Tramo por calles entre dos puntos consecutivos de la ruta (RF-04, RES-10)."
+      },
+      "TrazadoOut": {
+        "properties": {
+          "fuente": {
+            "type": "string",
+            "enum": [
+              "OSRM",
+              "LINEA_RECTA"
+            ],
+            "title": "Fuente"
+          },
+          "tramos": {
+            "items": {
+              "$ref": "#/components/schemas/TramoTrazadoOut"
+            },
+            "type": "array",
+            "title": "Tramos"
+          }
+        },
+        "type": "object",
+        "required": [
+          "fuente",
+          "tramos"
+        ],
+        "title": "TrazadoOut"
       },
       "UsuarioIn": {
         "properties": {

@@ -1,6 +1,6 @@
-........................................................................ [ 79%]
-...................                                                      [100%]
-- generated xml file: %TEMP%\ecolima-pytest.xml -
+........................................................................ [ 72%]
+...........................                                              [100%]
+- generated xml file: C:\Users\Fernando\Documents\ecologistica-lima\doc\05 Pruebas\evidencias\backend-pytest-junit.xml -
 =============================== tests coverage ================================
 _______________ coverage: platform win32, python 3.13.7-final-0 _______________
 
@@ -17,10 +17,10 @@ app\api\routers\crud.py             63      0   100%
 app\api\routers\encuesta.py         28      0   100%
 app\api\routers\gestion.py         141      7    95%
 app\api\routers\indicadores.py      41      1    98%
-app\api\routers\rutas.py           131      6    95%
+app\api\routers\rutas.py           147      6    96%
 app\core\__init__.py                 0      0   100%
 app\core\cache.py                   15      1    93%
-app\core\config.py                  35      1    97%
+app\core\config.py                  38      1    97%
 app\core\security.py                29      2    93%
 app\core\tiempo.py                   8      0   100%
 app\db.py                           14      4    71%
@@ -29,15 +29,16 @@ app\models.py                      212      0   100%
 app\optimization\__init__.py         0      0   100%
 app\optimization\emisiones.py       13      0   100%
 app\optimization\geo.py             53      0   100%
-app\optimization\vrptw.py          246      4    98%
-app\schemas.py                     357      4    99%
+app\optimization\vrptw.py          294      7    98%
+app\schemas.py                     365      4    99%
 app\seed.py                         55     55     0%
 app\services\__init__.py             0      0   100%
-app\services\indicadores.py         98      6    94%
+app\services\indicadores.py         99      6    94%
 app\services\planificacion.py      209     12    94%
 app\services\reporte_pdf.py         31      0   100%
 app\services\sus.py                 18      0   100%
 app\services\trafico.py             63      4    94%
+app\services\trazado.py             75      3    96%
 ----------------------------------------------------
-TOTAL                             2098    114    95%
-91 passed in 130.29s (0:02:10)
+TOTAL                             2249    120    95%
+99 passed in 117.29s (0:01:57)

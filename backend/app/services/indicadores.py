@@ -1,4 +1,4 @@
-"""RF-005 dashboard · RF-006 reporte de sostenibilidad y costo del ciclo de vida · RF-010 plan de compensación."""
+"""RF-05 dashboard · RF-06 reporte de sostenibilidad y costo del ciclo de vida · RF-10 plan de compensación."""
 
 from datetime import date
 
@@ -76,7 +76,7 @@ def dashboard(db: Session, desde: date | None = None, hasta: date | None = None)
         "ahorro_combustible_soles": ahorro_soles,
         "cumplimiento_ventanas_pct": _cumplimiento_ventanas(rutas),
         "arboles_equivalentes": round((co2_base - co2) / settings.CO2_ABSORBIDO_ARBOL_KG_ANIO, 2),
-        # RF-005: lenguaje accesible para conductores y administrativos
+        # RF-05: lenguaje accesible para conductores y administrativos
         "mensaje": (f"Has ahorrado S/ {ahorro_soles:.2f} en combustible hoy" if rutas
                     else "Aún no hay rutas planificadas"),
     }
@@ -119,10 +119,12 @@ def sostenibilidad(db: Session, desde: date | None = None, hasta: date | None = 
 
 
 def costo_ciclo_vida(db: Session, desde: date | None = None, hasta: date | None = None) -> dict:
-    """RN-017 · Costo del ciclo de vida de la flota: combustible + mantenimiento + depreciación + seguros.
+    """RF-06 / RES-01 · Costo del ciclo de vida de la flota: combustible + mantenimiento + depreciación + seguros
+    + sueldo del conductor.
 
     El combustible y el mantenimiento se calculan con los km del periodo; la depreciación (20 % anual del valor de
-    adquisición) y los seguros anuales se prorratean por los días del periodo.
+    adquisición) y los seguros anuales se prorratean por los días del periodo. El sueldo del conductor
+    (S/ 1 500 al mes) se prorratea por días (mes de 30 días) en los vehículos que operaron en el periodo.
     """
     rutas = _rutas(db, desde, hasta)
     precio_galon, mant_km = _configuracion(db)
@@ -148,17 +150,20 @@ def costo_ciclo_vida(db: Session, desde: date | None = None, hasta: date | None 
         mantenimiento = km * mant_km
         depreciacion = veh.valor_adquisicion_soles * DEPRECIACION_ANUAL * dias / 365
         seguros = veh.seguro_anual_soles * dias / 365
-        costo = combustible + mantenimiento + depreciacion + seguros
+        sueldos = settings.SUELDO_CONDUCTOR_MENSUAL * dias / 30 if km else 0.0
+        costo = combustible + mantenimiento + depreciacion + seguros + sueldos
         total += costo
         filas.append({
             "placa": veh.placa, "tipo": veh.tipo, "combustible": veh.combustible, "km": round(km, 2),
             "combustible_soles": round(combustible, 2), "mantenimiento_soles": round(mantenimiento, 2),
             "depreciacion_soles": round(depreciacion, 2), "seguros_soles": round(seguros, 2),
-            "total_soles": round(costo, 2), "costo_por_km": round(costo / km, 2) if km else 0.0,
+            "sueldos_soles": round(sueldos, 2), "total_soles": round(costo, 2),
+            "costo_por_km": round(costo / km, 2) if km else 0.0,
         })
     return {"dias": dias, "vehiculos": filas, "total_soles": round(total, 2),
             "supuestos": {"precio_diesel_galon": precio_galon, "mantenimiento_km": mant_km,
-                          "depreciacion_anual": DEPRECIACION_ANUAL}}
+                          "depreciacion_anual": DEPRECIACION_ANUAL,
+                          "sueldo_conductor_mensual": settings.SUELDO_CONDUCTOR_MENSUAL}}
 
 
 def plan_compensacion(db: Session, desde: date | None = None, hasta: date | None = None) -> dict:

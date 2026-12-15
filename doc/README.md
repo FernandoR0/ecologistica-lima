@@ -20,10 +20,10 @@ Toda la documentación del proyecto, ordenada según los entregables de la evalu
 | Indicador | Resultado | Meta |
 |---|--:|--:|
 | RF-01 a RF-07 implementados | 7 de 7 (100 %) | ≥ 70 % |
-| Planificación de 150 pedidos con 15 vehículos | 30,7 s (máximo de 5 corridas) | ≤ 45 s |
-| Re-optimización de 100 pedidos con 14 vehículos | 10,2 s | < 30 s |
-| Reducción de km y CO₂ con los datos de Lima | -28,6 % y -28,7 % | — |
-| Pruebas automatizadas | 91 backend · 107 frontend · 28 E2E, todas aprobadas | 100 % |
+| Planificación de 150 pedidos con 15 vehículos | 29,4 s (máximo de 5 corridas) | ≤ 45 s |
+| Re-optimización de 100 pedidos con 14 vehículos | 9,2 s | < 30 s |
+| Reducción de km y CO₂ con los datos de Lima | -22,7 % y -28,5 % | — |
+| Pruebas automatizadas | 99 backend · 108 frontend · 28 E2E, todas aprobadas | 100 % |
 | Cobertura | 95 % backend · 98,7 % frontend | ≥ 80 % |
 | Presupuesto estimado del MVP | S/ 398 245 | ≤ S/ 500 000 |
 | ROI del GNV a 3 años al precio del caso | Negativo; equilibrio en S/ 2,52-4,04 por m³ | — |

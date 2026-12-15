@@ -1,4 +1,4 @@
-"""Casos de borde de pedidos, rutas y usuarios (RN-012, RN-013, RN-014)."""
+"""Casos de borde de pedidos, rutas y usuarios (RF-02, RF-07, RNF-02)."""
 
 from tests.conftest import token
 from tests.test_api import _crear_cliente, _crear_flota, _crear_pedidos, _optimizar

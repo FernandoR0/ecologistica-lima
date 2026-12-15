@@ -14,7 +14,7 @@ afterEach(() => {
 
 const PREGUNTAS = Array.from({ length: 10 }, (_, i) => `Pregunta ${i + 1}`);
 
-describe('Encuesta SUS (ENB-007)', () => {
+describe('Encuesta SUS (RNF-05 (encuesta SUS))', () => {
   it('envía las 10 respuestas, las tareas y el perfil', async () => {
     const { fetchFalso } = renderConSesion(<Encuesta />, 'PLANIFICADOR', {
       '/sus/preguntas': { body: { preguntas: PREGUNTAS } },

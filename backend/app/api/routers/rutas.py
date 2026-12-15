@@ -1,4 +1,4 @@
-"""RF-003 rutas optimizadas · RF-004 datos para el mapa · RF-007 re-optimización."""
+"""RF-03 rutas optimizadas · RF-04 datos para el mapa · RF-07 re-optimización."""
 
 import base64
 import binascii
@@ -10,9 +10,10 @@ from sqlalchemy.orm import Session, selectinload
 
 from app.api.deps import gestion, get_current_user
 from app.api.paginacion import Pagina, paginar, params_pagina
+from app.core.config import settings
 from app.core.tiempo import hora_actual, hoy
 from app.db import get_db
-from app.models import Conductor, Entrega, Incidente, Parada, Ruta, Usuario
+from app.models import Conductor, Entrega, Incidente, Parada, Ruta, Usuario, Zona
 from app.schemas import (
     EstadoRutaIn,
     EvidenciaIn,
@@ -23,8 +24,9 @@ from app.schemas import (
     ReporteConductorIn,
     ResultadoPlanOut,
     RutaOut,
+    TrazadoOut,
 )
-from app.services import planificacion
+from app.services import planificacion, trazado
 
 router = APIRouter(prefix="/rutas", tags=["Rutas"])
 MAX_FOTO_BYTES = 400 * 1024
@@ -134,6 +136,31 @@ def obtener(ruta_id: int, db: Session = Depends(get_db), _=Depends(get_current_u
     return ruta
 
 
+@router.get("/{ruta_id}/trazado", response_model=TrazadoOut)
+def trazado_ruta(ruta_id: int, db: Session = Depends(get_db), user: Usuario = Depends(get_current_user)):
+    """RF-04 / RES-10 · Trazado de la ruta por las calles (OSRM) con rutas alternas más seguras.
+
+    Cada tramo va de la partida (casa del conductor, última entrega o depósito) a cada parada y de vuelta al
+    depósito. Los tramos que atraviesan una zona de riesgo se reemplazan por una alterna más segura si existe.
+    El conductor solo puede pedir el trazado de su propia ruta (RES-08)."""
+    ruta = db.get(Ruta, ruta_id)
+    if ruta is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Ruta no existe")
+    if user.rol == "CONDUCTOR":
+        conductor = db.scalar(select(Conductor).where(Conductor.usuario_id == user.id))
+        if conductor is None or ruta.conductor_id != conductor.id:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "Ruta no existe")
+    deposito = (settings.DEPOT_LAT, settings.DEPOT_LNG)
+    partida = (ruta.partida_lat, ruta.partida_lng) if ruta.partida_lat is not None else deposito
+    paradas = sorted(ruta.paradas, key=lambda p: p.orden)
+    puntos = [partida, *[(p.pedido.lat, p.pedido.lng) for p in paradas], deposito]
+    zonas = [
+        {"nombre": z.nombre, "poligono": z.poligono}
+        for z in db.scalars(select(Zona).where(Zona.tipo == "RIESGO", Zona.activa.is_(True)))
+    ]
+    return trazado.trazar(puntos, zonas)
+
+
 @router.patch("/{ruta_id}/estado", response_model=RutaOut)
 def cambiar_estado(ruta_id: int, datos: EstadoRutaIn, db: Session = Depends(get_db), _=Depends(gestion)):
     ruta = obtener(ruta_id, db)
@@ -181,7 +208,7 @@ def _parada_propia(db: Session, ruta_id: int, parada_id: int, user: Usuario, *, 
 @router.put("/{ruta_id}/paradas/{parada_id}/evidencia", response_model=ParadaOut)
 def subir_evidencia(ruta_id: int, parada_id: int, datos: EvidenciaIn, db: Session = Depends(get_db),
                     user: Usuario = Depends(get_current_user)):
-    """US-014 · Foto que confirma una entrega ya marcada (sugerencia de un repartidor en la prueba SUS)."""
+    """RNF-05 · Foto que confirma una entrega ya marcada (sugerencia de un repartidor en la prueba SUS)."""
     parada = _parada_propia(db, ruta_id, parada_id, user)
     if parada.entrega is None:
         raise HTTPException(status.HTTP_409_CONFLICT, "Primero marque la entrega como realizada")
@@ -214,7 +241,7 @@ def ver_evidencia(ruta_id: int, parada_id: int, db: Session = Depends(get_db),
 @router.patch("/{ruta_id}/paradas/{parada_id}/entregada", response_model=ParadaOut)
 def marcar_entregada(ruta_id: int, parada_id: int, db: Session = Depends(get_db),
                      user: Usuario = Depends(get_current_user)):
-    """US-014 · El conductor (solo en su ruta) o el planificador marca una entrega como realizada."""
+    """RNF-05 · El conductor (solo en su ruta) o el planificador marca una entrega como realizada."""
     parada = _parada_propia(db, ruta_id, parada_id, user)
     parada.estado = "ENTREGADA"
     parada.pedido.estado = "ENTREGADO"

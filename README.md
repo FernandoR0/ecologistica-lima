@@ -46,10 +46,10 @@ zonas con robos y la restricción vehicular por placa.
 | Indicador | Resultado | Meta |
 |---|--:|--:|
 | RF-01 a RF-07 implementados | 7 de 7 (100 %) | ≥ 70 % |
-| 150 pedidos y 15 vehículos | 30,7 s (máximo de 5 corridas) | ≤ 45 s |
-| Re-optimización (100 pedidos, 14 vehículos) | 10,2 s | < 30 s |
-| Km y CO₂ frente a la ruta sin optimizar (datos de Lima) | -28,6 % y -28,7 % | — |
-| Pruebas | 91 backend · 107 frontend · 28 E2E, todas aprobadas | — |
+| 150 pedidos y 15 vehículos | 29,4 s (máximo de 5 corridas) | ≤ 45 s |
+| Re-optimización (100 pedidos, 14 vehículos) | 9,2 s | < 30 s |
+| Km y CO₂ frente a la ruta sin optimizar (datos de Lima) | -22,7 % y -28,5 % | — |
+| Pruebas | 99 backend · 108 frontend · 28 E2E, todas aprobadas | — |
 | Cobertura | 95 % backend · 98,7 % frontend | ≥ 80 % |
 
 ## Estructura del repositorio
@@ -102,10 +102,10 @@ Usuarios de demostración:
 ## Pruebas
 
 ```bash
-cd backend && pytest --cov=app                       # 91 pruebas
+cd backend && pytest --cov=app                       # 99 pruebas
 cd backend && python -m scripts.prueba_carga 30 5    # rendimiento: 150 pedidos / 15 vehículos
 cd backend && python -m scripts.roi_gnv              # ROI de migrar la flota a GNV
-cd frontend && npm test -- --coverage                # 107 pruebas
+cd frontend && npm test -- --coverage                # 108 pruebas
 cd frontend && npx playwright test                   # 28 pruebas E2E por navegador
 ```
 

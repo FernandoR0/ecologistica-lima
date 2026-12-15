@@ -20,7 +20,7 @@ const numero = (v: unknown) => (v === '' || v === null || v === undefined ? Numb
 const redondear = (v: number) => Number(v.toFixed(6));
 
 /**
- * RF-009 · El usuario busca la dirección o un lugar de referencia, o toca el mapa; el pin se puede arrastrar para
+ * RF-09 · El usuario busca la dirección o un lugar de referencia, o toca el mapa; el pin se puede arrastrar para
  * ajustarlo y las coordenadas se llenan solas. Corrige los cuellos de botella de la encuesta SUS: el formulario
  * pedía escribir latitud y longitud, y un participante sugirió buscar por dirección o referencia.
  */

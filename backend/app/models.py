@@ -26,14 +26,14 @@ class Usuario(Base):
     password_hash: Mapped[str] = mapped_column(String(100))
     rol: Mapped[str] = mapped_column(String(20), default="PLANIFICADOR")
     activo: Mapped[bool] = mapped_column(Boolean, default=True)
-    # RN-001: bloqueo tras intentos fallidos (persistido para que funcione con varias réplicas de la API)
+    # RNF-02: bloqueo tras intentos fallidos (persistido para que funcione con varias réplicas de la API)
     intentos_fallidos: Mapped[int] = mapped_column(Integer, default=0)
     bloqueado_hasta: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     creado_en: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
 
 
 class Vehiculo(Base):
-    """RF-001 · Unidad de la flota."""
+    """RF-01 · Unidad de la flota."""
 
     __tablename__ = "vehiculos"
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -55,18 +55,18 @@ class Vehiculo(Base):
         return (hoy or date.today()).year - self.anio_fabricacion
 
     def restringido_en_centro(self, hoy: date | None = None) -> bool:
-        """RN-006: diésel con más de 15 años no ingresa a la zona restringida del Centro."""
+        """RF-01: diésel con más de 15 años no ingresa a la zona restringida del Centro."""
         return self.combustible == "DIESEL" and self.antiguedad(hoy) > 15
 
 
 @event.listens_for(Vehiculo, "before_insert")
 @event.listens_for(Vehiculo, "before_update")
-def _calcular_factor(_mapper, _conn, veh: Vehiculo) -> None:  # RN-009
+def _calcular_factor(_mapper, _conn, veh: Vehiculo) -> None:  # RF-01
     veh.factor_emision_kg_km = round(factor_emision_kg_km(veh.combustible, veh.rendimiento), 4)
 
 
 class Conductor(Base):
-    """RF-008 · Conductor, su disponibilidad y el vehículo asignado."""
+    """RF-08 · Conductor, su disponibilidad y el vehículo asignado."""
 
     __tablename__ = "conductores"
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -90,7 +90,7 @@ class Conductor(Base):
 
 
 class Cliente(Base):
-    """RF-009 · Cliente (bodega, mercado, restaurante) con sus preferencias de entrega."""
+    """RF-09 · Cliente (bodega, mercado, restaurante) con sus preferencias de entrega."""
 
     __tablename__ = "clientes"
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -109,7 +109,7 @@ class Cliente(Base):
 
 
 class Pedido(Base):
-    """RF-002 · Entrega a realizar."""
+    """RF-02 · Entrega a realizar."""
 
     __tablename__ = "pedidos"
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -136,7 +136,7 @@ class Pedido(Base):
 
 
 class Ruta(Base):
-    """RF-003 · Ruta optimizada asignada a un vehículo y conductor."""
+    """RF-03 · Ruta optimizada asignada a un vehículo y conductor."""
 
     __tablename__ = "rutas"
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -195,7 +195,7 @@ class Parada(Base):
 
 
 class Entrega(Base):
-    """US-014 · Confirmación de una entrega: hora y foto opcional tomada por el conductor."""
+    """RNF-05 · Confirmación de una entrega: hora y foto opcional tomada por el conductor."""
 
     __tablename__ = "entregas"
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -210,7 +210,7 @@ class Entrega(Base):
 
 
 class Incidente(Base):
-    """RF-007 · Evento que obliga a re-optimizar una ruta."""
+    """RF-07 · Evento que obliga a re-optimizar una ruta."""
 
     __tablename__ = "incidentes"
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -238,7 +238,7 @@ class Zona(Base):
 
 
 class Compensacion(Base):
-    """RF-010 · Acción de compensación de carbono registrada."""
+    """RF-10 · Acción de compensación de carbono registrada."""
 
     __tablename__ = "compensaciones"
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -251,7 +251,7 @@ class Compensacion(Base):
 
 
 class Configuracion(Base):
-    """RF-012 · Parámetros del motor de rutas que el ADMIN puede ajustar (una sola fila, id = 1)."""
+    """RNF-02 (administración) · Parámetros del motor de rutas que el ADMIN puede ajustar (una sola fila, id = 1)."""
 
     __tablename__ = "configuracion"
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -263,13 +263,13 @@ class Configuracion(Base):
     limite_segundos: Mapped[int] = mapped_column(Integer)
     precio_diesel_galon: Mapped[float] = mapped_column(Float, default=17.5)
     costo_mantenimiento_km: Mapped[float] = mapped_column(Float, default=1.2)
-    # Regla de placa (RN-005): "1:1,2;3:5,6" = lunes dígitos 1 y 2, miércoles 5 y 6. Vacío = sin restricción.
+    # Regla de placa (RES-04): "1:1,2;3:5,6" = lunes dígitos 1 y 2, miércoles 5 y 6. Vacío = sin restricción.
     digitos_placa_restringidos: Mapped[str] = mapped_column(String(60), default="")
     actualizado_en: Mapped[datetime] = mapped_column(DateTime, server_default=func.now(), onupdate=func.now())
 
 
 class Auditoria(Base):
-    """RF-012 · Bitácora de acciones (OWASP A09)."""
+    """RNF-02 (administración) · Bitácora de acciones (OWASP A09)."""
 
     __tablename__ = "auditoria"
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -282,7 +282,7 @@ class Auditoria(Base):
 
 
 class RespuestaSus(Base):
-    """ENB-007 · Respuesta al cuestionario System Usability Scale (Likert 1 a 5)."""
+    """RNF-05 (encuesta SUS) · Respuesta al cuestionario System Usability Scale (Likert 1 a 5)."""
 
     __tablename__ = "respuestas_sus"
     id: Mapped[int] = mapped_column(primary_key=True)

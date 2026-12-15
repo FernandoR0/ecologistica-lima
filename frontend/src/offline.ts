@@ -1,5 +1,5 @@
 /**
- * RNF-006 · Respaldo local del modo conductor ante cortes de luz o de señal.
+ * RNF-06 · Respaldo local del modo conductor ante cortes de luz o de señal.
  * La última ruta descargada y las entregas marcadas sin conexión se guardan en el celular (localStorage)
  * y las entregas se envían a la API en cuanto vuelve la conexión.
  */

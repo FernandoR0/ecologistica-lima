@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { API, iniciarSesion, irA, tokenApi, unico } from './support/fixtures';
 
-test.describe('Gestión operativa (RF-001, RF-002, RF-008, RF-009)', () => {
+test.describe('Gestión operativa (RF-01, RF-02, RF-08, RF-09)', () => {
   test.beforeEach(async ({ page }) => {
     await iniciarSesion(page, 'planificador');
   });
@@ -124,7 +124,7 @@ test.describe('Gestión operativa (RF-001, RF-002, RF-008, RF-009)', () => {
     expect((await malo.json()).detail).toContain('Ningún vehículo de la flota puede llevar 4900 kg');
   });
 
-  test('rechaza una licencia que no corresponde al tipo de vehículo (RN-015)', async ({ page }, info) => {
+  test('rechaza una licencia que no corresponde al tipo de vehículo (RF-08)', async ({ page }, info) => {
     await irA(page, 'Conductores', 'Conductores');
     await page.getByRole('button', { name: '+ Nuevo' }).click();
     const f = page.getByRole('form', { name: 'Formulario Conductores' });

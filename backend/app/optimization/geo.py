@@ -32,7 +32,7 @@ def longitud_recorrido_km(puntos: list[tuple[float, float]], factor_vial: float 
 
 Poligono = list[tuple[float, float]] | list[list[float]]
 
-# RN-011: horas punta de Lima (7:00-9:00 y 17:00-20:00) (minutos desde medianoche)
+# RNF-01: horas punta de Lima (7:00-9:00 y 17:00-20:00) (minutos desde medianoche)
 HORAS_PUNTA = ((7 * 60, 9 * 60), (17 * 60, 20 * 60))
 
 
@@ -68,7 +68,7 @@ def velocidad_en(minuto: int, velocidad_kmh: float, velocidad_punta_kmh: float) 
 
 
 def nivel_congestion(velocidad_kmh: float) -> str:
-    """RN-011: verde ≥ 22 km/h, amarillo 16-21 km/h, rojo ≤ 15 km/h."""
+    """RNF-01: verde ≥ 22 km/h, amarillo 16-21 km/h, rojo ≤ 15 km/h."""
     if velocidad_kmh >= 22:
         return "VERDE"
     if velocidad_kmh > 15:

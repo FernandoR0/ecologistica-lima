@@ -25,22 +25,23 @@ más exigente. La flota mezcla diésel, gasolina, GNV y eléctricos.
 
 | Escenario | Pedidos | Vehículos | Límite del motor | Repeticiones | Promedio | P95 | Máximo | Sin asignar | Meta | Resultado |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|---|:-:|
-| Planificación | 150 | 15 | 30 s | 5 | 30,5 s | 30,7 s | 30,7 s | 0 | ≤ 45 s | ✔ |
-| Re-optimización | 100 | 14 | 10 s | 5 | 10,2 s | 10,2 s | 10,2 s | 0 | < 30 s | ✔ |
+| Planificación | 150 | 15 | 30 s | 5 | 25,5 s | 29,4 s | 29,4 s | 0 | ≤ 45 s | ✔ |
+| Re-optimización | 100 | 14 | 10 s | 5 | 8,0 s | 9,2 s | 9,2 s | 0 | < 30 s | ✔ |
 
 Detalle por corrida:
 
 | Corrida | Planificación | Rutas | km | CO₂ (kg) | Re-optimización | Rutas | km | CO₂ (kg) |
 |--:|--:|--:|--:|--:|--:|--:|--:|--:|
-| 1 | 30,4 s | 9 | 245,2 | 25,75 | 10,2 s | 6 | 178,9 | 13,14 |
-| 2 | 30,7 s | 9 | 230,5 | 18,58 | 10,2 s | 7 | 162,8 | 21,65 |
-| 3 | 30,4 s | 8 | 234,9 | 20,90 | 10,2 s | 5 | 158,2 | 10,60 |
-| 4 | 30,4 s | 11 | 279,1 | 35,50 | 10,2 s | 7 | 182,9 | 16,16 |
-| 5 | 30,4 s | 8 | 206,8 | 17,05 | 10,2 s | 6 | 159,8 | 13,29 |
+| 1 | 29,4 s | 10 | 254,7 | 27,29 | 7,2 s | 6 | 184,8 | 13,42 |
+| 2 | 25,4 s | 10 | 231,9 | 19,09 | 7,2 s | 7 | 179,8 | 24,09 |
+| 3 | 25,4 s | 8 | 242,1 | 23,67 | 9,2 s | 6 | 175,8 | 11,47 |
+| 4 | 21,6 s | 12 | 287,9 | 35,90 | 8,2 s | 7 | 192,8 | 16,78 |
+| 5 | 25,4 s | 8 | 207,3 | 19,04 | 8,2 s | 6 | 187,3 | 14,71 |
 
-**Lectura.** El tiempo lo fija el límite de la Búsqueda Tabú: el motor usa todo el tiempo disponible para mejorar la
-solución y se detiene en el límite. El sobrecosto (armar la matriz, simular y guardar) es de 0,2 a 0,7 s. Así queda un
-margen de 14 s frente a la meta de 45 s. Si el equipo de producción es más lento, se puede bajar el límite en
+**Lectura.** El tiempo lo fija el límite de la Búsqueda Tabú: el motor usa 70 % del límite (21 s) en la búsqueda
+principal y hasta 2 reparaciones de 4 s cada una cuando la simulación con hora punta muestra que una ruta pasaría la
+jornada del conductor (la corrida 1 usó las dos; la 2, la 3 y la 5, una; la 4, ninguna). El máximo queda en 29,4 s, con un margen de
+15,6 s frente a la meta de 45 s. Si el equipo de producción es más lento, se puede bajar el límite en
 *Administración*. Ninguna corrida dejó pedidos sin asignar.
 
 ## 2. Plan de demostración (seed de Lima)
@@ -48,9 +49,9 @@ margen de 14 s frente a la meta de 45 s. Si el equipo de producción es más len
 | Indicador | Valor |
 |---|--:|
 | Pedidos / vehículos disponibles | 20 / 4 (uno con restricción de placa el martes) |
-| Tiempo de cálculo | 30,0 s |
-| Distancia optimizada vs. secuencial | 58,80 km vs. 82,34 km (-28,6 %) |
-| CO₂ optimizado vs. secuencial | 11,12 kg vs. 15,61 kg (-28,7 %) |
+| Tiempo de cálculo | 21,0 s |
+| Distancia optimizada vs. secuencial | 57,22 km vs. 74,00 km (-22,7 %) |
+| CO₂ optimizado vs. secuencial | 12,05 kg vs. 16,85 kg (-28,5 %) |
 
 ## 3. Interfaz y API (Playwright, Chromium, entorno local)
 
@@ -84,5 +85,6 @@ probado aquí.
 | Versión | Fecha | Autor | Descripción |
 |---|---|---|---|
 | 1.0.0 | 15/12/2026 | Fernando Rodrigo Chaupis Espinoza | Resultados de rendimiento del motor, la interfaz y la API |
+| 1.1.0 | 15/12/2026 | Fernando Rodrigo Chaupis Espinoza | Tiempo y hora punta en la función objetivo, salida justo a tiempo, sueldos en el costo del ciclo de vida, trazado por calles con rutas alternas seguras, numeración alineada a la consigna y prototipo interactivo |
 
 [← Índice de documentación](../README.md)

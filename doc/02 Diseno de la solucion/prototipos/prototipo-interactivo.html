@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EcoLogística Lima · Prototipo interactivo</title>
+<style>
+  :root { --verde: #0f766e; --oscuro: #12312b; --fondo: #f3f4f1; --texto: #111827; --foco: #f59e0b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, "Segoe UI", Roboto, sans-serif; background: var(--fondo); color: var(--texto); }
+  header { background: var(--oscuro); color: #fff; padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  header h1 { font-size: 1.1rem; margin: 0 16px 0 0; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; }
+  nav button, .acciones button { font: inherit; border: 1px solid #fff6; background: transparent; color: #fff; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+  nav button[aria-current="page"] { background: #fff; color: var(--oscuro); font-weight: 700; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; padding: 20px; max-width: 1500px; margin: auto; }
+  .pantalla { position: relative; align-self: start; margin: auto; background: #fff; box-shadow: 0 4px 24px #0002; border-radius: 10px; overflow: hidden; }
+  .pantalla img { display: block; width: 100%; height: auto; }
+  .zona { position: absolute; border: 0; background: transparent; cursor: pointer; border-radius: 8px; }
+  .zona:focus-visible { outline: 4px solid var(--foco); outline-offset: 2px; }
+  .ver-zonas .zona { background: #f59e0b33; outline: 2px dashed var(--foco); }
+  aside { background: #fff; border-radius: 10px; padding: 16px 18px; box-shadow: 0 2px 12px #0001; align-self: start; }
+  aside h2 { margin: 0 0 8px; font-size: 1.15rem; color: var(--verde); }
+  aside ul { padding-left: 18px; margin: 8px 0; }
+  aside li { margin-bottom: 6px; }
+  .acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .acciones button { color: var(--oscuro); border-color: var(--verde); }
+  label { display: flex; gap: 8px; align-items: center; margin-top: 12px; font-size: .95rem; }
+  .movil { max-width: 390px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>🌿 EcoLogística Lima · Prototipo interactivo de alta fidelidad</h1>
+  <nav aria-label="Pantallas del prototipo" id="nav"></nav>
+</header>
+<main>
+  <div class="pantalla" id="pantalla" aria-live="polite">
+    <img id="imagen" alt="">
+  </div>
+  <aside>
+    <h2 id="titulo"></h2>
+    <p id="descripcion"></p>
+    <p><strong>Qué cumple:</strong></p>
+    <ul id="cumple"></ul>
+    <div class="acciones" id="acciones"></div>
+    <label><input type="checkbox" id="verZonas"> Resaltar las zonas que se pueden tocar</label>
+    <p style="font-size:.85rem;color:#475569;margin-top:14px">Haz clic (o usa Tab y Enter) sobre los botones de la
+      pantalla para navegar como lo haría el usuario. Las pantallas son capturas del MVP con datos de Lima Este.</p>
+  </aside>
+</main>
+<script>
+// Zonas táctiles en píxeles de cada captura: [x1, y1, x2, y2, destino, etiqueta]
+const MENU = [
+  [16, 64, 216, 108, 'dashboard', 'Ir al dashboard'],
+  [16, 112, 216, 156, 'rutas', 'Ir a rutas y mapa'],
+  [16, 160, 216, 204, 'pedidos', 'Ir a pedidos'],
+  [16, 352, 216, 396, 'sostenibilidad', 'Ir a sostenibilidad'],
+];
+const PANTALLAS = {
+  acceso: {
+    nombre: 'Acceso', img: '01-acceso.png', w: 1366, h: 900,
+    descripcion: 'Correo y contraseña. Tras 3 intentos fallidos la cuenta se bloquea 15 minutos.',
+    cumple: ['RNF-02 autenticación robusta (OWASP A07)', 'WCAG 2.1: etiquetas visibles y foco'],
+    zonas: [[508, 568, 858, 616, 'dashboard', 'Ingresar como planificador']],
+    acciones: [['Entrar como planificador', 'dashboard'], ['Entrar como conductor', 'conductor'], ['Entrar como administrador', 'zonas']],
+  },
+  dashboard: {
+    nombre: 'Dashboard', img: '02-dashboard.png', w: 1366, h: 900,
+    descripcion: 'Indicadores del día con lenguaje sencillo: "Has ahorrado S/ … en combustible hoy".',
+    cumple: ['RF-05: km, CO₂, combustible ahorrado, ventanas, ahorro frente a la ruta secuencial y árboles del Parque Zonal Huáscar'],
+    zonas: [...MENU, [16, 840, 216, 884, 'acceso', 'Salir']],
+  },
+  pedidos: {
+    nombre: 'Pedidos', img: '03-pedidos.png', w: 1366, h: 941,
+    descripcion: 'Registro de pedidos con dirección, punto de referencia ("frente a la bodega El Ahorro") y ubicación en el mapa.',
+    cumple: ['RF-02: GPS, peso, volumen, ventana, prioridad y tipo de producto', 'Direcciones sin nomenclatura de SJL'],
+    zonas: MENU,
+  },
+  rutas: {
+    nombre: 'Rutas y mapa', img: '04-rutas-mapa.png', w: 1366, h: 2325,
+    descripcion: 'Rutas optimizadas con Búsqueda Tabú dibujadas por las calles, tramos por congestión, distritos, zonas de riesgo y alternas más seguras.',
+    cumple: ['RF-03 y RF-04', 'RF-07 re-optimización ante incidentes', 'RES-10 rutas alternas más seguras', 'RF-06 descarga del PDF'],
+    zonas: MENU,
+  },
+  sostenibilidad: {
+    nombre: 'Sostenibilidad', img: '05-sostenibilidad.png', w: 1366, h: 1648,
+    descripcion: 'CO₂ por combustible, costo del ciclo de vida, créditos de carbono y plan de compensación con proyectos de Lima.',
+    cumple: ['RF-06 y RF-10', 'RES-01 costo del ciclo de vida', 'RES-02 meta de cero carbono neto en 3 años'],
+    zonas: MENU,
+  },
+  zonas: {
+    nombre: 'Zonas del mapa (ADMIN)', img: '06-zonas.png', w: 1070, h: 1213,
+    descripcion: 'El administrador dibuja zonas de riesgo, sensibles, de neblina, sin pavimentar o restringidas.',
+    cumple: ['RES-03, RES-10, RES-11 y RES-12', 'RES-09 carga manual de datos'],
+    zonas: [], acciones: [['Volver al acceso', 'acceso']],
+  },
+  conductor: {
+    nombre: 'Modo conductor', img: '07-modo-conductor.png', w: 390, h: 1325, movil: true,
+    descripcion: 'Solo la ruta del día, la siguiente entrega y las alertas de tráfico, con botones grandes.',
+    cumple: ['RNF-05 modo conductor', 'RES-07 lenguaje de Lima ("¡Vamos a la ruta! Hoy tu chamba…")', 'RNF-06 funciona sin señal'],
+    zonas: [[34, 988, 356, 1072, 'reportar', 'Reportar un problema en la ruta']],
+    acciones: [['Salir', 'acceso']],
+  },
+  reportar: {
+    nombre: 'Reportar un problema', img: '08-conductor-reportar.png', w: 390, h: 844, movil: true,
+    descripcion: 'Con un botón el conductor reporta tráfico, accidente, vía cerrada, neblina, zona insegura o avería, y su ruta se recalcula sola.',
+    cumple: ['RF-07 re-optimización dinámica', 'RES-09 y RES-10 reportes de los conductores'],
+    zonas: [[34, 604, 356, 658, 'conductor', 'Reportar mucho tráfico'], [34, 672, 356, 726, 'conductor', 'Reportar accidente'],
+            [34, 740, 356, 794, 'conductor', 'Reportar vía cerrada']],
+    acciones: [['Volver a mi ruta', 'conductor']],
+  },
+};
+
+const nav = document.getElementById('nav');
+const pantalla = document.getElementById('pantalla');
+const imagen = document.getElementById('imagen');
+
+function mostrar(clave) {
+  const p = PANTALLAS[clave];
+  location.hash = clave;
+  imagen.src = p.img;
+  imagen.alt = `Pantalla ${p.nombre} de EcoLogística Lima`;
+  pantalla.classList.toggle('movil', !!p.movil);
+  pantalla.querySelectorAll('.zona').forEach((z) => z.remove());
+  p.zonas.forEach(([x1, y1, x2, y2, destino, etiqueta]) => {
+    const b = document.createElement('button');
+    b.className = 'zona';
+    b.setAttribute('aria-label', etiqueta);
+    b.title = etiqueta;
+    Object.assign(b.style, {
+      left: `${(x1 / p.w) * 100}%`, top: `${(y1 / p.h) * 100}%`,
+      width: `${((x2 - x1) / p.w) * 100}%`, height: `${((y2 - y1) / p.h) * 100}%`,
+    });
+    b.onclick = () => mostrar(destino);
+    pantalla.appendChild(b);
+  });
+  document.getElementById('titulo').textContent = p.nombre;
+  document.getElementById('descripcion').textContent = p.descripcion;
+  document.getElementById('cumple').innerHTML = p.cumple.map((c) => `<li>${c}</li>`).join('');
+  const acciones = document.getElementById('acciones');
+  acciones.innerHTML = '';
+  (p.acciones || []).forEach(([texto, destino]) => {
+    const b = document.createElement('button');
+    b.textContent = texto;
+    b.onclick = () => mostrar(destino);
+    acciones.appendChild(b);
+  });
+  nav.querySelectorAll('button').forEach((b) => b.setAttribute('aria-current', b.dataset.p === clave ? 'page' : 'false'));
+  window.scrollTo({ top: 0 });
+}
+
+Object.entries(PANTALLAS).forEach(([clave, p]) => {
+  const b = document.createElement('button');
+  b.textContent = p.nombre;
+  b.dataset.p = clave;
+  b.onclick = () => mostrar(clave);
+  nav.appendChild(b);
+});
+document.getElementById('verZonas').onchange = (e) => pantalla.classList.toggle('ver-zonas', e.target.checked);
+mostrar(location.hash.slice(1) in PANTALLAS ? location.hash.slice(1) : 'acceso');
+</script>
+</body>
+</html>

@@ -19,7 +19,7 @@ const MiRuta = lazy(() => import('./pages/MiRuta').then((m) => ({ default: m.MiR
 const Encuesta = lazy(() => import('./pages/Encuesta').then((m) => ({ default: m.Encuesta })));
 const Administracion = lazy(() => import('./pages/Administracion').then((m) => ({ default: m.Administracion })));
 
-// RNF-006: la aplicación queda guardada en el dispositivo para abrir sin señal (public/sw.js)
+// RNF-06: la aplicación queda guardada en el dispositivo para abrir sin señal (public/sw.js)
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js').catch(() => undefined);

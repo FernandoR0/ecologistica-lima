@@ -1,4 +1,4 @@
-"""RF-011 · Autenticación, bloqueo (RN-001) y control de acceso por rol (matriz RBAC)."""
+"""RNF-02 · Autenticación, bloqueo (RNF-02) y control de acceso por rol (matriz RBAC)."""
 
 from tests.conftest import token
 

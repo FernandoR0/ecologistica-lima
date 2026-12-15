@@ -6,7 +6,7 @@ import { respaldo } from './offline';
 const ROLES: readonly Rol[] = ['ADMIN', 'PLANIFICADOR', 'CONDUCTOR', 'AUDITOR'];
 
 /**
- * Sin señal (RNF-006) el usuario se toma del token de sesión que ya tiene el navegador (id, correo y rol), en lugar de
+ * Sin señal (RNF-06) el usuario se toma del token de sesión que ya tiene el navegador (id, correo y rol), en lugar de
  * guardar otra copia de sus datos. Solo se usa para mostrar las pantallas: la API sigue validando el token en cada
  * petición. Si el token está vencido o no tiene la forma esperada, no hay sesión.
  */
@@ -43,7 +43,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     api<Usuario>('/auth/me')
       .then(setUsuario)
       .catch((e) => {
-        // Sin señal (RNF-006) se mantiene la sesión con los datos del token vigente; otro error cierra la sesión
+        // Sin señal (RNF-06) se mantiene la sesión con los datos del token vigente; otro error cierra la sesión
         const delToken = usuarioDelToken(tokenStore.get());
         if (e instanceof ApiError && e.status === 0 && delToken) setUsuario(delToken);
         else tokenStore.clear();

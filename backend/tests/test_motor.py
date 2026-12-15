@@ -12,7 +12,7 @@ from app.optimization.geo import (
     tramo_cruza,
     velocidad_en,
 )
-from app.optimization.vrptw import Instancia, PedidoNodo, VehiculoRecurso, resolver
+from app.optimization.vrptw import Instancia, PedidoNodo, VehiculoRecurso, resolver, velocidad_media_kmh
 
 DEPOSITO = (-12.0651, -77.02049)
 CUADRADO = [[-12.07, -77.021], [-12.07, -77.020], [-12.08, -77.020], [-12.08, -77.021]]
@@ -225,3 +225,37 @@ def test_cada_vehiculo_sale_de_su_punto_de_partida():
     casa = (-12.0560, -77.02160)
     plan = resolver(Instancia(DEPOSITO, [pedido(1, -12.057, -77.0215, peso=10)], [vehiculo(1, 500, origen=casa)]), 1)
     assert plan.rutas[0].partida == casa
+
+
+def test_velocidad_media_con_hora_punta():
+    inst = Instancia(DEPOSITO, [], [])
+    assert velocidad_media_kmh(8 * 60, 60, inst) == pytest.approx(15)  # 8:00-9:00, hora punta
+    assert velocidad_media_kmh(10 * 60, 60, inst) == pytest.approx(25)
+    assert velocidad_media_kmh(8 * 60, 120, inst) == pytest.approx(18.75)  # media armónica de 15 y 25
+
+
+def test_el_tiempo_esta_en_la_funcion_objetivo():
+    """Con la misma distancia y emisiones, gana el vehículo que viaja fuera de la hora punta (menos minutos)."""
+    pedidos = [pedido(1, -12.07, -77.021, ini="07:00", fin="18:00")]
+    en_punta = vehiculo(1, inicio_min=7 * 60, jornada_max_min=120)
+    fuera = vehiculo(2, inicio_min=10 * 60, jornada_max_min=120)
+    plan = resolver(Instancia(DEPOSITO, pedidos, [en_punta, fuera]), 1)
+    assert [r.vehiculo_id for r in plan.rutas] == [2]
+
+
+def test_la_ruta_simulada_con_hora_punta_no_supera_la_jornada():
+    pedidos = [pedido(i, -12.06 - i * 0.004, -77.021 + (i % 3) * 0.004, ini="07:00", fin="18:00")
+               for i in range(1, 13)]
+    vehiculos = [vehiculo(v, inicio_min=7 * 60, jornada_max_min=150) for v in (1, 2)]
+    plan = resolver(Instancia(DEPOSITO, pedidos, vehiculos), 2)
+    assert plan.rutas
+    assert all(r.duracion_min <= 150 for r in plan.rutas)
+
+
+def test_sale_justo_a_tiempo_para_la_primera_ventana():
+    """Si el primer cliente recibe desde las 11:00, el vehículo no sale a las 7:00 a esperar."""
+    pedidos = [pedido(1, -12.07, -77.021, ini="11:00", fin="12:00")]
+    ruta = resolver(Instancia(DEPOSITO, pedidos, [vehiculo(1, inicio_min=7 * 60)]), 1).rutas[0]
+    assert ruta.inicio_min >= 10 * 60 + 30
+    assert ruta.paradas[0].llegada_min - (ruta.inicio_min + ruta.paradas[0].tiempo_tramo_min) < 5
+    assert not ruta.paradas[0].fuera_ventana

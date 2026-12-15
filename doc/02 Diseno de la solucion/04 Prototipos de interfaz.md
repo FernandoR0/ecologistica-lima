@@ -6,11 +6,27 @@
 |---|---|
 | Proyecto | EcoLogística Lima |
 | Autor | Fernando Rodrigo Chaupis Espinoza |
-| Versión | 1.0.0 |
+| Versión | 1.1.0 |
 | Fecha | 15/12/2026 |
 
 Prototipos de alta fidelidad: son capturas del MVP funcionando con los datos de demostración de Lima, tomadas con
 Playwright (escritorio 1366 × 900 y celular 390 × 844).
+
+## Prototipo interactivo
+
+**[prototipos/prototipo-interactivo.html](prototipos/prototipo-interactivo.html)** es un prototipo navegable (tipo
+Figma) hecho con estas pantallas: se descarga la carpeta `prototipos` y se abre el archivo en el navegador. Cada pantalla
+tiene zonas que se pueden tocar (menú lateral, "Ingresar", "Reportar un problema", botones de reporte), un menú con
+todas las pantallas, la opción de resaltar las zonas táctiles y, al costado, qué requisito cumple cada una. Se puede
+recorrer solo con el teclado (Tab y Enter), como pide WCAG 2.1.
+
+Recorridos que permite:
+
+1. **Planificador:** Acceso → Dashboard → Pedidos → Rutas y mapa → Sostenibilidad.
+2. **Conductor:** Acceso → Mi ruta de hoy → Reportar un problema → la ruta se recalcula.
+3. **Administrador:** Acceso → Zonas del mapa.
+
+El prototipo funcional completo es el propio MVP (ver el [manual de usuario](../04%20Documentacion%20tecnica/01%20Manual%20de%20usuario.md)).
 
 ---
 
@@ -49,8 +65,9 @@ Registro con búsqueda de dirección o clic en el mapa (solo dentro de Lima Este
 
 ![Rutas en el mapa](prototipos/04-rutas-mapa.png)
 
-Resumen del plan (estado, rutas, km, CO₂, ahorro y tiempo de cálculo), tramos coloreados por congestión, zonas de Lima
-con su leyenda y una tarjeta por vehículo con la secuencia de paradas. Abajo, el formulario para registrar un
+Resumen del plan (estado, rutas, km, CO₂, ahorro y tiempo de cálculo), rutas dibujadas por las calles con tramos
+coloreados por congestión, rutas alternas más seguras en azul cuando un tramo pasaba por una zona de riesgo, zonas de
+Lima con su leyenda y una tarjeta por vehículo con la secuencia de paradas. Abajo, el formulario para registrar un
 incidente y re-optimizar.
 
 ## 5. Sostenibilidad (RF-06, RF-10)
@@ -97,5 +114,6 @@ flowchart LR
 | Versión | Fecha | Autor | Descripción |
 |---|---|---|---|
 | 1.0.0 | 15/12/2026 | Fernando Rodrigo Chaupis Espinoza | Prototipos de alta fidelidad con datos de Lima |
+| 1.1.0 | 15/12/2026 | Fernando Rodrigo Chaupis Espinoza | Tiempo y hora punta en la función objetivo, salida justo a tiempo, sueldos en el costo del ciclo de vida, trazado por calles con rutas alternas seguras, numeración alineada a la consigna y prototipo interactivo |
 
 [← Índice de documentación](../README.md)

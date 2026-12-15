@@ -6,7 +6,7 @@
 |---|---|
 | Proyecto | EcoLogística Lima |
 | Autor | Fernando Rodrigo Chaupis Espinoza |
-| Versión | 1.0.0 |
+| Versión | 1.1.0 |
 | Fecha | 15/12/2026 |
 
 ---
@@ -24,8 +24,8 @@
 
 | Característica | Cómo se atiende | Medición |
 |---|---|---|
-| Adecuación funcional | RF-01 a RF-10 implementados | 91 pruebas de backend, 107 de frontend, 28 E2E |
-| Eficiencia de desempeño | Límite de tiempo del motor, compresión, paginación | 150 pedidos en 30,7 s; re-optimización en 10,2 s; listados < 500 ms |
+| Adecuación funcional | RF-01 a RF-10 implementados | 99 pruebas de backend, 108 de frontend, 28 E2E |
+| Eficiencia de desempeño | Límite de tiempo del motor, compresión, paginación | 150 pedidos en 29,4 s; re-optimización en 9,2 s; listados < 500 ms |
 | Compatibilidad | API REST con OpenAPI; navegadores Chromium, Firefox y WebKit | `openapi.json`, E2E en 3 navegadores |
 | Usabilidad | Modo conductor, mensajes en lenguaje sencillo, accesibilidad | SUS 84,5 en la versión base; axe sin infracciones graves |
 | Fiabilidad | Modo sin conexión, mensajes ante caídas, reintentos | `disponibilidad.spec.ts`, pruebas de modo sin conexión |
@@ -50,5 +50,6 @@
 | Versión | Fecha | Autor | Descripción |
 |---|---|---|---|
 | 1.0.0 | 15/12/2026 | Fernando Rodrigo Chaupis Espinoza | Estándares aplicados y su justificación para Lima |
+| 1.1.0 | 15/12/2026 | Fernando Rodrigo Chaupis Espinoza | Tiempo y hora punta en la función objetivo, salida justo a tiempo, sueldos en el costo del ciclo de vida, trazado por calles con rutas alternas seguras, numeración alineada a la consigna y prototipo interactivo |
 
 [← Índice de documentación](../README.md)

@@ -55,7 +55,7 @@ describe('Sostenibilidad', () => {
   const LCC = {
     dias: 1, total_soles: 210.5,
     vehiculos: [{ placa: 'ABC-101', km: 17.1, combustible_soles: 8.8, mantenimiento_soles: 20.52, depreciacion_soles: 65.75,
-      seguros_soles: 9.59, total_soles: 104.66, costo_por_km: 6.12 }],
+      seguros_soles: 9.59, sueldos_soles: 50, total_soles: 104.66, costo_por_km: 6.12 }],
   };
   const rutas = {
     '/indicadores/sostenibilidad': { body: SOST }, '/compensacion/plan': { body: PLAN }, '/indicadores/costo-ciclo-vida': { body: LCC },

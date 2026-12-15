@@ -1,4 +1,4 @@
-"""RF-006 · Reporte PDF de impacto ambiental y económico de un periodo."""
+"""RF-06 · Reporte PDF de impacto ambiental y económico de un periodo."""
 
 from datetime import date
 from io import BytesIO
@@ -89,13 +89,16 @@ def generar(db: Session, desde: date | None = None, hasta: date | None = None) -
         Paragraph(
             f"Periodo de {lcc['dias']} días. Supuestos: diésel S/ {lcc['supuestos']['precio_diesel_galon']} por galón, "
             f"mantenimiento S/ {lcc['supuestos']['mantenimiento_km']} por km, depreciación "
-            f"{int(lcc['supuestos']['depreciacion_anual'] * 100)} % anual y seguros (SOAT + vehicular) prorrateados.",
+            f"{int(lcc['supuestos']['depreciacion_anual'] * 100)} % anual, seguros (SOAT + vehicular) prorrateados y "
+            f"sueldo del conductor S/ {lcc['supuestos']['sueldo_conductor_mensual']:,.0f} al mes prorrateado.",
             est["Normal"],
         ),
-        _tabla([["Placa", "km", "Combustible", "Mant.", "Deprec.", "Seguros", "Total S/", "S/ por km"]]
+        _tabla([["Placa", "km", "Combustible", "Mant.", "Deprec.", "Seguros", "Sueldo",
+                 "Total S/", "S/ por km"]]
                + [[v["placa"], v["km"], v["combustible_soles"], v["mantenimiento_soles"], v["depreciacion_soles"],
-                   v["seguros_soles"], v["total_soles"], v["costo_por_km"]] for v in lcc["vehiculos"]]
-               + [["Total", "", "", "", "", "", lcc["total_soles"], ""]]),
+                   v["seguros_soles"], v["sueldos_soles"], v["total_soles"], v["costo_por_km"]]
+                  for v in lcc["vehiculos"]]
+               + [["Total", "", "", "", "", "", "", lcc["total_soles"], ""]]),
         Spacer(1, 10),
         Paragraph("7. Créditos de carbono y meta de cero carbono neto", est["Heading2"]),
         _tabla([

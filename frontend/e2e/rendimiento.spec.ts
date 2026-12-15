@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { iniciarSesion, irA, registrarMetrica } from './support/fixtures';
 
-// Presupuestos: umbrales "buenos" de Core Web Vitals y RNF-003 del proyecto
+// Presupuestos: umbrales "buenos" de Core Web Vitals y RNF-01 del proyecto
 const PRESUPUESTO = { ttfb: 800, fcp: 1800, lcp: 2500, api: 500 };
 
 test.describe('Monitoreo de rendimiento', () => {

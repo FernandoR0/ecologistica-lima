@@ -1,4 +1,4 @@
-/** RF-012 · Usuarios, parámetros del motor, zonas del mapa, auditoría y resultados SUS. El AUDITOR solo consulta. */
+/** RNF-02 (administración) · Usuarios, parámetros del motor, zonas del mapa, auditoría y resultados SUS. El AUDITOR solo consulta. */
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { api, apiPaginado, descargar, post, put, type Rol, type Usuario } from '../api';
 import { useAuth } from '../auth';

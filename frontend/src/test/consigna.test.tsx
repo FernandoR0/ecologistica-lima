@@ -23,7 +23,7 @@ const ZONAS_LIMA = [
   { id: 2, nombre: 'Laderas de SJL', tipo: 'NO_PAVIMENTADA', poligono: [[-11.965, -76.995], [-11.965, -76.982], [-11.975, -76.982]] },
 ];
 
-describe('Administración (RF-012)', () => {
+describe('Administración (RNF-02 (administración))', () => {
   const rutasApi = (extra = {}) => ({
     '/auth/usuarios': { body: [{ id: 1, correo: 'admin@ecologistica.pe', nombre: 'Administrador', rol: 'ADMIN', activo: true },
       { id: 5, correo: 'rosa@ecologistica.pe', nombre: 'Rosa', rol: 'PLANIFICADOR', activo: false }] },
@@ -127,7 +127,7 @@ describe('Administración (RF-012)', () => {
   });
 });
 
-describe('RF-005 y RF-006', () => {
+describe('RF-05 y RF-06', () => {
   it('el dashboard muestra combustible, ventanas y equivalentes', async () => {
     renderConSesion(<Inicio />, 'PLANIFICADOR', {
       '/indicadores': { body: {
@@ -177,7 +177,7 @@ describe('RF-005 y RF-006', () => {
   });
 });
 
-describe('RF-007 y RF-008 en la pantalla Rutas', () => {
+describe('RF-07 y RF-08 en la pantalla Rutas', () => {
   it('re-optimiza por un pedido nuevo elegido de la lista', async () => {
     const { fetchFalso } = renderConSesion(<Rutas />, 'PLANIFICADOR', {
       '/rutas': { body: [{ ...RUTA, partida_lat: -12.056, partida_lng: -77.0216 }] },

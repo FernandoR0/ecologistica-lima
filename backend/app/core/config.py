@@ -21,7 +21,7 @@ class Settings(BaseSettings):
     # Motor de rutas
     SOLVER_TIME_LIMIT_S: int = 30
     VELOCIDAD_KMH: float = 25.0  # velocidad urbana promedio
-    VELOCIDAD_PUNTA_KMH: float = 15.0  # 7:00-9:00 y 17:00-20:00 (RN-011)
+    VELOCIDAD_PUNTA_KMH: float = 15.0  # 7:00-9:00 y 17:00-20:00 (RNF-01)
     FACTOR_VIAL: float = 1.3  # distancia por calles ≈ 1.3 × distancia en línea recta
     PESO_CO2: float = 1.0  # importancia de las emisiones frente a la distancia (Green VRP)
     SERVICIO_MIN: int = 10  # minutos de descarga por parada
@@ -30,14 +30,19 @@ class Settings(BaseSettings):
     GOOGLE_MAPS_API_KEY: str = ""
     TRAFICO_TIMEOUT_S: float = 5.0
 
+    # Trazado por calles y rutas alternas seguras con OSRM (RF-04, RES-10). Vacío = líneas rectas.
+    OSRM_URL: str = "https://router.project-osrm.org"
+    OSRM_TIMEOUT_S: float = 6.0
+
     # Seguridad
     MAX_INTENTOS_LOGIN: int = 3
     BLOQUEO_LOGIN_MIN: int = 15
 
-    # Compensación de carbono (RF-010)
+    # Compensación de carbono (RF-10)
     COSTO_TCO2_SOLES: float = 60.0
     PRECIO_GNV_M3: float = 12.50  # RES-01: precio del gas natural vehicular en Lima según el caso
     CO2_ABSORBIDO_ARBOL_KG_ANIO: float = 22.0
+    SUELDO_CONDUCTOR_MENSUAL: float = 1500.0  # RES-01: sueldo mensual del conductor según el caso
 
     @field_validator("DATABASE_URL")
     @classmethod

@@ -8,7 +8,7 @@ import { MiRuta } from '../pages/MiRuta';
 vi.mock('../foto', () => ({ reducirFoto: vi.fn() }));
 const foto = { reducirFoto: vi.mocked(reducirFoto) };
 import { Rutas } from '../pages/Rutas';
-import { renderConSesion, RUTA } from './utils';
+import { renderConSesion, RUTA, simularApi } from './utils';
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -197,7 +197,7 @@ describe('pantalla Rutas', () => {
   });
 });
 
-describe('Modo conductor (US-014)', () => {
+describe('Modo conductor (RNF-05)', () => {
   it('muestra la siguiente entrega con alertas y la marca como entregada', async () => {
     const { fetchFalso } = renderConSesion(<MiRuta />, 'CONDUCTOR', {
       '/rutas/mias': { body: [RUTA] },
@@ -320,7 +320,7 @@ describe('Modo conductor (US-014)', () => {
   });
 });
 
-describe('Modo conductor sin conexión (RNF-006)', () => {
+describe('Modo conductor sin conexión (RNF-06)', () => {
   it('muestra la ruta guardada en el celular cuando no hay señal', async () => {
     const { unmount } = renderConSesion(<MiRuta />, 'CONDUCTOR', { '/rutas/mias': { body: [RUTA] } });
     expect(await screen.findByRole('heading', { name: SIGUIENTE })).toBeInTheDocument();
@@ -404,6 +404,26 @@ describe('MapaRutas', () => {
     expect(Array.from(pines).map((p) => p.textContent)).toEqual(['1', '2']);
     // borde de la ruta + 2 tramos + 2 zonas
     expect(container.querySelectorAll('path.leaflet-interactive').length).toBeGreaterThanOrEqual(5);
+  });
+
+  it('dibuja la ruta por calles y sugiere una alterna más segura (RES-10)', async () => {
+    const recto = (a: [number, number], b: [number, number]) => [a, [(a[0] + b[0]) / 2, a[1]], b];
+    simularApi({
+      [`/rutas/${RUTA.id}/trazado`]: {
+        body: {
+          fuente: 'OSRM',
+          tramos: [
+            { linea: recto([-11.99, -77.0], [-12.0, -77.0]), km: 1.2, estado: 'ALTERNA_SEGURA', zonas: ['Ciudad Satélite'] },
+            { linea: recto([-12.0, -77.0], [-12.01, -77.0]), km: 0.9, estado: 'CRUZA_RIESGO', zonas: ['Cerros de SJL'] },
+            { linea: recto([-12.01, -77.0], [-11.99, -77.0]), km: 2.1, estado: 'NORMAL', zonas: [] },
+          ],
+        },
+      },
+    });
+    render(<MapaRutas rutas={[RUTA]} />);
+    const lista = await screen.findByRole('list', { name: 'Rutas alternas más seguras' });
+    expect(lista).toHaveTextContent('se sugiere una ruta alterna más segura que evita Ciudad Satélite');
+    expect(lista).toHaveTextContent('no hay alterna; el tramo pasa por Cerros de SJL');
   });
 
   it('avisa cuando no carga el mapa base', async () => {

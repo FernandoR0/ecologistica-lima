@@ -15,8 +15,8 @@
 
 | Suite | Comando | Resultado | Cobertura | Evidencia |
 |---|---|:-:|:-:|---|
-| Backend (pytest) | `cd backend && pytest --cov=app` | **81 / 81** ✔ | 95 % de líneas | [backend-pytest-cobertura.txt](evidencias/backend-pytest-cobertura.txt), [junit](evidencias/backend-pytest-junit.xml) |
-| Frontend (Vitest) | `cd frontend && npx vitest run --coverage` | **107 / 107** ✔ | 98,67 % de líneas | [frontend-vitest-cobertura.txt](evidencias/frontend-vitest-cobertura.txt) |
+| Backend (pytest) | `cd backend && pytest --cov=app` | **99 / 99** ✔ | 95 % de líneas | [backend-pytest-cobertura.txt](evidencias/backend-pytest-cobertura.txt), [junit](evidencias/backend-pytest-junit.xml) |
+| Frontend (Vitest) | `cd frontend && npx vitest run --coverage` | **108 / 108** ✔ | 98,71 % de líneas | [frontend-vitest-cobertura.txt](evidencias/frontend-vitest-cobertura.txt) |
 | Extremo a extremo (Playwright, Chromium) | `npx playwright test --project=chromium` | **28 / 28** ✔ en 1,4 min | — | [e2e-playwright-chromium.txt](evidencias/e2e-playwright-chromium.txt) |
 | Rendimiento | `python -m scripts.prueba_carga 30 5` | 2 / 2 escenarios ✔ | — | [rendimiento-prueba-carga.txt](evidencias/rendimiento-prueba-carga.txt) |
 | Lint | `ruff check .` · `npm run lint` · `tsc -b` | Sin errores | — | — |
@@ -53,7 +53,7 @@ Los criterios de cada RF y la prueba que los verifica están en
 
 | RNF | Meta | Resultado | Estado |
 |---|---|---|:-:|
-| RNF-01 Rendimiento | ≤ 45 s (150/15); < 30 s re-optimización | 30,7 s máx.; 10,2 s | ✔ |
+| RNF-01 Rendimiento | ≤ 45 s (150/15); < 30 s re-optimización | 29,4 s máx.; 9,2 s | ✔ |
 | RNF-02 Seguridad | OWASP Top 10, Ley N.º 29733 | Roles, bcrypt, JWT, bloqueo, bitácora, validación; pruebas CP-30 a CP-35 | ✔ |
 | RNF-03 Accesibilidad | WCAG 2.1 AA | 0 violaciones graves de axe en 3 pruebas E2E | ✔ |
 | RNF-04 Escalabilidad | 1 000 pedidos, 50 vehículos | Diseño con réplicas y partición por distrito; probado el tamaño de cada partición | ◐ Diseño |
@@ -90,5 +90,6 @@ verificación final necesita el entorno de producción.
 | Versión | Fecha | Autor | Descripción |
 |---|---|---|---|
 | 1.0.0 | 15/12/2026 | Fernando Rodrigo Chaupis Espinoza | Resultados de pruebas y aceptación de la versión de Lima |
+| 1.1.0 | 15/12/2026 | Fernando Rodrigo Chaupis Espinoza | Tiempo y hora punta en la función objetivo, salida justo a tiempo, sueldos en el costo del ciclo de vida, trazado por calles con rutas alternas seguras, numeración alineada a la consigna y prototipo interactivo |
 
 [← Índice de documentación](../README.md)

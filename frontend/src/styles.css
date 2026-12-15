@@ -161,6 +161,8 @@ td.acciones button + button { margin-left: var(--esp-2); }
   box-shadow: var(--sombra); }
 .campo-ancho { grid-column: 1 / -1; }
 .leyenda { font-size: 0.85rem; margin: calc(-1 * var(--esp-2)) 0 var(--esp-4); }
+.alertas-seguridad { margin: 0 0 var(--esp-4); padding-left: 1.2rem; font-size: 0.95rem; }
+.alertas-seguridad li { margin-bottom: 0.25rem; }
 .muestra { display: inline-block; width: 0.9rem; height: 0.9rem; border-radius: 2px; vertical-align: middle; margin: 0 0.15rem 0 0.4rem; }
 .aviso { background: var(--aviso-suave); border: 1px solid #fdba74; color: #7c2d12; padding: var(--esp-2) var(--esp-3);
   border-radius: var(--radio-sm); }

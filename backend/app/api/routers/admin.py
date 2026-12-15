@@ -1,4 +1,4 @@
-"""RF-012 · Configuración del motor, zonas, bitácora de auditoría y gestión de usuarios.
+"""RNF-02 (administración) · Configuración del motor, zonas, bitácora de auditoría y gestión de usuarios.
 
 Permisos según la matriz de roles (doc/04 Documentacion tecnica): el ADMIN modifica; el AUDITOR consulta y
 exporta.
@@ -95,7 +95,7 @@ def crear_zona(datos: ZonaIn, db: Session = Depends(get_db), _=Depends(solo_admi
 
 @router.delete("/zonas/{zona_id}", status_code=204)
 def eliminar_zona(zona_id: int, db: Session = Depends(get_db), _=Depends(solo_admin)):
-    """Eliminación física: solo el ADMIN (RN-013)."""
+    """Eliminación física: solo el ADMIN (RNF-02)."""
     zona = db.get(Zona, zona_id)
     if zona is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Zona no existe")

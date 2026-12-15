@@ -1,50 +1,42 @@
-node.exe : [WebServer] (node:36244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being 
-set.
-En línea: 1 Carácter: 1
-+ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: ([WebServer]... env being set.:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:16500) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
-[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
-[WebServer] (node:15248) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
-[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
 
 Running 28 tests using 1 worker
 
-(node:29988) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:4964) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:29988) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:4964) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-  ok 1 [chromium] › e2e\accesibilidad.spec.ts:19:3 › Accesibilidad WCAG 2.1 AA (protege lo logrado en el Sprint 3) › pantalla de acceso sin violaciones @public (714ms)
-  ok 2 [chromium] › e2e\accesibilidad.spec.ts:24:3 › Accesibilidad WCAG 2.1 AA (protege lo logrado en el Sprint 3) › pantallas internas sin violaciones (5.5s)
-  ok 3 [chromium] › e2e\accesibilidad.spec.ts:35:3 › Accesibilidad WCAG 2.1 AA (protege lo logrado en el Sprint 3) › formulario de cliente con el mapa para marcar la ubicación sin violaciones (2.3s)
-  ok 4 [chromium] › e2e\auth.spec.ts:5:3 › Autenticación (RF-011) › muestra la pantalla de acceso @public (266ms)
-  ok 5 [chromium] › e2e\auth.spec.ts:13:3 › Autenticación (RF-011) › rechaza credenciales inválidas sin navegar @public (364ms)
-  ok 6 [chromium] › e2e\auth.spec.ts:24:3 › Autenticación (RF-011) › valida campos obligatorios y formato de correo sin enviar la petición @public (434ms)
-  ok 7 [chromium] › e2e\auth.spec.ts:37:3 › Autenticación (RF-011) › inicia sesión, recorre los módulos y cierra sesión (2.4s)
-  ok 8 [chromium] › e2e\auth.spec.ts:49:3 › Autenticación (RF-011) › bloquea la cuenta 15 minutos tras 3 intentos fallidos (RN-001) (2.4s)
-  ok 9 [chromium] › e2e\auth.spec.ts:68:3 › Autenticación (RF-011) › en celular el menú se despliega con un botón y no hay desplazamiento horizontal (2.9s)
-  ok 10 [chromium] › e2e\auth.spec.ts:91:3 › Autenticación (RF-011) › el auditor solo consulta: no puede generar rutas (1.7s)
-  ok 11 [chromium] › e2e\disponibilidad.spec.ts:7:3 › Disponibilidad y resiliencia › el health check de la API responde 200 @public (19ms)
-  ok 12 [chromium] › e2e\disponibilidad.spec.ts:13:3 › Disponibilidad y resiliencia › la interfaz y sus recursos estáticos no devuelven errores @public (252ms)
-  ok 13 [chromium] › e2e\disponibilidad.spec.ts:23:3 › Disponibilidad y resiliencia › códigos HTTP del proxy /api: 401 sin token y 404 en ruta inexistente @public (38ms)
-  ok 14 [chromium] › e2e\disponibilidad.spec.ts:31:3 › Disponibilidad y resiliencia › 10 sondeos consecutivos de disponibilidad con latencia p50 y p95 @public (118ms)
-  ok 15 [chromium] › e2e\disponibilidad.spec.ts:52:3 › Disponibilidad y resiliencia › pérdida de conexión: mensaje comprensible y botón habilitado @public (351ms)
-  ok 16 [chromium] › e2e\disponibilidad.spec.ts:62:3 › Disponibilidad y resiliencia › backend 503: mensaje de indisponibilidad con su código @public (350ms)
+  ok 1 [chromium] › e2e\accesibilidad.spec.ts:19:3 › Accesibilidad WCAG 2.1 AA (protege lo logrado en el Sprint 3) › pantalla de acceso sin violaciones @public (475ms)
+  ok 2 [chromium] › e2e\accesibilidad.spec.ts:24:3 › Accesibilidad WCAG 2.1 AA (protege lo logrado en el Sprint 3) › pantallas internas sin violaciones (4.9s)
+  ok 3 [chromium] › e2e\accesibilidad.spec.ts:35:3 › Accesibilidad WCAG 2.1 AA (protege lo logrado en el Sprint 3) › formulario de cliente con el mapa para marcar la ubicación sin violaciones (2.1s)
+  ok 4 [chromium] › e2e\auth.spec.ts:5:3 › Autenticación (RNF-02) › muestra la pantalla de acceso @public (243ms)
+  ok 5 [chromium] › e2e\auth.spec.ts:13:3 › Autenticación (RNF-02) › rechaza credenciales inválidas sin navegar @public (346ms)
+  ok 6 [chromium] › e2e\auth.spec.ts:24:3 › Autenticación (RNF-02) › valida campos obligatorios y formato de correo sin enviar la petición @public (382ms)
+  ok 7 [chromium] › e2e\auth.spec.ts:37:3 › Autenticación (RNF-02) › inicia sesión, recorre los módulos y cierra sesión (2.4s)
+  ok 8 [chromium] › e2e\auth.spec.ts:49:3 › Autenticación (RNF-02) › bloquea la cuenta 15 minutos tras 3 intentos fallidos (RNF-02) (2.1s)
+  ok 9 [chromium] › e2e\auth.spec.ts:68:3 › Autenticación (RNF-02) › en celular el menú se despliega con un botón y no hay desplazamiento horizontal (2.7s)
+  ok 10 [chromium] › e2e\auth.spec.ts:91:3 › Autenticación (RNF-02) › el auditor solo consulta: no puede generar rutas (1.7s)
+  ok 11 [chromium] › e2e\disponibilidad.spec.ts:7:3 › Disponibilidad y resiliencia › el health check de la API responde 200 @public (16ms)
+  ok 12 [chromium] › e2e\disponibilidad.spec.ts:13:3 › Disponibilidad y resiliencia › la interfaz y sus recursos estáticos no devuelven errores @public (222ms)
+  ok 13 [chromium] › e2e\disponibilidad.spec.ts:23:3 › Disponibilidad y resiliencia › códigos HTTP del proxy /api: 401 sin token y 404 en ruta inexistente @public (36ms)
+  ok 14 [chromium] › e2e\disponibilidad.spec.ts:31:3 › Disponibilidad y resiliencia › 10 sondeos consecutivos de disponibilidad con latencia p50 y p95 @public (91ms)
+  ok 15 [chromium] › e2e\disponibilidad.spec.ts:52:3 › Disponibilidad y resiliencia › pérdida de conexión: mensaje comprensible y botón habilitado @public (323ms)
+  ok 16 [chromium] › e2e\disponibilidad.spec.ts:62:3 › Disponibilidad y resiliencia › backend 503: mensaje de indisponibilidad con su código @public (309ms)
   ok 17 [chromium] › e2e\disponibilidad.spec.ts:73:3 › Disponibilidad y resiliencia › API lenta: el botón muestra "Ingresando…" deshabilitado y luego el resultado @public (2.2s)
-  ok 18 [chromium] › e2e\gestion.spec.ts:9:3 › Gestión operativa (RF-001, RF-002, RF-008, RF-009) › registra un vehículo, calcula su factor de emisión y rechaza la placa duplicada (2.5s)
-  ok 19 [chromium] › e2e\gestion.spec.ts:42:3 › Gestión operativa (RF-001, RF-002, RF-008, RF-009) › registra un cliente y un pedido que hereda su horario y punto de referencia (2.8s)
-  ok 20 [chromium] › e2e\gestion.spec.ts:97:3 › Gestión operativa (RF-001, RF-002, RF-008, RF-009) › avisa en el formulario si la ventana termina antes de empezar o el pedido no cabe en la flota (2.2s)
-  ok 21 [chromium] › e2e\gestion.spec.ts:127:3 › Gestión operativa (RF-001, RF-002, RF-008, RF-009) › rechaza una licencia que no corresponde al tipo de vehículo (RN-015) (1.9s)
-  ok 22 [chromium] › e2e\rendimiento.spec.ts:8:3 › Monitoreo de rendimiento › TTFB, FCP y LCP de la pantalla de acceso dentro del presupuesto @public (802ms)
+  ok 18 [chromium] › e2e\gestion.spec.ts:9:3 › Gestión operativa (RF-01, RF-02, RF-08, RF-09) › registra un vehículo, calcula su factor de emisión y rechaza la placa duplicada (2.4s)
+  ok 19 [chromium] › e2e\gestion.spec.ts:42:3 › Gestión operativa (RF-01, RF-02, RF-08, RF-09) › registra un cliente y un pedido que hereda su horario y punto de referencia (2.6s)
+  ok 20 [chromium] › e2e\gestion.spec.ts:97:3 › Gestión operativa (RF-01, RF-02, RF-08, RF-09) › avisa en el formulario si la ventana termina antes de empezar o el pedido no cabe en la flota (2.1s)
+  ok 21 [chromium] › e2e\gestion.spec.ts:127:3 › Gestión operativa (RF-01, RF-02, RF-08, RF-09) › rechaza una licencia que no corresponde al tipo de vehículo (RF-08) (1.9s)
+  ok 22 [chromium] › e2e\rendimiento.spec.ts:8:3 › Monitoreo de rendimiento › TTFB, FCP y LCP de la pantalla de acceso dentro del presupuesto @public (749ms)
   ok 23 [chromium] › e2e\rendimiento.spec.ts:42:3 › Monitoreo de rendimiento › las APIs de los listados responden en menos de 500 ms (1.8s)
-  ok 24 [chromium] › e2e\rutas.spec.ts:21:3 › Rutas optimizadas, mapa y re-optimización (RF-003, RF-004, RF-007) › genera el plan con Búsqueda Tabú y lo muestra en el mapa con tramos y congestión (8.0s)
-  ok 25 [chromium] › e2e\rutas.spec.ts:36:3 › Rutas optimizadas, mapa y re-optimización (RF-003, RF-004, RF-007) › re-optimiza una ruta ante un accidente y conserva la trazabilidad (18.3s)
-  ok 26 [chromium] › e2e\rutas.spec.ts:59:3 › Rutas optimizadas, mapa y re-optimización (RF-003, RF-004, RF-007) › descarga el reporte PDF de sostenibilidad (1.3s)
-  ok 27 [chromium] › e2e\rutas.spec.ts:70:3 › Modo conductor (US-014) › el conductor ve su siguiente entrega y la marca como entregada (7.0s)
-  ok 28 [chromium] › e2e\rutas.spec.ts:104:3 › Modo conductor sin conexión (RNF-006) › sin señal la app abre desde el celular y guarda las entregas para enviarlas después (RNF-006) (7.9s)
+  ok 24 [chromium] › e2e\rutas.spec.ts:21:3 › Rutas optimizadas, mapa y re-optimización (RF-03, RF-04, RF-07) › genera el plan con Búsqueda Tabú y lo muestra en el mapa con tramos y congestión (5.8s)
+  ok 25 [chromium] › e2e\rutas.spec.ts:36:3 › Rutas optimizadas, mapa y re-optimización (RF-03, RF-04, RF-07) › re-optimiza una ruta ante un accidente y conserva la trazabilidad (13.1s)
+  ok 26 [chromium] › e2e\rutas.spec.ts:59:3 › Rutas optimizadas, mapa y re-optimización (RF-03, RF-04, RF-07) › descarga el reporte PDF de sostenibilidad (1.3s)
+  ok 27 [chromium] › e2e\rutas.spec.ts:70:3 › Modo conductor (RNF-05) › el conductor ve su siguiente entrega y la marca como entregada (4.7s)
+  ok 28 [chromium] › e2e\rutas.spec.ts:104:3 › Modo conductor sin conexión (RNF-06) › sin señal la app abre desde el celular y guarda las entregas para enviarlas después (RNF-06) (5.5s)
 
-  28 passed (1.4m)
+  28 passed (1.2m)
+
+To open last HTML report run:
+
+  npx playwright show-report
+

@@ -6,7 +6,7 @@
 |---|---|
 | Proyecto | EcoLogística Lima |
 | Autor | Fernando Rodrigo Chaupis Espinoza |
-| Versión | 1.0.0 |
+| Versión | 1.1.0 |
 | Fecha | 15/12/2026 |
 
 Cada requisito tiene la descripción del caso, su ampliación para Lima Este, criterios de aceptación verificables (CA) y
@@ -58,6 +58,18 @@ un VRPTW con costo Green VRP. Se incorporan: restricción por último dígito de
 zonas sensibles, neblina de invierno, vías sin pavimentar, hora punta, jornada de 8 h con descanso de 1 h cada 4 h y el
 punto de partida de cada conductor.
 
+**Función objetivo (minimizada a la vez):**
+
+`Σ km × (1 + peso_CO₂ × emisión relativa del vehículo) × riesgo × sensible × neblina` (distancia, combustible y CO₂)
+`+ peso_tiempo × Σ minutos de viaje con hora punta y de servicio` (tiempo)
+`+ penalidad × Σ minutos de retraso sobre la ventana` (ventanas de tiempo)
+`+ penalidad por pedido no atendido según prioridad y tipo de producto`.
+
+El tiempo de viaje que usa la búsqueda sale de la velocidad media de la jornada de cada vehículo con el perfil de hora
+punta de Lima. Después, una simulación minuto a minuto calcula las llegadas reales con la hora punta, la neblina y los
+descansos; si una ruta supera la jornada del conductor, el motor recorta el tope de ese vehículo y vuelve a resolver.
+Si la primera entrega obliga a esperar, el vehículo sale más tarde (justo a tiempo) para no gastar jornada esperando.
+
 | CA | Criterio | Prueba |
 |---|---|---|
 | CA-03.1 | Ningún vehículo supera su capacidad en kg ni en m³ | `test_motor.py::test_respeta_capacidad_en_peso / _en_volumen` |
@@ -67,7 +79,10 @@ punto de partida de cada conductor.
 | CA-03.5 | El vehículo cuya placa está restringida ese día no entra al plan | `test_consigna.py::test_regla_de_placa_excluye_vehiculos_del_dia` |
 | CA-03.6 | Un vehículo de más de 1 000 kg no atiende pedidos en vías sin pavimentar | `test_via_sin_pavimentar_solo_vehiculos_livianos` |
 | CA-03.7 | En invierno, entre 6:00 y 8:00, los tramos por zonas de neblina tardan más | `test_neblina_solo_en_invierno_y_temprano` |
-| CA-03.8 | 150 pedidos y 15 vehículos se resuelven en ≤ 45 s | `scripts/prueba_carga.py` (máximo 30,7 s) |
+| CA-03.8 | 150 pedidos y 15 vehículos se resuelven en ≤ 45 s | `scripts/prueba_carga.py` (máximo 29,4 s) |
+| CA-03.12 | Con la misma distancia y emisiones, el motor prefiere el vehículo que tarda menos (el tiempo está en la función objetivo) | `test_motor.py::test_el_tiempo_esta_en_la_funcion_objetivo` |
+| CA-03.13 | Ninguna ruta simulada con hora punta y descansos supera la jornada del conductor | `test_motor.py::test_la_ruta_simulada_con_hora_punta_no_supera_la_jornada`, `test_velocidad_media_con_hora_punta` |
+| CA-03.14 | Si el primer cliente recibe más tarde, el vehículo sale justo a tiempo y no a esperar | `test_motor.py::test_sale_justo_a_tiempo_para_la_primera_ventana` |
 | CA-03.9 | Los pedidos que no caben se listan como "sin asignar" sin romper el plan | `test_descarta_pedido_imposible_sin_romper_plan` |
 | CA-03.10 | Con clave de Google, cada tramo usa el tiempo con tráfico real y su color sale de la relación con y sin tráfico | `test_trafico.py::test_motor_usa_el_tiempo_real_de_cada_tramo`, `test_api_planifica_con_trafico_real` |
 | CA-03.11 | Sin clave o sin respuesta de Google, el plan se genera igual con el perfil de hora punta | `test_trafico.py::test_sin_respuesta_de_google_se_usa_el_perfil`, `test_api_sin_clave_informa_perfil` |
@@ -95,7 +110,10 @@ congestión (verde, amarillo, rojo).
 
 **Ampliación para Lima.** El mapa dibuja los límites distritales de SJL, El Agustino, Santa Anita y Ate, y las zonas de
 riesgo (Ciudad Satélite de Santa Anita, cerros de SJL), sensibles, de neblina, sin pavimentar y el Centro Histórico, con
-una leyenda. Las rutas evitan las zonas de riesgo cuando hay una alternativa.
+una leyenda. Las rutas se dibujan **por las calles** (OSRM con datos de OpenStreetMap). Si un tramo pasa por una
+zona de riesgo, el sistema pide rutas alternativas para ese tramo y **sugiere la alterna más segura** (la que menos pasa
+por la zona sin alargar el tramo más de 50 %), la dibuja con un trazo azul y lo explica debajo del mapa; si no hay
+alterna, avisa que el tramo pasa por la zona. El motor, además, encarece los tramos por zonas de riesgo (× 1,5).
 
 | CA | Criterio | Prueba |
 |---|---|---|
@@ -103,6 +121,9 @@ una leyenda. Las rutas evitan las zonas de riesgo cuando hay una alternativa.
 | CA-04.2 | Cada parada muestra hora estimada, distancia y minutos del tramo | `test_motor.py::test_tramos_con_tiempo_y_congestion` |
 | CA-04.3 | El mapa muestra distritos y zonas con su leyenda | `rutas.test.tsx` (MapaRutas) |
 | CA-04.4 | Si el mapa base no carga, las rutas y paradas siguen visibles con un aviso | `rutas.test.tsx` |
+| CA-04.5 | Cada tramo se dibuja por las calles; si el servicio de rutas no responde, en línea recta | `test_trazado.py::test_tramo_por_calles_y_alterna_segura`, `test_sin_osrm_se_dibuja_en_linea_recta` |
+| CA-04.6 | Un tramo que cruza una zona de riesgo se reemplaza por una alterna más segura, o se avisa si no la hay | `test_trazado.py::test_tramo_por_calles_y_alterna_segura`, `test_sin_alterna_avisa_que_cruza_riesgo`, `rutas.test.tsx` |
+| CA-04.7 | El conductor solo ve el trazado de su propia ruta | `test_trazado.py::test_api_trazado_y_acceso_del_conductor` |
 
 ## RF-05 Dashboard de indicadores ✔
 
@@ -122,7 +143,7 @@ se registraron los pedidos.
 ## RF-06 Reportes de sostenibilidad ✔
 
 **Descripción.** PDF descargable con CO₂ por ruta, costo del ciclo de vida de la flota (combustible + mantenimiento +
-depreciación + seguros), créditos de carbono y avance a cero carbono neto.
+depreciación + seguros + sueldo del conductor, RES-01), créditos de carbono y avance a cero carbono neto.
 
 **Ampliación para Lima.** Diésel a S/ 17,50 el galón, GNV a S/ 12,50 el m³, mantenimiento S/ 1,20 por km y depreciación
 del 20 % anual. Los precios son parámetros del administrador.
@@ -130,7 +151,7 @@ del 20 % anual. Los precios son parámetros del administrador.
 | CA | Criterio | Prueba |
 |---|---|---|
 | CA-06.1 | El PDF se descarga para un rango de fechas | E2E `rutas.spec.ts` |
-| CA-06.2 | El costo del ciclo de vida separa combustible, mantenimiento, depreciación y seguros por vehículo | `test_consigna.py::test_reporte_pdf_y_costo_ciclo_vida` |
+| CA-06.2 | El costo del ciclo de vida separa combustible, mantenimiento, depreciación, seguros y sueldo del conductor (S/ 1 500 al mes prorrateado) por vehículo | `test_consigna.py::test_reporte_pdf_y_costo_ciclo_vida` |
 | CA-06.3 | El reporte incluye créditos de carbono y el avance a la meta de cero neto | `test_consigna.py::test_sostenibilidad_creditos_y_meta` |
 
 ## RF-07 Re-optimización dinámica ✔ / ◐
@@ -146,7 +167,7 @@ ruta se recalcula sola (RES-09, RES-10). La re-optimización usa un límite de 1
 | CA-07.1 | Ante un accidente, la ruta continúa desde la última entrega y conserva la trazabilidad (ruta origen e incidente) | E2E `rutas.spec.ts` |
 | CA-07.2 | Ante una avería, las paradas pendientes pasan a vehículos libres | `test_api.py::test_averia_reparte_en_otro_vehiculo` |
 | CA-07.3 | El conductor solo puede reportar sobre su propia ruta | `test_api.py::test_conductor_reporta_problema_y_su_ruta_se_reoptimiza` |
-| CA-07.4 | La re-optimización de 100 pedidos con 14 vehículos tarda < 30 s | `scripts/prueba_carga.py` (10,2 s) |
+| CA-07.4 | La re-optimización de 100 pedidos con 14 vehículos tarda < 30 s | `scripts/prueba_carga.py` (9,2 s) |
 
 **Limitación declarada.** La re-optimización usa el mismo servicio de RF-03: con la clave activa, la ruta nueva se
 calcula con el tráfico de Google de ese momento. Como en RF-03, en la demostración no está activo y se usa el perfil
@@ -210,5 +231,6 @@ hechas y el sistema descuenta ese CO₂ del pendiente.
 | Versión | Fecha | Autor | Descripción |
 |---|---|---|---|
 | 1.0.0 | 15/12/2026 | Fernando Rodrigo Chaupis Espinoza | Requisitos funcionales adaptados a Lima Este con criterios de aceptación |
+| 1.1.0 | 15/12/2026 | Fernando Rodrigo Chaupis Espinoza | Tiempo y hora punta en la función objetivo, salida justo a tiempo, sueldos en el costo del ciclo de vida, trazado por calles con rutas alternas seguras, numeración alineada a la consigna y prototipo interactivo |
 
 [← Índice de documentación](../README.md)

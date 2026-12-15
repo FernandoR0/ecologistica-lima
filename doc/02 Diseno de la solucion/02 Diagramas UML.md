@@ -6,7 +6,7 @@
 |---|---|
 | Proyecto | EcoLogística Lima |
 | Autor | Fernando Rodrigo Chaupis Espinoza |
-| Versión | 1.0.0 |
+| Versión | 1.1.0 |
 | Fecha | 15/12/2026 |
 
 Los diagramas están en Mermaid (GitHub los dibuja al abrir el archivo) y corresponden al código de `backend/app`.
@@ -245,6 +245,8 @@ classDiagram
         +list zonas_sensibles
         +list zonas_neblina
         +bool invierno
+        +int peso_tiempo
+        +int penalidad_tardanza_min
     }
     class PedidoNodo {
         +int id
@@ -289,8 +291,18 @@ classDiagram
     class vrptw {
         <<módulo>>
         +resolver(Instancia, limite_segundos) Plan
+        +velocidad_media_kmh(inicio, duracion, inst) float
         -_multiplicadores(puntos, zonas, valor)
         -_simular(nodos, inicio, inst, dist, offset, niebla)
+    }
+    class _Modelo {
+        <<OR-Tools + Búsqueda Tabú>>
+        +resolver(limite_segundos, recortes) rutas, no_asignados
+    }
+    class trazado {
+        <<servicio>>
+        +trazar(puntos, zonas_riesgo) dict
+        -_alterna_segura(a, b, metros, zonas)
     }
     class planificacion {
         <<servicio>>
@@ -305,6 +317,7 @@ classDiagram
     RutaPlan o-- ParadaPlan
     vrptw ..> Instancia : usa
     vrptw ..> Plan : crea
+    vrptw *-- _Modelo : resuelve y repara la jornada
     planificacion ..> vrptw : llama
 ```
 
@@ -320,6 +333,7 @@ sequenceDiagram
     participant S as servicio planificacion
     participant M as motor vrptw
     participant DB as PostgreSQL
+    participant OSRM as OSRM (OpenStreetMap)
     P->>UI: Generar rutas optimizadas
     UI->>API: POST /api/rutas/optimizar (JWT)
     API->>API: verificar rol PLANIFICADOR o ADMIN
@@ -328,13 +342,20 @@ sequenceDiagram
     S->>S: excluir placas restringidas del día y vehículos en reparto
     S->>M: resolver(Instancia, límite)
     M->>M: matriz de distancias y multiplicadores (riesgo, sensible, neblina)
-    M->>M: solución inicial + Búsqueda Tabú hasta el límite
+    M->>M: solución inicial + Búsqueda Tabú (70 % del límite)
     M->>M: simular llegadas con hora punta e insertar descansos
+    opt una ruta supera la jornada
+        M->>M: recortar el tope de ese vehículo y volver a resolver (máx. 2)
+    end
+    M->>M: salida justo a tiempo para la primera ventana
     M-->>S: Plan (rutas, sin asignar)
     S->>DB: guardar Ruta, Parada y estado de pedidos
     S-->>API: Resultado
     API-->>UI: 200 {rutas, ahorro, tiempo_calculo_ms}
-    UI-->>P: mapa con tramos por congestión y zonas
+    UI->>API: GET /api/rutas/{id}/trazado (por cada ruta)
+    API->>OSRM: tramos por calles (y alternativas si cruzan una zona de riesgo)
+    API-->>UI: tramos NORMAL / ALTERNA_SEGURA / CRUZA_RIESGO
+    UI-->>P: mapa por calles con tramos por congestión, zonas y rutas alternas más seguras
 ```
 
 ### 3.2 Reporte del conductor y re-optimización (CU-12)
@@ -393,5 +414,6 @@ sequenceDiagram
 | Versión | Fecha | Autor | Descripción |
 |---|---|---|---|
 | 1.0.0 | 15/12/2026 | Fernando Rodrigo Chaupis Espinoza | Casos de uso, clases y secuencias del sistema para Lima |
+| 1.1.0 | 15/12/2026 | Fernando Rodrigo Chaupis Espinoza | Motor con tiempo en la función objetivo, reparación de jornada y trazado por calles con rutas alternas seguras |
 
 [← Índice de documentación](../README.md)

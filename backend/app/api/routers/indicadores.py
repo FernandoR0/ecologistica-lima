@@ -1,4 +1,4 @@
-"""RF-005 · RF-006 · RF-010."""
+"""RF-05 · RF-06 · RF-10."""
 
 from datetime import date
 
@@ -36,7 +36,7 @@ def sostenibilidad(desde: date | None = None, hasta: date | None = None, db: Ses
 @router.get("/indicadores/reporte.pdf", response_class=Response)
 def reporte(desde: date | None = None, hasta: date | None = None, db: Session = Depends(get_db),
             _=Depends(get_current_user)):
-    """RF-006 · Reporte PDF descargable del periodo."""
+    """RF-06 · Reporte PDF descargable del periodo."""
     _validar_rango(desde, hasta)
     nombre = f"reporte-sostenibilidad-{desde or 'inicio'}-{hasta or 'hoy'}.pdf"
     return Response(reporte_pdf.generar(db, desde, hasta), media_type="application/pdf",

@@ -1,4 +1,4 @@
-"""RF-001 flota · RF-002 pedidos · RF-008 conductores · RF-009 clientes."""
+"""RF-01 flota · RF-02 pedidos · RF-08 conductores · RF-09 clientes."""
 
 from uuid import uuid4
 
@@ -30,7 +30,7 @@ from app.schemas import (
 )
 from app.services import planificacion
 
-# RN-015: categoría mínima de licencia por tipo de vehículo
+# RF-08: categoría mínima de licencia por tipo de vehículo
 ORDEN_A = ("A-I", "A-IIa", "A-IIb", "A-IIIa", "A-IIIb", "A-IIIc")
 LICENCIA_MINIMA = {"CAMIONETA": "A-I", "FURGON": "A-IIb"}
 LICENCIAS_MOTO = ("B-IIb", "B-IIc")
@@ -177,7 +177,7 @@ def crear_pedido(datos: PedidoIn, db: Session = Depends(get_db), _=Depends(gesti
     if cliente is None or not cliente.activo:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "El cliente no existe o está inactivo")
     valores = datos.model_dump()
-    # Si no se indican, se usan la dirección, la ubicación y el horario preferido del cliente (RN-007)
+    # Si no se indican, se usan la dirección, la ubicación y el horario preferido del cliente (RF-09)
     for campo, por_defecto in (
         ("direccion", cliente.direccion), ("punto_referencia", cliente.punto_referencia),
         ("lat", cliente.lat), ("lng", cliente.lng),
@@ -227,7 +227,7 @@ def actualizar_pedido(pedido_id: int, datos: PedidoUpdate, db: Session = Depends
 
 @pedidos.delete("/{pedido_id}", status_code=204)
 def cancelar_pedido(pedido_id: int, db: Session = Depends(get_db), user: Usuario = Depends(gestion)):
-    """Cancela el pedido. Si ya está en una ruta vigente, la ruta se re-optimiza sin él (RF-007, incidente
+    """Cancela el pedido. Si ya está en una ruta vigente, la ruta se re-optimiza sin él (RF-07, incidente
     CANCELACION), igual que al registrar la cancelación desde la pantalla Rutas."""
     p = _pedido(db, pedido_id)
     if p.estado == "ENTREGADO":

@@ -1,9 +1,9 @@
-/** ENB-007 · Cuestionario SUS (System Usability Scale) dentro de la aplicación. */
+/** RNF-05 (encuesta SUS) · Cuestionario SUS (System Usability Scale) dentro de la aplicación. */
 import { useEffect, useState, type FormEvent } from 'react';
 import { api, post } from '../api';
 import { useAuth } from '../auth';
 
-/** Cada perfil hace las tareas de su rol (RNF-008 mide el modo conductor; las demás, la planificación). */
+/** Cada perfil hace las tareas de su rol (RNF-05 mide el modo conductor; las demás, la planificación). */
 const TAREAS = {
   Planificador: [
     'Iniciar sesión con la cuenta de evaluador.',
