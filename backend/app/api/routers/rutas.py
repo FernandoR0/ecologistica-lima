@@ -43,6 +43,7 @@ def _respuesta(res: planificacion.Resultado) -> ResultadoPlanOut:
         ahorro_co2_kg=round(sum(r.co2_base_kg for r in res.rutas) - co2, 3),
         tiempo_calculo_ms=res.tiempo_calculo_ms,
         rutas_reemplazadas=res.rutas_reemplazadas,
+        fuente_trafico=res.fuente_trafico,
     )
 
 

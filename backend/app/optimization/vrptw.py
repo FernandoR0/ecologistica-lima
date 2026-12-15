@@ -18,14 +18,17 @@ Objetivo (Green VRP): minimizar Σ distancia × (1 + peso_co2 × emisión_relati
 Los pedidos que no caben se descartan con una penalidad según prioridad y tipo de producto (RN-008).
 
 Tras resolver, una simulación recalcula las llegadas con el perfil de velocidad de hora punta (RN-011), inserta
-los descansos y calcula distancia, tiempo y congestión de cada tramo (RF-004).
+los descansos y calcula distancia, tiempo y congestión de cada tramo (RF-004). Si se entrega `tiempos_tramo`, los
+tramos con dato de tráfico en tiempo real (Google Routes API, RF-03) usan esa duración y su color de congestión
+en lugar del perfil.
 
-El módulo es puro: no conoce la base de datos ni HTTP.
+El módulo es puro: no conoce la base de datos ni HTTP (la consulta de tráfico se inyecta como función).
 """
 
 from __future__ import annotations
 
 import math
+from collections.abc import Callable
 from dataclasses import dataclass, field
 
 from ortools.constraint_solver import pywrapcp, routing_enums_pb2
@@ -41,6 +44,17 @@ CAPACIDAD_MAX_SIN_PAVIMENTAR_KG = 1000  # RES-12: por encima de este valor el ve
 NEBLINA_DESDE_MIN, NEBLINA_HASTA_MIN = 6 * 60, 8 * 60  # RES-11
 DEMORA_NEBLINA = 1.25
 PESO_PRIORIDAD = {1: 3, 2: 2, 3: 1}  # express · estándar · económico
+# Tráfico real: duración con tráfico / sin tráfico. Hasta 1,25 verde, hasta 1,6 amarillo, más es rojo.
+RELACION_AMARILLO, RELACION_ROJO = 1.25, 1.6
+
+# Recibe [(puntos de la ruta, minuto de salida)] y devuelve por ruta una lista de (minutos, relación) por tramo
+TiemposTramo = Callable[[list[tuple[list[tuple[float, float]], int]]], list[list[tuple[int, float] | None] | None]]
+
+
+def congestion_por_relacion(relacion: float) -> str:
+    if relacion < RELACION_AMARILLO:
+        return "VERDE"
+    return "AMARILLO" if relacion < RELACION_ROJO else "ROJO"
 
 
 @dataclass(frozen=True)
@@ -131,6 +145,7 @@ class Plan:
     estado: str  # FACTIBLE · SIN_SOLUCION · SIN_PEDIDOS
     rutas: list[RutaPlan] = field(default_factory=list)
     no_asignados: list[int] = field(default_factory=list)
+    fuente_trafico: str = "PERFIL"  # PERFIL (hora punta) · GOOGLE (tiempo real)
 
     @property
     def distancia_total_km(self) -> float:
@@ -155,20 +170,30 @@ def _viaje(distancia_km: float, salida_min: int, inst: Instancia) -> tuple[int, 
 
 
 def _simular(
-    nodos: list[int], inicio: int, inst: Instancia, dist, offset: int, niebla=None,
+    nodos: list[int], inicio: int, inst: Instancia, dist, offset: int, niebla=None, reales=None,
 ) -> tuple[list[ParadaPlan], int, int]:
-    """Recalcula llegadas con hora punta y descansos. `nodos` incluye el inicio y el depósito final."""
+    """Recalcula llegadas con hora punta (o tráfico real si hay dato) y descansos.
+
+    `nodos` incluye el inicio y el depósito final; `reales` trae (minutos, relación) por tramo o None.
+    """
     reloj, desde_descanso, descanso_total = inicio, 0, 0
     paradas: list[ParadaPlan] = []
-    for a, b in zip(nodos, nodos[1:], strict=False):
+    for k, (a, b) in enumerate(zip(nodos, nodos[1:], strict=False)):
         if desde_descanso >= CONDUCCION_ANTES_DE_DESCANSO:
             reloj += DESCANSO_MIN
             descanso_total += DESCANSO_MIN
             desde_descanso = 0
-        minutos, vel = _viaje(dist[a][b], reloj, inst)
+        dato = reales[k] if reales else None
+        if dato:
+            minutos = dato[0]
+            congestion = congestion_por_relacion(dato[1])
+        else:
+            minutos, vel = _viaje(dist[a][b], reloj, inst)
+            congestion = nivel_congestion(vel)
         if niebla and niebla[a][b] and NEBLINA_DESDE_MIN <= reloj < NEBLINA_HASTA_MIN:
             minutos = math.ceil(minutos * DEMORA_NEBLINA)
-            vel = vel / DEMORA_NEBLINA
+            if not dato:
+                congestion = nivel_congestion(vel / DEMORA_NEBLINA)
         reloj += minutos
         desde_descanso += minutos
         if b < offset:
@@ -180,7 +205,7 @@ def _simular(
             ParadaPlan(
                 pedido_id=p.id, orden=len(paradas) + 1, llegada_min=llegada,
                 distancia_tramo_km=round(dist[a][b], 3), tiempo_tramo_min=minutos,
-                congestion=nivel_congestion(vel), fuera_ventana=llegada > p.ventana_fin,
+                congestion=congestion, fuera_ventana=llegada > p.ventana_fin,
             )
         )
         reloj = llegada + p.servicio_min
@@ -200,8 +225,11 @@ def _multiplicadores(puntos, zonas, valor: float) -> list[list[float]]:
     return m
 
 
-def resolver(inst: Instancia, limite_segundos: int = 30) -> Plan:
-    """Resuelve la instancia y devuelve el plan de rutas."""
+def resolver(inst: Instancia, limite_segundos: int = 30, tiempos_tramo: TiemposTramo | None = None) -> Plan:
+    """Resuelve la instancia y devuelve el plan de rutas.
+
+    `tiempos_tramo` (opcional) consulta el tráfico en tiempo real de todas las rutas encontradas.
+    """
     if not inst.pedidos:
         return Plan(estado="SIN_PEDIDOS")
     if not inst.vehiculos:
@@ -308,16 +336,25 @@ def resolver(inst: Instancia, limite_segundos: int = 30) -> Plan:
         return Plan(estado="SIN_SOLUCION", no_asignados=[p.id for p in inst.pedidos])
 
     plan = Plan(estado="FACTIBLE")
-    for v_idx, veh in enumerate(inst.vehiculos):
+    usadas: list[tuple[int, list[int], int]] = []  # (vehículo, nodos, minuto de salida)
+    for v_idx in range(nv):
         idx = routing.Start(v_idx)
         nodos = [manager.IndexToNode(idx)]
         while not routing.IsEnd(idx):
             idx = solucion.Value(routing.NextVar(idx))
             nodos.append(manager.IndexToNode(idx))
-        if len(nodos) <= 2:
-            continue
-        inicio_min = solucion.Min(t_dim.CumulVar(routing.Start(v_idx)))
-        paradas, fin_min, descanso = _simular(nodos, inicio_min, inst, dist, offset, niebla)
+        if len(nodos) > 2:
+            usadas.append((v_idx, nodos, solucion.Min(t_dim.CumulVar(routing.Start(v_idx)))))
+
+    # Tráfico en tiempo real de todas las rutas a la vez (RF-03); sin dato se usa el perfil de hora punta
+    reales = tiempos_tramo([([puntos[n] for n in nodos], ini) for _, nodos, ini in usadas]) if tiempos_tramo else None
+    if reales and any(reales):
+        plan.fuente_trafico = "GOOGLE"
+
+    for k, (v_idx, nodos, inicio_min) in enumerate(usadas):
+        veh = inst.vehiculos[v_idx]
+        tramos_reales = reales[k] if reales else None
+        paradas, fin_min, descanso = _simular(nodos, inicio_min, inst, dist, offset, niebla, tramos_reales)
         km = sum(dist[a][b] for a, b in zip(nodos, nodos[1:], strict=False))
         plan.rutas.append(
             RutaPlan(

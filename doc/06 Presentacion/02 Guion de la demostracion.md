@@ -32,14 +32,14 @@ conductor. Tener abierto `http://localhost:8000/docs` (Swagger).
 | 7:15 | App · Dashboard y Sostenibilidad | Frase de ahorro en soles, árboles del Parque Zonal Huáscar; descargar el PDF |
 | 8:00 | Resultados | 30,7 s para 150 pedidos; 10,2 s re-optimizando; 100 % de RF-01 a RF-07; pruebas aprobadas |
 | 8:45 | ROI del GNV | Al precio del caso no conviene; precio de equilibrio S/ 4,04 por m³ |
-| 9:30 | Limitaciones y cierre | Waze/SIMAT, OSRM, partición para 1 000 pedidos. Agradecer |
+| 9:30 | Limitaciones y cierre | SIMAT/Waze CCP por convenio, OSRM, partición para 1 000 pedidos. Agradecer |
 
 ## Preguntas probables
 
 | Pregunta | Respuesta corta |
 |---|---|
 | ¿Por qué Búsqueda Tabú y no un genético? | Maneja bien ventanas y capacidades con restricciones duras, evita ciclos con su memoria y OR-Tools la tiene probada; un genético exigiría reparar soluciones inválidas |
-| ¿Usa tráfico real? | No: perfil de hora punta y reportes de los conductores. Waze for Cities requiere convenio |
+| ¿Usa tráfico real? | Sí: Google Maps Routes API con `TRAFFIC_AWARE` para cada ruta; la pantalla Rutas indica la fuente. Sin clave o sin internet usa el perfil de hora punta. Waze y SIMAT requieren convenio |
 | ¿Cómo llegaría a 1 000 pedidos? | Partiendo el problema por distrito y resolviendo cada parte en paralelo con su flota |
 | ¿Por qué el GNV sale negativo? | Con S/ 12,50 por m³ el km en GNV cuesta más que en diésel; el cálculo está en `roi_gnv.py` |
 | ¿Cómo se protegen los datos? | Roles, contraseñas con bcrypt, bloqueo tras 3 intentos, bitácora y sin datos médicos (Ley N.º 29733) |

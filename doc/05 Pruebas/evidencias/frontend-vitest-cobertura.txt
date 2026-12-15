@@ -3,58 +3,58 @@
       Coverage enabled with v8
 
  ✓ src/test/foto.test.ts (3 tests) 25ms
- ✓ src/test/api.test.ts (7 tests) 40ms
- ✓ src/app.test.tsx (5 tests) 208ms
- ✓ src/test/paneles.test.tsx (6 tests) 1429ms
-   ✓ Sostenibilidad > el planificador registra una compensación  1002ms
- ✓ src/test/auth.test.tsx (13 tests) 1486ms
-   ✓ Login > inicia sesión, guarda el token y entra al sistema  686ms
-   ✓ Login > muestra el error cuando las credenciales son inválidas  342ms
- ✓ src/test/geocodificar.test.ts (3 tests) 4542ms
-   ✓ buscarLugar (Nominatim / OpenStreetMap) > explica los errores de red y de servicio  4510ms
- ✓ src/test/rutas.test.tsx (26 tests) 4107ms
-   ✓ pantalla Rutas > el planificador ve la foto con la que el conductor confirmó la entrega  653ms
-   ✓ pantalla Rutas > registra un accidente con descripción y re-optimiza  765ms
-   ✓ pantalla Rutas > elige el pedido nuevo de una lista de pendientes  379ms
-   ✓ pantalla Rutas > para cancelar ofrece solo los pedidos pendientes de la ruta elegida  407ms
- ✓ src/test/consigna.test.tsx (13 tests) 4671ms
-   ✓ Administración (RF-012) > lista usuarios, crea uno y cambia su estado  1351ms
-   ✓ Administración (RF-012) > lista las zonas del motor, exige 3 puntos para una nueva y permite eliminar (RES-12)  699ms
-   ✓ Administración (RF-012) > muestra errores al crear o cambiar usuarios  970ms
-   ✓ Administración (RF-012) > guarda los parámetros del motor  318ms
-   ✓ RF-007 y RF-008 en la pantalla Rutas > re-optimiza por un pedido nuevo elegido de la lista  442ms
- ✓ src/test/sprint4.test.tsx (6 tests) 5719ms
-   ✓ Encuesta SUS (ENB-007) > envía las 10 respuestas, las tareas y el perfil  2190ms
-   ✓ Encuesta SUS (ENB-007) > al conductor le muestra las tareas del modo conductor y registra su perfil  1857ms
-   ✓ Encuesta SUS (ENB-007) > señala la pregunta faltante y los errores de la API  1520ms
- ✓ src/test/gestion.test.tsx (25 tests) 12309ms
-   ✓ tabla de gestión (CrudPage) > pagina de 12 en 12  354ms
-   ✓ tabla de gestión (CrudPage) > crea un vehículo con los tipos correctos  858ms
-   ✓ tabla de gestión (CrudPage) > muestra el error de licencia al asignar un vehículo al conductor  949ms
-   ✓ tabla de gestión (CrudPage) > muestra el error de validación de FastAPI  631ms
-   ✓ Clientes y pedidos (RF-009, RF-002) > crea un pedido eligiendo el cliente y deja vacía la ventana para usar su horario  458ms
-   ✓ Ubicación del cliente en el mapa (cuello de botella SUS) > ya no pide latitud y longitud como campos obligatorios: muestra un mapa  651ms
-   ✓ Ubicación del cliente en el mapa (cuello de botella SUS) > no guarda si no se marcó la ubicación y lo explica  713ms
-   ✓ Ubicación del cliente en el mapa (cuello de botella SUS) > al tocar el mapa pone el pin y envía las coordenadas del punto  714ms
-   ✓ Ubicación del cliente en el mapa (cuello de botella SUS) > permite escribir las coordenadas como alternativa accesible por teclado  1083ms
-   ✓ Buscador de dirección o referencia (sugerencia de la prueba SUS) > busca la dirección, pone el pin y propone la dirección y el distrito  695ms
-   ✓ Buscador de dirección o referencia (sugerencia de la prueba SUS) > no reemplaza la dirección ni el distrito que el usuario ya escribió  669ms
-   ✓ Buscador de dirección o referencia (sugerencia de la prueba SUS) > Enter busca sin enviar el formulario y explica cuando no hay resultados o falla  392ms
-   ✓ Buscador de dirección o referencia (sugerencia de la prueba SUS) > el pedido puede tener otra ubicación de entrega opcional y quitarla  675ms
-   ✓ Buscador de dirección o referencia (sugerencia de la prueba SUS) > el punto de partida del conductor se marca en el mapa y se guarda en sus campos  857ms
-   ✓ Avisos en el formulario (cuellos de botella de la prueba SUS) > explica el formato de 24 horas y rechaza "de 12 a 6" junto al botón Guardar  857ms
-   ✓ Avisos en el formulario (cuellos de botella de la prueba SUS) > muestra el límite de la flota y no envía un pedido que no cabe en ningún vehículo  840ms
+ ✓ src/test/api.test.ts (7 tests) 33ms
+ ✓ src/app.test.tsx (5 tests) 189ms
+ ✓ src/test/auth.test.tsx (13 tests) 1389ms
+   ✓ Login > inicia sesión, guarda el token y entra al sistema  716ms
+   ✓ Login > muestra el error cuando las credenciales son inválidas  301ms
+ ✓ src/test/paneles.test.tsx (6 tests) 1477ms
+   ✓ Sostenibilidad > el planificador registra una compensación  1032ms
+ ✓ src/test/rutas.test.tsx (26 tests) 3710ms
+   ✓ pantalla Rutas > el planificador ve la foto con la que el conductor confirmó la entrega  613ms
+   ✓ pantalla Rutas > registra un accidente con descripción y re-optimiza  687ms
+   ✓ pantalla Rutas > elige el pedido nuevo de una lista de pendientes  364ms
+   ✓ pantalla Rutas > para cancelar ofrece solo los pedidos pendientes de la ruta elegida  315ms
+ ✓ src/test/geocodificar.test.ts (3 tests) 4548ms
+   ✓ buscarLugar (Nominatim / OpenStreetMap) > explica los errores de red y de servicio  4522ms
+ ✓ src/test/consigna.test.tsx (13 tests) 4289ms
+   ✓ Administración (RF-012) > lista usuarios, crea uno y cambia su estado  1438ms
+   ✓ Administración (RF-012) > lista las zonas del motor, exige 3 puntos para una nueva y permite eliminar (RES-12)  662ms
+   ✓ Administración (RF-012) > muestra errores al crear o cambiar usuarios  917ms
+   ✓ RF-007 y RF-008 en la pantalla Rutas > re-optimiza por un pedido nuevo elegido de la lista  355ms
+ ✓ src/test/sprint4.test.tsx (6 tests) 4778ms
+   ✓ Encuesta SUS (ENB-007) > envía las 10 respuestas, las tareas y el perfil  1890ms
+   ✓ Encuesta SUS (ENB-007) > al conductor le muestra las tareas del modo conductor y registra su perfil  1479ms
+   ✓ Encuesta SUS (ENB-007) > señala la pregunta faltante y los errores de la API  1283ms
+ ✓ src/test/gestion.test.tsx (25 tests) 11540ms
+   ✓ tabla de gestión (CrudPage) > pagina de 12 en 12  377ms
+   ✓ tabla de gestión (CrudPage) > crea un vehículo con los tipos correctos  880ms
+   ✓ tabla de gestión (CrudPage) > al editar pide el registro completo y no reenvía campos fijos  333ms
+   ✓ tabla de gestión (CrudPage) > muestra el error de licencia al asignar un vehículo al conductor  934ms
+   ✓ tabla de gestión (CrudPage) > muestra el error de validación de FastAPI  551ms
+   ✓ Clientes y pedidos (RF-009, RF-002) > crea un pedido eligiendo el cliente y deja vacía la ventana para usar su horario  382ms
+   ✓ Ubicación del cliente en el mapa (cuello de botella SUS) > ya no pide latitud y longitud como campos obligatorios: muestra un mapa  589ms
+   ✓ Ubicación del cliente en el mapa (cuello de botella SUS) > no guarda si no se marcó la ubicación y lo explica  698ms
+   ✓ Ubicación del cliente en el mapa (cuello de botella SUS) > al tocar el mapa pone el pin y envía las coordenadas del punto  596ms
+   ✓ Ubicación del cliente en el mapa (cuello de botella SUS) > permite escribir las coordenadas como alternativa accesible por teclado  1067ms
+   ✓ Buscador de dirección o referencia (sugerencia de la prueba SUS) > busca la dirección, pone el pin y propone la dirección y el distrito  661ms
+   ✓ Buscador de dirección o referencia (sugerencia de la prueba SUS) > no reemplaza la dirección ni el distrito que el usuario ya escribió  560ms
+   ✓ Buscador de dirección o referencia (sugerencia de la prueba SUS) > Enter busca sin enviar el formulario y explica cuando no hay resultados o falla  411ms
+   ✓ Buscador de dirección o referencia (sugerencia de la prueba SUS) > el pedido puede tener otra ubicación de entrega opcional y quitarla  580ms
+   ✓ Buscador de dirección o referencia (sugerencia de la prueba SUS) > el punto de partida del conductor se marca en el mapa y se guarda en sus campos  766ms
+   ✓ Avisos en el formulario (cuellos de botella de la prueba SUS) > explica el formato de 24 horas y rechaza "de 12 a 6" junto al botón Guardar  785ms
+   ✓ Avisos en el formulario (cuellos de botella de la prueba SUS) > muestra el límite de la flota y no envía un pedido que no cabe en ningún vehículo  733ms
 
  Test Files  10 passed (10)
       Tests  107 passed (107)
-   Start at  14:31:43
-   Duration  17.61s (transform 2.58s, setup 12.46s, collect 6.29s, tests 34.54s, environment 21.64s, prepare 2.79s)
+   Start at  15:11:56
+   Duration  15.40s (transform 1.44s, setup 5.67s, collect 4.68s, tests 31.98s, environment 16.12s, prepare 3.13s)
 
  % Coverage report from v8
 -------------------|---------|----------|---------|---------|-------------------
 File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
 -------------------|---------|----------|---------|---------|-------------------
-All files          |   98.67 |    94.24 |   95.45 |   98.67 |                   
+All files          |   98.67 |    94.27 |   95.45 |   98.67 |                   
  src               |   98.39 |    93.02 |     100 |   98.39 |                   
   api.ts           |     100 |    92.85 |     100 |     100 | 4,27,89           
   auth.tsx         |     100 |      100 |     100 |     100 |                   
@@ -67,12 +67,12 @@ All files          |   98.67 |    94.24 |   95.45 |   98.67 |
   MapaRutas.tsx    |     100 |    85.71 |     100 |     100 | 31,52,59          
   ...Ubicacion.tsx |   98.46 |    95.74 |     100 |   98.46 | 77-78             
   ZonasMapa.tsx    |   90.76 |    73.33 |   71.42 |   90.76 | 74-83,92-93       
- src/pages         |   99.45 |     95.5 |      96 |   99.45 |                   
+ src/pages         |   99.45 |    95.55 |      96 |   99.45 |                   
   ...istracion.tsx |     100 |    96.42 |   94.44 |     100 | 152,181           
   Encuesta.tsx     |     100 |      100 |     100 |     100 |                   
   Gestion.tsx      |     100 |      100 |     100 |     100 |                   
   Login.tsx        |     100 |      100 |     100 |     100 |                   
-  MiRuta.tsx       |   97.42 |    88.65 |     100 |   97.42 | 114-117,147,152   
+  MiRuta.tsx       |   97.44 |    88.88 |     100 |   97.44 | 114-117,147,152   
   Paneles.tsx      |     100 |      100 |    90.9 |     100 |                   
-  Rutas.tsx        |     100 |    95.71 |    92.3 |     100 | 138-140           
+  Rutas.tsx        |     100 |    95.83 |    92.3 |     100 | 143-145           
 -------------------|---------|----------|---------|---------|-------------------

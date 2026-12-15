@@ -358,6 +358,11 @@ class ResultadoPlanOut(BaseModel):
     ahorro_co2_kg: float
     tiempo_calculo_ms: int
     rutas_reemplazadas: int = Field(default=0, description="Rutas que aún no salían y se volvieron a planificar")
+    fuente_trafico: Literal["GOOGLE", "PERFIL"] = Field(
+        default="PERFIL",
+        description="GOOGLE: tiempos y congestión con tráfico en tiempo real de Google Routes API; "
+        "PERFIL: perfil de hora punta (sin clave o sin respuesta de Google)",
+    )
 
 
 TipoIncidente = Literal[

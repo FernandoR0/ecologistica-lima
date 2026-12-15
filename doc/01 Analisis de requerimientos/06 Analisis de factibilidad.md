@@ -19,7 +19,7 @@
 | Metaheurística | Búsqueda Tabú de Google OR-Tools (código abierto, Apache 2.0) sobre VRPTW + Green VRP | Factible: 150 pedidos / 15 vehículos en 30,7 s (meta 45 s) |
 | Stack | FastAPI, React, PostgreSQL, Leaflet/OpenStreetMap: todos de código abierto, como pide RES-06 | Factible, sin licencias |
 | Datos geográficos | Límites distritales de OpenStreetMap; geocodificación con Nominatim limitada a Lima Este | Factible; para producción conviene un Nominatim propio por el límite de uso del servicio público |
-| Tráfico en tiempo real | Waze for Cities exige convenio con una entidad pública; Google Maps cobra por consulta | Parcial: el MVP usa perfil de hora punta y reportes manuales (RES-09). Integración como fase 2 |
+| Tráfico en tiempo real | Waze for Cities y SIMAT exigen convenio con una entidad pública; Google Maps Routes API se paga por consulta con un cupo mensual gratuito | Factible: el MVP usa Google Routes API (una consulta por ruta) con respaldo en el perfil de hora punta; con un límite diario de consultas en la consola de Google el costo queda acotado |
 | Conectividad en SJL | Modo sin conexión con *service worker* y envío diferido | Factible y probado (E2E) |
 | Equipo | Un desarrollador construyó el MVP; un equipo de 7-9 personas puede llevarlo a producción en 6 meses | Factible |
 | Riesgos técnicos | Escalar a 1 000 pedidos (partición por distrito), calidad de coordenadas en zonas sin nomenclatura | Mitigados en el diseño; requieren validación en campo |
@@ -46,7 +46,7 @@ completo). Tarifas dentro del rango del caso (S/ 25 a S/ 50 por hora).
 | **Subtotal** | | | **346 300** |
 | Contingencia (15 %) | Riesgos técnicos y de datos | 346 300 × 0,15 | 51 945 |
 | **Total estimado** | | | **398 245** |
-| Reserva de gestión | Integración con Waze for Cities o SIMAT (fase 2) | 500 000 − 398 245 | 101 755 |
+| Reserva de gestión | Consumo de Google Routes API por encima del cupo gratuito e integración con Waze for Cities o SIMAT si se firma convenio (fase 2) | 500 000 − 398 245 | 101 755 |
 | **Tope del caso** | | | **500 000** |
 
 ## 3. Costo operativo anual (S/ 120 000, RES-05)

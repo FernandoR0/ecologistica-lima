@@ -25,7 +25,7 @@ const sinRed = () => {
 
 const PLAN = {
   estado: 'FACTIBLE', rutas: [RUTA], no_asignados: [15], distancia_total_km: 12.5, co2_total_kg: 3.68,
-  ahorro_km: 7.6, ahorro_co2_kg: 2.22, tiempo_calculo_ms: 1500,
+  ahorro_km: 7.6, ahorro_co2_kg: 2.22, tiempo_calculo_ms: 1500, fuente_trafico: 'GOOGLE',
 };
 const ZONAS = [
   { id: 1, nombre: 'Centro Histórico de Lima', tipo: 'RESTRINGIDA', poligono: [[-12.064, -77.021], [-12.064, -77.0205], [-12.07, -77.0205]] },
@@ -128,6 +128,7 @@ describe('pantalla Rutas', () => {
     await userEvent.type(screen.getByLabelText('Descripción'), 'Choque en Av. Ferrocarril');
     await userEvent.click(screen.getByRole('button', { name: 'Re-optimizar' }));
     await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('FACTIBLE'));
+    expect(screen.getByRole('status')).toHaveTextContent('tráfico en tiempo real (Google Maps)');
     const llamada = fetchFalso.mock.calls.find((c) => String(c[0]).includes('/reoptimizar'));
     expect(JSON.parse(String(llamada?.[1]?.body))).toEqual({
       tipo: 'ACCIDENTE', hora_actual: '10:00', demora_min: 30, paradas_completadas: [],

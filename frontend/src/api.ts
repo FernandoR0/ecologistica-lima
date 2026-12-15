@@ -146,4 +146,6 @@ export interface ResultadoPlan {
   ahorro_km: number; ahorro_co2_kg: number; tiempo_calculo_ms: number;
   /** Rutas que aún no salían y se volvieron a planificar junto con los pedidos nuevos. */
   rutas_reemplazadas?: number;
+  /** GOOGLE: tráfico en tiempo real (Google Routes API); PERFIL: perfil de hora punta. */
+  fuente_trafico?: 'GOOGLE' | 'PERFIL';
 }

@@ -36,15 +36,15 @@ Criterio: un RF se acepta si todos sus criterios de aceptación (CA) pasan.
 |---|--:|--:|:-:|---|
 | RF-01 Gestión de flota | 4 | 4 | Aceptado | — |
 | RF-02 Gestión de pedidos | 5 | 5 | Aceptado | — |
-| RF-03 Rutas optimizadas | 9 | 9 | Aceptado con limitación | Sin tráfico en tiempo real de Waze/Google (perfil de hora punta + reportes manuales) |
+| RF-03 Rutas optimizadas | 11 | 11 | Aceptado | Tráfico en tiempo real con Google Routes API y respaldo en el perfil de hora punta |
 | RF-04 Rutas en el mapa | 4 | 4 | Aceptado | — |
 | RF-05 Dashboard | 3 | 3 | Aceptado | — |
 | RF-06 Reporte de sostenibilidad | 3 | 3 | Aceptado | — |
-| RF-07 Re-optimización | 4 | 4 | Aceptado con limitación | Incidentes ingresados por planificador y conductor, no leídos de SIMAT |
+| RF-07 Re-optimización | 4 | 4 | Aceptado | Recalcula con el tráfico de Google del momento; los incidentes los registran planificador y conductor (SIMAT requiere convenio) |
 | RF-08 Conductores | 3 | 3 | Aceptado | Adicional |
 | RF-09 Clientes | 3 | 3 | Aceptado | Adicional |
 | RF-10 Compensación | 2 | 2 | Aceptado | Adicional |
-| **Total** | **40** | **40** | | |
+| **Total** | **42** | **42** | | |
 
 Los criterios de cada RF y la prueba que los verifica están en
 [Requerimientos funcionales](../01%20Analisis%20de%20requerimientos/02%20Requerimientos%20funcionales.md).

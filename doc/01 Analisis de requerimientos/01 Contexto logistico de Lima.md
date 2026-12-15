@@ -72,9 +72,10 @@ PNP, la municipalidad o los reportes de los conductores (RES-09).
 El color de cada tramo sale de su velocidad media: verde desde 22 km/h, amarillo de 16 a 21 km/h y rojo hasta 15 km/h.
 
 Los valores son parámetros editables en *Administración → Parámetros del motor*. El caso pide además datos de tráfico en
-tiempo real (Waze o Google Maps). El MVP **no consume esas APIs**: usa el perfil de hora punta y los incidentes que
-registran el planificador o los conductores, que es la carga manual que admite RES-09 cuando no hay cobertura de datos.
-La integración con Waze for Cities o SIMAT queda como trabajo futuro (ver la factibilidad técnica).
+tiempo real (Waze o Google Maps). El sistema consulta **Google Maps Routes API** con tráfico real para cada ruta
+generada; si no hay clave o Google no responde, usa el perfil de hora punta. Los incidentes que registran el
+planificador o los conductores son la carga manual que admite RES-09. Waze for Cities y SIMAT exigen un convenio con
+una entidad pública (ver la factibilidad técnica).
 
 ---
 

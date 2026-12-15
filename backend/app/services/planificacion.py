@@ -16,6 +16,7 @@ from app.core.config import settings
 from app.models import Conductor, Configuracion, Incidente, Parada, Pedido, Ruta, Vehiculo, Zona
 from app.optimization import vrptw
 from app.optimization.geo import hora_a_min, longitud_recorrido_km, min_a_hora, punto_en_poligono
+from app.services import trafico
 
 PRIORIDAD_MOTOR = {"EXPRESS": 1, "ESTANDAR": 2, "ECONOMICO": 3}
 DIAS = ("LU", "MA", "MI", "JU", "VI", "SA", "DO")  # isoweekday 1..7
@@ -37,6 +38,7 @@ class Resultado:
     no_asignados: list[int] = field(default_factory=list)
     tiempo_calculo_ms: int = 0
     rutas_reemplazadas: int = 0
+    fuente_trafico: str = "PERFIL"
 
 
 def obtener_configuracion(db: Session) -> Configuracion:
@@ -191,10 +193,11 @@ def _persistir(
 def _resolver(db: Session, inst: vrptw.Instancia, fecha: date, pedidos: list[Pedido], limite: int,
               ruta_origen_id: int | None = None) -> Resultado:
     t0 = time.perf_counter()
-    plan = vrptw.resolver(inst, limite)
+    plan = vrptw.resolver(inst, limite, trafico.consultor(fecha))
     ms = int((time.perf_counter() - t0) * 1000)
     rutas = _persistir(db, plan, fecha, {p.id: p for p in pedidos}, inst.factor_vial, ruta_origen_id)
-    return Resultado(estado=plan.estado, rutas=rutas, no_asignados=plan.no_asignados, tiempo_calculo_ms=ms)
+    return Resultado(estado=plan.estado, rutas=rutas, no_asignados=plan.no_asignados, tiempo_calculo_ms=ms,
+                     fuente_trafico=plan.fuente_trafico)
 
 
 def _liberar_rutas_sin_iniciar(db: Session, fecha: date) -> int:

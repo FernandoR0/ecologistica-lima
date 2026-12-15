@@ -5015,6 +5015,16 @@
             "title": "Rutas Reemplazadas",
             "description": "Rutas que aún no salían y se volvieron a planificar",
             "default": 0
+          },
+          "fuente_trafico": {
+            "type": "string",
+            "enum": [
+              "GOOGLE",
+              "PERFIL"
+            ],
+            "title": "Fuente Trafico",
+            "description": "GOOGLE: tiempos y congestión con tráfico en tiempo real de Google Routes API; PERFIL: perfil de hora punta (sin clave o sin respuesta de Google)",
+            "default": "PERFIL"
           }
         },
         "type": "object",

@@ -35,6 +35,7 @@ backend/                     API y motor (Python 3.12)
       emisiones.py           factores de CO₂ por combustible
     services/
       planificacion.py       planificar y reoptimizar: de la base al motor y de vuelta
+      trafico.py             tráfico en tiempo real con Google Maps Routes API (RF-03)
       indicadores.py         dashboard, sostenibilidad, ciclo de vida, compensación
       reporte_pdf.py         reporte PDF (ReportLab)
       sus.py                 cálculo SUS
@@ -43,7 +44,7 @@ backend/                     API y motor (Python 3.12)
     prueba_carga.py          rendimiento: 150 pedidos / 15 vehículos y re-optimización
     roi_gnv.py               ROI de migrar la flota a GNV
     servidor_e2e.py          API con base aislada para Playwright
-  tests/                     pytest (81 pruebas)
+  tests/                     pytest (91 pruebas)
 frontend/                    SPA (React 19 + TypeScript + Vite)
   src/
     api.ts                   cliente HTTP, tipos y manejo de errores
@@ -86,7 +87,10 @@ DEMORA_NEBLINA = 1.25
    (`_flota_disponible`: excluye placas restringidas del día y vehículos en reparto).
 3. `_nodos` convierte cada pedido en `PedidoNodo`, marcando si está en el Centro o en una vía sin pavimentar.
 4. `_instancia` suma las zonas y la bandera de invierno (`MESES_NEBLINA = (6, 7, 8, 9)`).
-5. `vrptw.resolver` devuelve el plan; `_resolver` lo guarda como `Ruta` y `Parada` con su CO₂ y su línea base
+5. `vrptw.resolver` aplica la Búsqueda Tabú y luego llama a `services/trafico.py::consultor`, que pide a Google Routes
+   API (`TRAFFIC_AWARE`) el tiempo con tráfico de cada tramo de todas las rutas en paralelo. Los tramos con dato usan
+   ese tiempo y su color de congestión; los demás, el perfil de hora punta.
+6. `vrptw.resolver` devuelve el plan; `_resolver` lo guarda como `Ruta` y `Parada` con su CO₂ y su línea base
    (ruta secuencial).
 
 `reoptimizar` sigue el mismo camino con las paradas pendientes de una ruta, desde la ubicación de la última entrega.

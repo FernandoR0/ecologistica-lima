@@ -75,7 +75,7 @@ Las capturas de cada pantalla están en [Prototipos de interfaz](../02%20Diseno%
 
 | Limitación | Motivo | Mitigación en el MVP | Siguiente paso |
 |---|---|---|---|
-| Sin tráfico en tiempo real (Waze, Google) | Waze for Cities requiere convenio; Google cobra por consulta | Perfil de hora punta + reportes de conductores y planificador | Integrar Waze CCP o SIMAT en la fase 2 |
+| Lista de incidentes de SIMAT o Waze CCP | Ambos requieren convenio con una entidad pública | Tráfico en tiempo real de Google Routes API + reportes de conductores y planificador | Integrar Waze CCP o SIMAT si se firma convenio |
 | Distancias en línea recta × factor vial | Sin servidor de rutas (OSRM) | Factor 1,3 ajustable | OSRM propio con la red vial de Lima |
 | Zonas cargadas a mano | No hay fuente abierta de calles sin pavimentar ni de delitos por cuadra | El ADMIN las dibuja; datos de la PNP y de los conductores | Importar capas de la Municipalidad o del INEI si se publican |
 | 1 000 pedidos no se resuelven en una sola instancia en 45 s | Tamaño del problema | Probado hasta 150 pedidos / 15 vehículos | Partición por distrito (ver [Arquitectura](../02%20Diseno%20de%20la%20solucion/01%20Arquitectura.md)) |

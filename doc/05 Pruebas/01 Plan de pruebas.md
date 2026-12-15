@@ -20,7 +20,7 @@ Este, con evidencia reproducible.
 
 | Incluido | Excluido |
 |---|---|
-| Motor de optimización, API, interfaz web, modo conductor, reportes, seguridad, accesibilidad, rendimiento | Integración con Waze o SIMAT (fuera del MVP), pruebas de campo con conductores reales, carga de 1 000 pedidos en una sola instancia |
+| Motor de optimización, API, interfaz web, modo conductor, reportes, seguridad, accesibilidad, rendimiento | Integración con Waze o SIMAT (requieren convenio), llamadas reales a Google en las pruebas automáticas (se simulan sus respuestas), pruebas de campo con conductores reales, carga de 1 000 pedidos en una sola instancia |
 
 ## 3. Niveles y herramientas
 

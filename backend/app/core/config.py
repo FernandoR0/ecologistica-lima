@@ -26,6 +26,10 @@ class Settings(BaseSettings):
     PESO_CO2: float = 1.0  # importancia de las emisiones frente a la distancia (Green VRP)
     SERVICIO_MIN: int = 10  # minutos de descarga por parada
 
+    # Tráfico en tiempo real con Google Maps Routes API (RF-03). Sin clave se usa el perfil de hora punta.
+    GOOGLE_MAPS_API_KEY: str = ""
+    TRAFICO_TIMEOUT_S: float = 5.0
+
     # Seguridad
     MAX_INTENTOS_LOGIN: int = 3
     BLOQUEO_LOGIN_MIN: int = 15

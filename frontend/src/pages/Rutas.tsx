@@ -113,6 +113,11 @@ export function Rutas() {
           <b>{resultado.estado}</b> · {resultado.rutas.length} rutas · {resultado.distancia_total_km.toFixed(1)} km ·{' '}
           {resultado.co2_total_kg.toFixed(2)} kg CO₂ · ahorro {resultado.ahorro_km.toFixed(1)} km /{' '}
           {resultado.ahorro_co2_kg.toFixed(2)} kg CO₂ · {resultado.tiempo_calculo_ms} ms
+          <p className="muted">
+            {resultado.fuente_trafico === 'GOOGLE'
+              ? '🚦 Tiempos y congestión con tráfico en tiempo real (Google Maps).'
+              : '🚦 Tiempos y congestión según el perfil de hora punta (sin datos de tráfico en tiempo real).'}
+          </p>
           {!!resultado.rutas_reemplazadas && (
             <p className="muted">
               Se volvieron a planificar {resultado.rutas_reemplazadas} ruta(s) que aún no salían, junto con los pedidos

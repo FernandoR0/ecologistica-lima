@@ -93,7 +93,8 @@ Respuesta `200` (resumida):
                           "pedido": {"codigo": "PED-0004", "cliente_nombre": "Restaurante El Sabor Norteño"}}]}],
   "no_asignados": [],
   "ahorro_km": 44.3,
-  "tiempo_calculo_ms": 5016
+  "tiempo_calculo_ms": 5016,
+  "fuente_trafico": "GOOGLE"
 }
 ```
 

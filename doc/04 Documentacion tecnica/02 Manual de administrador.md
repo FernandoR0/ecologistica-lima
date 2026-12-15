@@ -47,7 +47,23 @@ npm run dev                       # http://localhost:5173
 | `CORS_ORIGINS` | `http://localhost:5173` | Orígenes permitidos para el frontend |
 | `DEPOT_LAT`, `DEPOT_LNG` | -11.9930, -77.0095 | Depósito de DistriRápido en SJL |
 | `SOLVER_TIME_LIMIT_S` | 30 | Límite del motor si no hay configuración guardada |
+| `GOOGLE_MAPS_API_KEY` | clave de Google Cloud | Tráfico en tiempo real (Routes API). Vacía = perfil de hora punta. Va solo en `.env`, nunca en el repositorio |
 | `VITE_API_URL` | `http://localhost:8000/api` | URL de la API para el frontend |
+
+### Activar el tráfico en tiempo real (Google Maps Routes API)
+
+1. En [Google Cloud Console](https://console.cloud.google.com/) crear un proyecto y asociarle una cuenta de
+   facturación.
+2. En *APIs y servicios → Biblioteca*, habilitar **Routes API**.
+3. En *APIs y servicios → Credenciales*, crear una clave de API y, en *Restricciones de API*, dejarla limitada a
+   Routes API.
+4. En *APIs y servicios → Routes API → Cuotas*, bajar el límite de solicitudes por día (por ejemplo, 200). Al llegar al
+   límite Google rechaza las consultas en lugar de cobrarlas, y el sistema sigue funcionando con el perfil de hora
+   punta.
+5. Copiar la clave en `GOOGLE_MAPS_API_KEY` del archivo `.env` y reiniciar la API.
+
+Cada plan consulta a Google una vez por ruta generada (por ejemplo, 3 rutas = 3 consultas). La pantalla *Rutas* indica
+si los tiempos vienen de Google ("tráfico en tiempo real") o del perfil de hora punta.
 
 ## 3. Usuarios y roles
 
@@ -136,6 +152,7 @@ Para retirar una zona usa **Eliminar**. Los límites distritales no se pueden bo
 | Muchos pedidos "sin asignar" en SJL alto | Están en vía sin pavimentar y no hay vehículos livianos | Asignar un vehículo de hasta 1 000 kg o una moto |
 | El plan tarda más de 45 s | Límite del motor mayor a 45 | Bajar "Tiempo máximo del motor" |
 | El buscador de direcciones no encuentra el lugar | Dirección informal o fuera de la zona de reparto | Marcar el punto tocando el mapa |
+| Rutas dice "perfil de hora punta" teniendo clave | Clave mal copiada, Routes API sin habilitar, cupo diario agotado o sin internet | Revisar la clave y la API en Google Cloud Console; el aviso exacto queda en el log de la API |
 
 ---
 
