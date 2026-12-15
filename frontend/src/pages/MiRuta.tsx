@@ -195,6 +195,9 @@ export function MiRuta() {
               Entregadas <b>{hechas}</b> de {r.paradas.length} · pendientes <b>{pendientes.length}</b>
               {r.descanso_min ? ` · incluye ${r.descanso_min} min de descanso` : ''}
             </p>
+            {hechas === 0 && pendientes.length > 0 && (
+              <p className="grande">👉 ¡Vamos a la ruta! Hoy tu chamba son {pendientes.length} entregas.</p>
+            )}
             <progress className="avance" max={r.paradas.length} value={hechas}
               aria-label={`Avance de la ruta: ${hechas} de ${r.paradas.length} entregas`} />
             {siguiente ? (
@@ -204,7 +207,7 @@ export function MiRuta() {
                 <p>📍 {siguiente.pedido.direccion}{siguiente.pedido.punto_referencia ? ` · ${siguiente.pedido.punto_referencia}` : ''}</p>
                 <p>🕑 Llegada estimada {siguiente.hora_llegada} (recibe de {siguiente.pedido.ventana_inicio} a {siguiente.pedido.ventana_fin})</p>
                 {ALERTA_CONGESTION[siguiente.congestion] && (
-                  <p className="alerta" role="alert">⚠ {ALERTA_CONGESTION[siguiente.congestion]}: {siguiente.tiempo_tramo_min} min</p>
+                  <p className="alerta" role="alert">🚦 {ALERTA_CONGESTION[siguiente.congestion]}: {siguiente.tiempo_tramo_min} min</p>
                 )}
                 {siguiente.fuera_ventana && <p className="alerta">⚠ Llegarás fuera del horario del cliente; avisa al planificador.</p>}
                 <a className="boton-grande secundario" href={enlaceComoLlegar(siguiente.pedido.lat, siguiente.pedido.lng)}
@@ -231,7 +234,7 @@ export function MiRuta() {
                 </div>
               </div>
             ) : (
-              <p className="grande ruta-completa">🏁 Ruta completada. Regresa al depósito.</p>
+              <p className="grande ruta-completa">🏁 Ruta completada. ¡Buena chamba! Deja el carro en el depósito y de ahí a tu jato.</p>
             )}
             {siguiente && !sinConexion && (
               <details className="reportar">
@@ -249,7 +252,7 @@ export function MiRuta() {
             <ol className="lista-grande">
               {r.paradas.map((p) => (
                 <li key={p.id} className={p.estado === 'ENTREGADA' ? 'hecho' : p === siguiente ? 'actual' : ''}>
-                  {p.estado === 'ENTREGADA' ? '✔ ' : p === siguiente ? '➜ ' : ''}
+                  {p.estado === 'ENTREGADA' ? '✔ ' : p === siguiente ? '➜ ' : '✉ '}
                   {p.hora_llegada} · {p.pedido.cliente_nombre}
                   {p.estado === 'ENTREGADA'
                     ? ` (entregado${p.entregada_en ? ` ${hora(p.entregada_en)}` : ''}${p.con_foto ? ' 📷' : ''})`

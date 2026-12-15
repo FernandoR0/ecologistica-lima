@@ -12,7 +12,8 @@ Toda la documentación del proyecto, ordenada según los entregables de la evalu
 | **d. Documentación técnica** | [01 Manual de usuario](04%20Documentacion%20tecnica/01%20Manual%20de%20usuario.md) · [02 Manual de administrador](04%20Documentacion%20tecnica/02%20Manual%20de%20administrador.md) · [03 API REST (Swagger)](04%20Documentacion%20tecnica/03%20API%20REST%20%28Swagger%29.md) ([openapi.json](04%20Documentacion%20tecnica/openapi.json)) · [04 Documentación del código](04%20Documentacion%20tecnica/04%20Documentacion%20del%20codigo.md) |
 | **e. Pruebas** | [01 Plan de pruebas](05%20Pruebas/01%20Plan%20de%20pruebas.md) · [02 Casos de prueba](05%20Pruebas/02%20Casos%20de%20prueba.md) · [03 Resultados de aceptación](05%20Pruebas/03%20Resultados%20de%20aceptacion.md) · [04 Resultados de rendimiento](05%20Pruebas/04%20Resultados%20de%20rendimiento.md) · [evidencias](05%20Pruebas/evidencias) |
 | **f. Presentación** | [01 Presentación (Marp)](06%20Presentacion/01%20Presentacion.md) · [02 Guion de la demostración](06%20Presentacion/02%20Guion%20de%20la%20demostracion.md) |
-| **g. Repositorio** | Frontend y backend separados ([`frontend/`](../frontend), [`backend/`](../backend)); documentación en esta carpeta `/doc` |
+| **g. Repositorio** | Frontend y backend separados ([`frontend/`](../frontend), [`backend/`](../backend)); documentación técnica, funcional y de gestión en esta carpeta `/doc` |
+| **Gestión del proyecto** | [01 Proceso de desarrollo](07%20Gestion%20del%20proyecto/01%20Proceso%20de%20desarrollo.md) |
 
 ## Resumen de resultados
 

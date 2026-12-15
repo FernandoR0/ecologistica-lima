@@ -71,8 +71,8 @@ partición por distrito no está implementada en el MVP; se probó hasta 150 ped
 El conductor entra a **Mi ruta**, una vista simplificada que muestra solo su ruta del día: la siguiente entrega con
 dirección, referencia y hora, las alertas de tráfico y tres botones grandes: *Cómo llegar*, *Tomar foto* y
 *Entregado*. También puede **reportar un problema** (tráfico, accidente, vía cerrada, neblina, zona insegura o avería).
-Usa iconos universales (🚚 vehículo, 📍 dirección, ⚠ alerta, ✔ completado) y colores de advertencia (rojo para
-urgencia, verde para completado).
+Usa iconos universales (✉ entrega, 🚚 vehículo, 🚦 tráfico, 📍 dirección, ✔ completado) y colores de advertencia
+(rojo para urgencia, verde para completado).
 
 La versión anterior del sistema pasó una prueba SUS con 5 participantes (promedio 84,5, grado A+; perfil conductor
 93,8). El instrumento sigue
@@ -92,6 +92,25 @@ disponible en la aplicación (*Encuesta SUS*) para repetirla con conductores de 
 
 Toda la documentación está en `/doc`: contexto de Lima, requisitos, factibilidad, arquitectura, UML, base de datos,
 prototipos, manuales de usuario y de administrador, API (OpenAPI), documentación del código, pruebas y presentación.
+El análisis del contexto logístico de Lima (vías, horas punta y normativa de tránsito) está en
+[Contexto logístico de Lima](01%20Contexto%20logistico%20de%20Lima.md) y el proceso de desarrollo en
+[Gestión del proyecto](../07%20Gestion%20del%20proyecto/01%20Proceso%20de%20desarrollo.md).
+
+## Criterios de aceptación de RNF-02 a RNF-07
+
+| CA | Criterio verificable | Verificado con |
+|---|---|---|
+| CA-RNF02.1 | Sin token o con token inválido, la API responde 401 | `test_auth.py::test_endpoint_protegido_sin_token`, `test_token_invalido` |
+| CA-RNF02.2 | Tras 3 intentos fallidos la cuenta se bloquea 15 min (423) y queda en la auditoría | `test_auth.py::test_bloqueo_tras_tres_intentos_y_auditoria`; E2E `auth.spec.ts` |
+| CA-RNF02.3 | Cada rol solo hace lo que le corresponde: el auditor no modifica y el conductor solo ve su ruta | `test_auth.py::test_auditor_solo_lectura`, `test_api.py::test_conductor_ve_y_marca_solo_su_ruta` |
+| CA-RNF02.4 | Las entradas inválidas (DNI, placa, coordenadas, horas) se rechazan con 422 | `test_api.py::test_validaciones_de_pedido`, `test_conductor_licencia_segun_vehiculo_y_dni_unico` |
+| CA-RNF02.5 | Las respuestas llevan `X-Content-Type-Options` y `X-Frame-Options` | `test_auth.py::test_me_y_cabeceras_seguridad` |
+| CA-RNF03.1 | Las pantallas de acceso, internas y de formulario con mapa no tienen violaciones WCAG 2.1 A/AA | E2E `accesibilidad.spec.ts` (axe-core) |
+| CA-RNF04.1 | La API no guarda sesión en memoria y el bloqueo de cuentas se guarda en la base | Revisión de diseño en [Arquitectura](../02%20Diseno%20de%20la%20solucion/01%20Arquitectura.md) |
+| CA-RNF05.1 | El conductor ve solo su ruta, la siguiente entrega, sus pendientes y las alertas de tráfico | `rutas.test.tsx` (modo conductor); E2E `rutas.spec.ts` |
+| CA-RNF06.1 | `/api/health` responde 200 en 10 sondeos seguidos | E2E `disponibilidad.spec.ts` |
+| CA-RNF06.2 | Sin señal, la ruta se sigue viendo y las entregas se envían al volver la conexión | E2E `rutas.spec.ts` (sin señal) |
+| CA-RNF07.1 | `/doc` contiene contexto de Lima, arquitectura, manuales, API y proceso de desarrollo | [Índice de documentación](../README.md) |
 
 ---
 

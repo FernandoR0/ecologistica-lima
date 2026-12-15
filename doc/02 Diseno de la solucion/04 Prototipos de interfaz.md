@@ -19,7 +19,7 @@ Playwright (escritorio 1366 × 900 y celular 390 × 844).
 | Criterio | Aplicación |
 |---|---|
 | Un rol, una pantalla de inicio | El planificador entra al dashboard; el conductor, directo a *Mi ruta de hoy* |
-| Lenguaje de Lima (RES-07) | Segunda persona y frases cortas: "Ahora vas a…", "Se malogró el carro", "Reportar un problema en la ruta" |
+| Lenguaje de Lima (RES-07) | Segunda persona y frases cortas: "¡Vamos a la ruta!", "Hoy tu chamba son N entregas", "Ahora vas a…", "Se malogró el carro", "de ahí a tu jato"; iconos ✉ entrega, 🚚 vehículo, 🚦 tráfico |
 | Iconos universales | 🚚 vehículo, 📍 parada, ⚠ alerta, ✔ entregado, 📷 foto, 🚦 tráfico, 🌫️ neblina |
 | Colores con significado | Rojo para urgencia o congestión alta, ámbar para moderada, verde para fluida o completado |
 | Celulares de gama baja (RES-06) | Botones grandes, una columna en el celular, mapa liviano (OpenStreetMap) |

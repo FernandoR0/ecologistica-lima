@@ -204,7 +204,10 @@ describe('Modo conductor (US-014)', () => {
     });
     expect(await screen.findByRole('heading', { name: SIGUIENTE })).toBeInTheDocument();
     expect(screen.getByText('Bodega Doña Rosa', { selector: 'b' })).toBeInTheDocument();
-    expect(screen.getByRole('alert')).toHaveTextContent('Tráfico alto (hora punta)');
+    expect(screen.getByRole('alert')).toHaveTextContent('🚦 Tráfico alto (hora punta)');
+    // RES-07: lenguaje de Lima e iconos universales (sobre para entrega pendiente)
+    expect(screen.getByText('👉 ¡Vamos a la ruta! Hoy tu chamba son 2 entregas.')).toBeInTheDocument();
+    expect(screen.getByText(/✉ 09:05 · Minimarket El Sol/)).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: '✔ Entregado a Bodega Doña Rosa' }));
     await waitFor(() => expect(fetchFalso.mock.calls.some((c) => c[1]?.method === 'PATCH')).toBe(true));
   });
@@ -216,7 +219,7 @@ describe('Modo conductor (US-014)', () => {
     unmount();
     const hecha = { ...RUTA, paradas: RUTA.paradas.map((p) => ({ ...p, estado: 'ENTREGADA' })) };
     renderConSesion(<MiRuta />, 'CONDUCTOR', { '/rutas/mias': { body: [hecha] } });
-    expect(await screen.findByText(/Ruta completada/)).toBeInTheDocument();
+    expect(await screen.findByText(/Ruta completada\. ¡Buena chamba!.*a tu jato\./)).toBeInTheDocument();
   });
 
   it('avisa si no hay ruta y muestra errores', async () => {
